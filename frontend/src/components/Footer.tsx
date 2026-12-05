@@ -1,6 +1,26 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { useContentQuery, usePublicContent, resolveSection } from "@/lib/public-content";
 import { editorialKeys } from "@/lib/sitemap-v3";
+
+const socialIcons: Record<string, ReactNode> = {
+  facebook: (
+    <svg viewBox="0 0 24 24" aria-hidden className="h-[18px] w-[18px] fill-current">
+      <path d="M13.5 21v-7.5h2.53l.38-2.94H13.5V8.69c0-.85.24-1.43 1.46-1.43h1.56V4.63a20.9 20.9 0 0 0-2.27-.12c-2.25 0-3.79 1.37-3.79 3.9v2.15H7.92v2.94h2.54V21h3.04Z" />
+    </svg>
+  ),
+  linkedin: (
+    <svg viewBox="0 0 24 24" aria-hidden className="h-[18px] w-[18px] fill-current">
+      <path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3A1.97 1.97 0 1 0 5.25 7a1.97 1.97 0 0 0 0-3.94ZM20.44 13.4c0-3.1-1.65-4.55-3.86-4.55-1.78 0-2.58.98-3.02 1.67V8.5h-3.38c.05.95 0 11.5 0 11.5h3.38v-6.42c0-.34.02-.69.13-.93.27-.69.9-1.4 1.95-1.4 1.38 0 1.93 1.05 1.93 2.6V20h3.37v-6.6Z" />
+    </svg>
+  ),
+  x: (
+    <svg viewBox="0 0 24 24" aria-hidden className="h-4 w-4 fill-current">
+      <path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3Zm-1.08 16.17h1.7L7.4 4.73H5.58l11.1 14.44Z" />
+    </svg>
+  ),
+};
 
 const legalPaths = ["/terms-conditions", "/privacy-policy", "/data-protection"] as const;
 
@@ -24,15 +44,22 @@ const Footer = () => {
               {content.footerDescription}
             </p>
             <div className="flex flex-wrap gap-3">
-              {Object.entries(content.social).map(([label, href]) => (
-                <a
-                  key={label}
-                  href={href}
-                  className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-3 text-xs font-semibold text-white hover:bg-white hover:text-navy transition-colors"
-                >
-                  {label}
-                </a>
-              ))}
+              {Object.entries(content.social).map(([label, href]) => {
+                const icon = socialIcons[label.toLowerCase()];
+                return (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`RR Express on ${label}`}
+                    title={label}
+                    className={`inline-flex h-11 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-white hover:bg-white hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${icon ? "w-11" : "px-4 text-xs font-semibold"}`}
+                  >
+                    {icon ?? label}
+                  </a>
+                );
+              })}
             </div>
           </div>
 
@@ -78,19 +105,17 @@ const Footer = () => {
             <h4 className="label-caps text-express-fixed text-xs mb-6">{content.footerContact}</h4>
             <ul className="space-y-5 text-sm font-semibold">
               <li className="flex items-center gap-3 text-navy-dim/60">
-                <span className="material-symbols-outlined text-express-fixed text-lg">mail</span>
+                <Mail aria-hidden size={18} className="shrink-0 text-express-fixed" />
                 <a href={`mailto:${content.email}`} className="hover:text-white transition-colors">
                   {content.email}
                 </a>
               </li>
               <li className="flex items-center gap-3 text-navy-dim/60">
-                <span className="material-symbols-outlined text-express-fixed text-lg">call</span>
+                <Phone aria-hidden size={18} className="shrink-0 text-express-fixed" />
                 <a href={`tel:${content.phone}`} className="hover:text-white transition-colors">{content.phone}</a>
               </li>
               <li className="flex items-start gap-3 text-navy-dim/60">
-                <span className="material-symbols-outlined text-express-fixed text-lg mt-0.5">
-                  location_on
-                </span>
+<MapPin aria-hidden size={18} className="mt-0.5 shrink-0 text-express-fixed" />
                 <span>{content.address}</span>
               </li>
             </ul>
