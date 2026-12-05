@@ -11,6 +11,7 @@ import { ServicesOverview } from "./ServicesOverview";
 import { IndustriesOverview } from "./IndustriesOverview";
 import { DetailPage } from "./DetailPage";
 import { AboutOverview, CertificationsPage, OurStoryPage } from "./AboutPages";
+import { HomePage } from "./HomePage";
 
 const wrap = "mx-auto w-full max-w-7xl px-5 sm:px-8";
 const card = "glass-panel rounded-[2rem]";
@@ -248,6 +249,7 @@ export function EditorialSite({ path }: { path: EditorialPath }) {
   const isPolicy = page.sections.some((section) => section.kind === "policy");
   const canonical = `${canonicalOrigin}${path}`;
 
+  if (path === "/") return <HomePage path={path} page={page} />;
   if (path === "/services") return <ServicesOverview path={path} page={page} />;
   if (path === "/industries") return <IndustriesOverview path={path} page={page} />;
   if (path.startsWith("/services/")) return <DetailPage path={path} page={page} group="/services" />;

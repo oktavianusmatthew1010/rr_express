@@ -33,25 +33,28 @@ function PageTitle({ title, label }: { title: string; label: string }) {
   );
 }
 
+/** Validates the tracking field and opens the tracking portal. Shared by every tracking form. */
+export function submitTracking(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const field = form.elements.namedItem("trackingNumber") as HTMLTextAreaElement | HTMLInputElement;
+  const numbers = field.value.split(/[,\r\n]+/).map((number) => number.trim()).filter(Boolean);
+  if (!numbers.length || numbers.length > 25) {
+    field.setCustomValidity(numbers.length ? "Enter no more than 25 tracking numbers." : "Enter at least one tracking number.");
+    field.reportValidity();
+    return;
+  }
+  const url = numbers.length === 1
+    ? new URL("https://tracking.frontierforce.com/tracking.aspx")
+    : new URL("https://rrexpress.com.sg/tracking.aspx");
+  url.searchParams.set("cn", numbers.join(","));
+  if (numbers.length === 1) url.searchParams.set("stid", "rr");
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
 export function TrackingForm({ label }: { label?: string }) {
   const content = usePublicContent();
-  function track(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const field = form.elements.namedItem("trackingNumber") as HTMLTextAreaElement;
-    const numbers = field.value.split(/[,\r\n]+/).map((number) => number.trim()).filter(Boolean);
-    if (!numbers.length || numbers.length > 25) {
-      field.setCustomValidity(numbers.length ? "Enter no more than 25 tracking numbers." : "Enter at least one tracking number.");
-      field.reportValidity();
-      return;
-    }
-    const url = numbers.length === 1
-      ? new URL("https://tracking.frontierforce.com/tracking.aspx")
-      : new URL("https://rrexpress.com.sg/tracking.aspx");
-    url.searchParams.set("cn", numbers.join(","));
-    if (numbers.length === 1) url.searchParams.set("stid", "rr");
-    window.open(url, "_blank", "noopener,noreferrer");
-  }
+  const track = submitTracking;
 
   return (
     <form onSubmit={track} className={`${panel} max-w-xl space-y-3 p-5 sm:p-6`} aria-label={label ?? content.trackingTitle}>

@@ -96,9 +96,15 @@ export function CtaBand({ heading, body, action, to, phone }: { heading: string;
               {body && <p className="text-lg leading-relaxed text-white/80">{body}</p>}
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link to={to} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-express px-6 py-3 text-sm font-bold text-white transition hover:bg-express-container">
-                {action}<ArrowRight aria-hidden size={17} />
-              </Link>
+              {/^https?:\/\//.test(to) ? (
+                <a href={to} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-express px-6 py-3 text-sm font-bold text-white transition hover:bg-express-container">
+                  {action}<ArrowRight aria-hidden size={17} />
+                </a>
+              ) : (
+                <Link to={to} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-express px-6 py-3 text-sm font-bold text-white transition hover:bg-express-container">
+                  {action}<ArrowRight aria-hidden size={17} />
+                </Link>
+              )}
               <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/10">
                 <PhoneCall aria-hidden size={17} /> Call us
               </a>
