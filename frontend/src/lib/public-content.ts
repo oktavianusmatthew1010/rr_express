@@ -84,7 +84,7 @@ export function validContentString(value: string, key: string) {
 }
 
 export function optionalEditorialField(key: string) {
-  return ["body", "action", "intro", "keywords"].includes(key);
+  return ["body", "action", "intro", "keywords", "heading", "note", "link"].includes(key);
 }
 
 function merge(template: ContentValue, value: unknown, key: string, editorial = false): ContentValue {
@@ -109,7 +109,7 @@ export function useEditorialPage(path: EditorialPath): EditorialPage {
 }
 
 export function resolveSection<K extends Section>(section: K, data: unknown): typeof sections[K] {
-  return merge(sections[section], data, section, section.startsWith("page-")) as typeof sections[K];
+  return merge(sections[section] as ContentValue, data, section, section.startsWith("page-")) as typeof sections[K];
 }
 
 export function useContentQuery() {

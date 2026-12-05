@@ -29,6 +29,9 @@ const labels: Record<string, string> = {
   footerServices: "Services column heading", footerCompany: "Company column heading",
   footerContact: "Contact column heading", contactHeading: "Home contact form title",
   trackingPortal: "Tracking link in header and footer",
+  certs: "Certifications", standard: "Standard", certNo: "Certificate number",
+  valid: "Validity", issuer: "Issuing body", scope: "Scope", detail: "Description",
+  meaning: "What this means for you", note: "Sub-text (optional)", link: "Button link (optional)",
 };
 
 const labelFor = (name: string) =>

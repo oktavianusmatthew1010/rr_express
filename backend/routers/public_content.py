@@ -28,7 +28,7 @@ SECTIONS.update(f"page-industries--{slug}" for slug in (
     "electronic-components", "industrial-engineering", "electronics",
 ))
 SECTIONS.update(f"page-about-us--{slug}" for slug in (
-    "our-story", "our-team", "certifications-compliance",
+    "our-story", "certifications-compliance",
 ))
 
 

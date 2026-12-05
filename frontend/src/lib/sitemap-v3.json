@@ -702,14 +702,14 @@
   "/about-us/our-story": {
     "name": "Our Story",
     "title": "Our Story | RR Express Singapore",
-    "description": "Discover the journey of RR Express, from our beginnings to becoming a trusted logistics partner for businesses and individuals across Singapore.",
+    "description": "Discover the journey of RR Express, from our acquisition of TCK Express in 2023 to becoming a trusted B2B logistics partner for businesses across Singapore and beyond.",
     "keywords": "rr express company journey",
     "heading": "Our Story — Built on Trust, Driven by Purpose",
-    "intro": "From a 2023 acquisition to a specialist in B2B last-mile logistics, this is the RR Express journey.",
+    "intro": "From a 2023 acquisition to Singapore's most certified B2B last-mile specialist — this is the RR Express journey.",
     "sections": [
       {
-        "heading": "From Our Managing Director",
-        "body": "Welcome to RR Express.\n\nThe name we carry says everything about who we are. RR stands for Reliable and Responsible — two words I have lived by throughout my career, and two words that define the standard we hold ourselves to every single day.\n\nBefore stepping into the private sector, I spent 20 years as an Officer in the Singapore Armed Forces, the last decade of which was in logistics command. That career taught me that logistics is never just about moving things from point A to point B. It is about trust. It is about precision. It is about being accountable when it matters most — especially when the cargo is a high-value item that a business has staked its reputation on.\n\nIn 2023, I made the decision to acquire TCK Express — a company with over a decade of operational history, a trusted client roster, and a hardworking team. I saw more than a courier business. I saw a foundation. What it needed was a clear vision, elevated standards, and a direction built for the future of B2B logistics.\n\nIn August 2024, we rebranded as RR Express, a fresh identity that reflects our values, our specialisation, and our ambition.\n\nToday, RR Express serves clients across medical technology, luxury goods, corporate IT, and electronic components — delivering with the precision and care that high-value B2B cargo demands.\n\nTo every client who partners with us — your trust is not something we take lightly. It is the reason we come to work every day.\n\nDelson Soh Gim Chye\nManaging Director, RR Express (S) Pte Ltd",
+        "heading": "A Message from Our Managing Director",
+        "body": "Delson Soh Gim Chye, Managing Director, RR Express(S) Pte Ltd\n\nWelcome to RR Express.\n\nThe name we carry says everything about who we are. RR stands for Reliable and Responsible — two words I have lived by throughout my career, and two words that define the standard we hold ourselves to every single day.\n\nBefore stepping into the private sector, I spent 20 years as an Officer in the Singapore Armed Forces, the last decade of which was in logistics command. That career taught me that logistics is never just about moving things from point A to point B. It is about trust. It is about precision. It is about being accountable when it matters most — especially when the cargo is a high-value item that a business has staked its reputation on.\n\nIn 2023, I made the decision to acquire TCK Express — a company with over a decade of operational history, a trusted client roster, and a hardworking team. I saw more than a courier business. I saw a foundation. What it needed was a clear vision, elevated standards, and a direction built for the future of B2B logistics.\n\nIn August 2024, we rebranded as RR Express — a fresh identity that reflects our values, our specialisation, and our ambition. Under RR Capital Group, we have since achieved ISO 9001, ISO 13485, ISO 14001, ISO 45001, BizSAFE Star, and PDPA certification, positioning RR Express as one of Singapore's most comprehensively certified last-mile logistics providers.\n\nToday, RR Express serves clients across medical technology, luxury goods, corporate IT, and electronic components — delivering with the precision and care that high-value B2B cargo demands. We are also in the process of expanding into Indonesia through PT RREX International Logistik, our subsidiary based in Greater Jakarta, with full operations targeting Sep 2026.\n\nTo every client who partners with us — your trust is not something we take lightly. It is the reason we come to work every day.\n\nDelson Soh Gim Chye\nManaging Director, RR Express(S) Pte Ltd",
         "kind": "copy",
         "action": ""
       },
@@ -722,64 +722,114 @@
       {
         "heading": "Our Values",
         "body": "* Reliability: We do what we say, every time, without exception.\n* Responsibility: We treat every consignment as if it were our own.\n* Compliance: We hold ourselves to the highest international standards.\n* Integrity: We are transparent with our clients at every step.\n* Growth: We build long-term partnerships, not one-off transactions.",
-        "kind": "copy",
+        "kind": "highlights",
         "action": ""
-      }
-    ]
-  },
-  "/about-us/our-team": {
-    "name": "Our Team",
-    "title": "Meet Our Team | RR Express Singapore",
-    "description": "Meet the RR Express team, the experienced professionals behind our courier and logistics services, committed to reliable delivery across Singapore.",
-    "keywords": "rr express team",
-    "heading": "Meet Our Team",
-    "intro": "The people who make every delivery possible.",
-    "sections": [
-      {
-        "heading": "A Team That Takes Ownership of the Details",
-        "body": "Behind every on-time delivery is a team that plans routes, coordinates dispatch, drives our fleet and answers your questions. Our team's experience across courier, freight and logistics operations is what allows RR Express to stay dependable and adaptable.",
-        "action": "",
-        "kind": "copy"
       },
       {
-        "heading": "Our Team",
-        "body": "Leadership & Management — Setting direction and ensuring service standards across the company.\nOperations & Dispatch — Planning routes and coordinating pickups and deliveries daily.\nDrivers & Riders — On the road across Singapore, delivering with care and punctuality.\nCustomer Support — Ready to answer questions and resolve issues quickly.",
-        "action": "",
-        "kind": "copy"
-      },
-      {
-        "heading": "Interested in Joining Our Team?",
-        "body": "We're always looking for people who care about reliable service. Get in touch to learn more.",
-        "action": "Contact Us",
-        "kind": "cta"
+        "heading": "Expanding into Indonesia — Launching July 2026",
+        "body": "RR Express is proud to announce our regional expansion through PT RREX International Logistik, our wholly-owned subsidiary based in the Greater Jakarta area (PIK 2, Kosambi, Tangerang). From July 2026, businesses in Indonesia can access the same certified, reliable last-mile delivery services trusted by our Singapore clients.",
+        "action": "Register Your Interest",
+        "kind": "cta",
+        "link": "/contact-us?subject=Indonesia%20Expansion%20Enquiry",
+        "note": "PT RREX International Logistik | Greater Jakarta, Indonesia | Under RR Capital Group"
       }
     ]
   },
   "/about-us/certifications-compliance": {
     "name": "Certifications & Compliance",
     "title": "Certifications & Compliance | RR Express",
-    "description": "Learn about RR Express's certifications and compliance standards, reflecting our commitment to secure, responsible logistics services in Singapore.",
+    "description": "RR Express holds ISO 9001, ISO 13485, ISO 14001, ISO 45001, BizSAFE Star and PDPA certifications — reflecting our commitment to quality, safety and responsible logistics in Singapore.",
     "keywords": "logistics compliance singapore",
-    "heading": "Certifications & Compliance",
-    "intro": "Our commitment to secure, responsible logistics — built for B2B trust.",
+    "heading": "Certified. Compliant. Trusted.",
+    "intro": "RR Express holds 6 certifications across quality, safety, environmental management, and data protection — giving our clients the assurance that every delivery meets the highest standards.",
     "sections": [
       {
-        "heading": "Why Compliance Matters to Our Clients",
-        "body": "For businesses evaluating a logistics partner, compliance isn't optional. RR Express operates in line with recognised industry standards and regulatory requirements, including Singapore's Personal Data Protection Act (PDPA), giving our B2B clients confidence in how their shipments and data are handled.",
-        "action": "",
-        "kind": "copy"
+        "heading": "",
+        "body": "In logistics, trust is everything — and trust must be earned through demonstrated commitment, not just words. At RR Express, our certifications are not badges on a wall. They are the result of rigorous audits, ongoing compliance, and a genuine culture of accountability that runs through every level of our organisation.\n\nWhether you are a medical device distributor, a luxury goods brand, or a corporate IT manager, you need to know that your logistics partner meets the standards your industry demands. Our certifications are your assurance.",
+        "kind": "intro",
+        "action": ""
       },
       {
-        "heading": "Our Certifications & Standards",
-        "body": "* ISO 9001:2015\n* ISO 13485\n* ISO 14001\n* ISO 45001\n* bizSAFE Star\n* PDPA compliance",
+        "heading": "Our Certifications",
+        "body": "",
+        "kind": "certifications",
         "action": "",
-        "kind": "copy"
+        "certs": [
+          {
+            "name": "ISO 9001:2015",
+            "standard": "Quality Management System",
+            "certNo": "JQS-18-0119",
+            "valid": "29 Aug 2024 – 07 Jan 2027",
+            "issuer": "EQA IMS Certification Pte Ltd (JAS-ANZ Accredited), Serial No. JA001728",
+            "scope": "Provision of Warehousing, Transportation, Freight, Logistics & Courier Services",
+            "detail": "ISO 9001 is the world's most widely recognised quality management standard. Achieving this certification means RR Express has demonstrated consistent ability to provide products and services that meet customer and regulatory requirements, and that we continuously improve our processes to enhance client satisfaction.",
+            "meaning": "Every delivery process, every client interaction, and every internal workflow at RR Express is governed by a quality management system that has been independently audited and certified."
+          },
+          {
+            "name": "ISO 13485:2016",
+            "standard": "Medical Devices Quality Management System",
+            "certNo": "IC-MD-2508126",
+            "valid": "08 Aug 2025 – 07 Aug 2027",
+            "issuer": "InterCert Inc (IAF / UAF Accredited), CB-MS-6114",
+            "scope": "Provision for Storage and Delivery Services of Physiotherapy Devices",
+            "detail": "ISO 13485 is the international standard specifically designed for organisations involved in the life cycle of medical devices. It sets rigorous requirements for quality management systems in the medical sector — covering design, production, storage, and distribution.",
+            "meaning": "RR Express is certified under ISO 13485:2016 specifically for the storage and delivery of physiotherapy devices, issued by InterCert Inc — an internationally accredited certification body recognised by the IAF Multilateral Recognition Arrangement. This makes RR Express one of very few last-mile logistics companies in Singapore holding this credential."
+          },
+          {
+            "name": "ISO 14001:2015",
+            "standard": "Environmental Management System",
+            "certNo": "JES-18-0088",
+            "valid": "29 Aug 2024 – 07 Jan 2027",
+            "issuer": "EQA IMS Certification Pte Ltd (JAS-ANZ Accredited), Serial No. JA001729",
+            "scope": "Provision of Warehousing, Transportation, Freight, Logistics & Courier Services",
+            "detail": "ISO 14001 sets the international standard for environmental management. Certification demonstrates that RR Express has a systematic approach to managing our environmental responsibilities — minimising waste, reducing our carbon footprint, and operating in a way that is sustainable.",
+            "meaning": "You are partnering with a logistics company that takes its environmental responsibility seriously — important for businesses with their own ESG commitments and sustainability reporting requirements."
+          },
+          {
+            "name": "ISO 45001:2018",
+            "standard": "Occupational Health & Safety Management System",
+            "certNo": "OSH-18-1799",
+            "valid": "29 Aug 2024 – 07 Jan 2027",
+            "issuer": "EQA IMS Certification Pte Ltd (SAC Accredited Body), Serial No. SH001219",
+            "scope": "Provision of Warehousing, Transportation, Freight, Logistics & Courier Services",
+            "detail": "ISO 45001 is the international standard for occupational health and safety management systems. It requires organisations to proactively identify and eliminate risks to worker health and safety, and to provide a safe working environment for all personnel.",
+            "meaning": "Our team operates in a safe, well-managed environment. Fewer incidents mean fewer disruptions to your deliveries — and it reflects a management culture that takes its duties of care seriously at every level."
+          },
+          {
+            "name": "BizSAFE Star",
+            "standard": "Workplace Safety & Health",
+            "certNo": "E29618",
+            "valid": "Issued 07 Sep 2024, valid till 07 Jan 2027",
+            "issuer": "Workplace Safety and Health Council (WSHC), Tripartite Alliance for Workplace Safety and Health",
+            "scope": "Fulfilled all requirements to attain bizSAFE Level STAR — the highest tier of the bizSAFE programme",
+            "detail": "BizSAFE Star is the highest tier of the BizSAFE programme administered by Singapore's Workplace Safety and Health (WSH) Council. Achieving Star status means RR Express has successfully implemented a comprehensive WSH management system that has been externally audited and approved.",
+            "meaning": "RR Express is recognised by Singapore's WSH Council as an employer that has attained the highest level of workplace safety commitment — a key requirement for many government and enterprise procurement frameworks."
+          },
+          {
+            "name": "Data Protection Trustmark (DPTM)",
+            "standard": "Personal Data Protection (PDPA)",
+            "certNo": "DPTM-00258-202405",
+            "valid": "14 Jun 2024 – 13 Jun 2027",
+            "issuer": "Infocomm Media Development Authority (IMDA), Singapore",
+            "scope": "Full data protection trustmark — client data handling, privacy & information security",
+            "detail": "RR Express has been awarded the Data Protection Trustmark (DPTM) by Singapore's Infocomm Media Development Authority (IMDA) — Certificate No. DPTM-00258-202405, valid until 13 June 2027. The DPTM is a voluntary certification scheme administered by IMDA that recognises organisations which have put in place responsible data protection practices that go beyond mere compliance with the PDPA.",
+            "meaning": "Your client data and your customers' personal information are handled to a standard independently verified by Singapore's IMDA — the government body responsible for infocomm and media development. The DPTM is widely recognised by enterprise and government procurement teams as a mark of responsible data stewardship."
+          }
+        ]
       },
       {
-        "heading": "Need Documentation for a Vendor Assessment?",
-        "body": "Contact our team for certification details to support your procurement or compliance review.",
-        "action": "Contact Us",
-        "kind": "cta"
+        "heading": "Additional Trust Credentials",
+        "body": "* Commercial Public Liability Insurance: SGD 1,000,000 — RR Express carries full commercial public liability insurance coverage for all operations.\n* Tripartite Standards Adopter: RR Express is a proud adopter of the Tripartite Standards — an initiative that recognises Singapore's progressive employers committed to fair employment practices.",
+        "kind": "highlights",
+        "action": ""
+      },
+      {
+        "heading": "Ready to Partner with a Certified Logistics Provider?",
+        "body": "Our certifications are just one part of the story. Contact us today to discuss how RR Express can support your business with reliable, compliant, and responsible last-mile delivery.",
+        "action": "Get a Quote",
+        "kind": "cta",
+        "link": "/contact-us#contact-form",
+        "note": ""
       }
     ]
   },

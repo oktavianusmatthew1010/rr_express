@@ -1,5 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, ExternalLink, Globe2, Headphones, MapPin, PackageCheck, Truck } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -77,6 +77,8 @@ export function TrackingForm({ label }: { label?: string }) {
 function ContactForm({ title }: { title: string }) {
   const content = usePublicContent();
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const { search } = useLocation();
+  const subject = new URLSearchParams(search).get("subject") ?? "";
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -117,7 +119,8 @@ function ContactForm({ title }: { title: string }) {
         ] as const).map(([name, label, type, autocomplete]) => (
           <label key={name} className="grid gap-2 text-sm font-semibold text-navy">
             {label}
-            <input name={name} type={type} autoComplete={autocomplete} required className={input} />
+            <input name={name} type={type} autoComplete={autocomplete} required className={input}
+              defaultValue={name === "subject" ? subject : undefined} />
           </label>
         ))}
         <label className="grid gap-2 text-sm font-semibold text-navy sm:col-span-2">

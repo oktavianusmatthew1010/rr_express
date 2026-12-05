@@ -1,5 +1,26 @@
 import data from "./sitemap-v3.json";
 
+export type Certification = {
+  name: string;
+  standard: string;
+  certNo: string;
+  valid: string;
+  issuer: string;
+  scope: string;
+  detail: string;
+  meaning: string;
+};
+
+export type EditorialSection = {
+  heading: string;
+  body: string;
+  action: string;
+  kind: string;
+  note?: string;
+  link?: string;
+  certs?: Certification[];
+};
+
 export type EditorialPage = {
   name: string;
   title: string;
@@ -7,7 +28,7 @@ export type EditorialPage = {
   keywords: string;
   heading: string;
   intro: string;
-  sections: { heading: string; body: string; action: string; kind: string }[];
+  sections: EditorialSection[];
 };
 
 export const editorialPages: Record<string, EditorialPage> = data;
@@ -31,6 +52,7 @@ export const legacyPaths = {
   "/services.aspx": "/services",
   "/about": "/about-us",
   "/about.aspx": "/about-us",
+  "/about-us/our-team": "/about-us",
   "/contact": "/contact-us",
   "/contacts": "/contact-us",
   "/contacts.aspx": "/contact-us",

@@ -1,11 +1,11 @@
 import { Fragment } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
-import { ArrowRight, ChevronRight, Package, Route, Truck } from "lucide-react";
+import { ArrowRight, Award, BadgeCheck, ChevronRight, HardHat, Leaf, Lock, Package, Route, ShieldCheck, Truck } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { useContentQuery, useEditorialPage, usePublicContent, resolveSection } from "@/lib/public-content";
-import { canonicalOrigin, childPages, editorialKeys, type EditorialPage, type EditorialPath } from "@/lib/sitemap-v3";
+import { canonicalOrigin, childPages, editorialKeys, type Certification, type EditorialPage, type EditorialPath } from "@/lib/sitemap-v3";
 import { ContactSection, TrackingForm } from "./CourierSite";
 
 const wrap = "mx-auto w-full max-w-7xl px-5 sm:px-8";
@@ -117,10 +117,68 @@ function Testimonials({ body }: { body: string }) {
   )}</div>;
 }
 
+const certIcons = [Award, ShieldCheck, Leaf, HardHat, BadgeCheck, Lock];
+
+function Certifications({ certs }: { certs: Certification[] }) {
+  return (
+    <div className="space-y-6">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {certs.map((cert, index) => {
+          const Icon = certIcons[index % certIcons.length];
+          return (
+            <li key={index} className="flex flex-col gap-2 rounded-2xl border border-navy/10 bg-white/70 p-5">
+              <Icon aria-hidden className="text-express" size={22} />
+              <h3 className="font-display text-lg font-extrabold text-navy">{cert.name}</h3>
+              <p className="text-sm font-semibold text-navy/80">{cert.standard}</p>
+              {cert.certNo && <p className="label-caps text-xs text-express">Cert No. {cert.certNo}</p>}
+              {cert.valid && <p className="text-xs text-ink-variant">Valid: {cert.valid}</p>}
+            </li>
+          );
+        })}
+      </ul>
+      <div className="divide-y divide-navy/10">
+        {certs.map((cert, index) => (
+          <details key={index} className="group py-4">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-navy [&::-webkit-details-marker]:hidden">
+              <span>{cert.name} <span className="font-semibold text-ink-variant">— {cert.standard}</span></span>
+              <ChevronRight aria-hidden className="shrink-0 text-express transition-transform group-open:rotate-90" size={19} />
+            </summary>
+            <div className="mt-3 space-y-3 text-sm leading-relaxed text-ink-variant">
+              {cert.detail && <p>{cert.detail}</p>}
+              {cert.meaning && <p><strong className="font-bold text-navy">What this means for you: </strong>{cert.meaning}</p>}
+              <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
+                {([["Certificate number", cert.certNo], ["Validity", cert.valid], ["Issuing body", cert.issuer], ["Scope", cert.scope]] as const)
+                  .filter(([, entry]) => entry)
+                  .map(([term, entry]) => (
+                    <div key={term}>
+                      <dt className="label-caps text-xs text-express">{term}</dt>
+                      <dd>{entry}</dd>
+                    </div>
+                  ))}
+              </dl>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ContentSection({ section, path, index }: { section: EditorialPage["sections"][number]; path: EditorialPath; index: number }) {
   const content = usePublicContent();
   if (section.kind === "policy") {
     return <article className={`${card} mx-auto max-w-4xl p-6 sm:p-10`}><Copy body={section.body} /></article>;
+  }
+  if (section.kind === "intro") {
+    return <section className="mx-auto max-w-3xl text-center"><Copy body={section.body} /></section>;
+  }
+  if (section.kind === "certifications" && section.certs?.length) {
+    return (
+      <section className={`${card} p-6 sm:p-9`}>
+        {section.heading && <h2 className={`${sectionHeading} mb-5`}>{section.heading}</h2>}
+        <Certifications certs={section.certs} />
+      </section>
+    );
   }
   if (section.kind === "partners") {
     return (
@@ -140,16 +198,18 @@ function ContentSection({ section, path, index }: { section: EditorialPage["sect
     );
   }
   if (section.kind === "cta") {
+    const to = section.link || (path === "/contact-us" ? "#contact-form" : "/contact-us#contact-form");
     return (
       <section className="flex flex-wrap items-center justify-between gap-6 rounded-[2rem] bg-navy p-6 text-white sm:p-10">
         <div className="max-w-2xl space-y-3">
-          <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{section.heading}</h2>
+          {section.heading && <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{section.heading}</h2>}
           {section.body && <p className="whitespace-pre-line leading-relaxed text-white/85">{section.body}</p>}
+          {section.note && <p className="text-sm text-white/70">{section.note}</p>}
         </div>
         {path === "/" && section.action ? (
           <a href={content.customerPortal} className={`${secondary} bg-white`}>{section.action}<ArrowRight aria-hidden size={17} /></a>
         ) : (
-          <Link to={path === "/contact-us" ? "#contact-form" : "/contact-us#contact-form"} className={`${secondary} bg-white`}>
+          <Link to={to} className={`${secondary} bg-white`}>
             {section.action || content.contactLabel}<ArrowRight aria-hidden size={17} />
           </Link>
         )}
@@ -159,8 +219,9 @@ function ContentSection({ section, path, index }: { section: EditorialPage["sect
   return (
     <section id={path === "/services" ? ["local-services", "worldwide-services"][index] : undefined}
       className={`${card} scroll-mt-32 p-6 sm:p-9`}>
-      <h2 className={`${sectionHeading} mb-4`}>{section.heading}</h2>
+      {section.heading && <h2 className={`${sectionHeading} mb-4`}>{section.heading}</h2>}
       {section.kind === "faq" ? <Faq body={section.body} /> :
+        section.kind === "highlights" ? <HighlightCards body={section.body} /> :
         path === "/" && index === 3 ? <Testimonials body={section.body} /> :
         (path === "/" || path === "/industries") ? <HighlightCards body={section.body} /> :
         <Copy body={section.body} />}
