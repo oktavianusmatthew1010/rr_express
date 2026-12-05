@@ -7,6 +7,7 @@ import SEO from "@/components/SEO";
 import { useContentQuery, useEditorialPage, usePublicContent, resolveSection } from "@/lib/public-content";
 import { canonicalOrigin, childPages, editorialKeys, type Certification, type EditorialPage, type EditorialPath } from "@/lib/sitemap-v3";
 import { ContactSection, TrackingForm } from "./CourierSite";
+import { ServicesOverview } from "./ServicesOverview";
 
 const wrap = "mx-auto w-full max-w-7xl px-5 sm:px-8";
 const card = "glass-panel rounded-[2rem]";
@@ -243,6 +244,8 @@ export function EditorialSite({ path }: { path: EditorialPath }) {
   const isContact = path === "/contact-us";
   const isPolicy = page.sections.some((section) => section.kind === "policy");
   const canonical = `${canonicalOrigin}${path}`;
+
+  if (path === "/services") return <ServicesOverview path={path} page={page} />;
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-periwinkle text-ink periwinkle-gradient">
