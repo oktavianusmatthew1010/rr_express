@@ -1,0 +1,66 @@
+{
+    "title": "blog_articles",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer",
+            "description": "Primary key, auto-increment"
+        },
+        "title": {
+            "type": "string",
+            "description": "Article title"
+        },
+        "slug": {
+            "type": "string",
+            "description": "URL-friendly slug"
+        },
+        "excerpt": {
+            "type": "string",
+            "description": "Short excerpt"
+        },
+        "content": {
+            "type": "string",
+            "description": "Full article content in markdown or HTML"
+        },
+        "category": {
+            "type": "string",
+            "description": "Article category"
+        },
+        "tags": {
+            "type": "string",
+            "description": "Comma-separated tags"
+        },
+        "image_url": {
+            "type": "string",
+            "description": "Featured image URL"
+        },
+        "author": {
+            "type": "string",
+            "description": "Author name"
+        },
+        "is_published": {
+            "type": "boolean",
+            "description": "Whether the article is published"
+        },
+        "published_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Publication date"
+        },
+        "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Creation timestamp"
+        },
+        "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Update timestamp"
+        }
+    },
+    "required": [
+        "id",
+        "title",
+        "slug"
+    ]
+}

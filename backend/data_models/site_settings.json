@@ -1,0 +1,32 @@
+{
+    "title": "site_settings",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer",
+            "description": "Primary key, auto-increment"
+        },
+        "setting_key": {
+            "type": "string",
+            "description": "Setting key name"
+        },
+        "setting_value": {
+            "type": "string",
+            "description": "Setting value"
+        },
+        "setting_group": {
+            "type": "string",
+            "description": "Group name like contact, social, general"
+        },
+        "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Update timestamp"
+        }
+    },
+    "required": [
+        "id",
+        "setting_key",
+        "setting_value"
+    ]
+}

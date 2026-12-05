@@ -1,0 +1,56 @@
+[
+    {
+        "setting_key": "company_email",
+        "setting_value": "info@rrexpress.com",
+        "setting_group": "contact",
+        "updated_at": "2026-03-24 10:00:00"
+    },
+    {
+        "setting_key": "company_phone",
+        "setting_value": "+1 (555) 123-4567",
+        "setting_group": "contact",
+        "updated_at": "2026-03-24 10:00:00"
+    },
+    {
+        "setting_key": "company_address",
+        "setting_value": "123 Innovation Drive, Tech Valley, CA 94043",
+        "setting_group": "contact",
+        "updated_at": "2026-03-24 10:00:00"
+    },
+    {
+        "setting_key": "company_whatsapp",
+        "setting_value": "+1 (555) 123-4567",
+        "setting_group": "contact",
+        "updated_at": "2026-03-24 10:00:00"
+    },
+    {
+        "setting_key": "linkedin_url",
+        "setting_value": "https://linkedin.com/company/rrexpress",
+        "setting_group": "social",
+        "updated_at": "2026-03-24 10:00:00"
+    },
+    {
+        "setting_key": "twitter_url",
+        "setting_value": "https://twitter.com/rrexpress",
+        "setting_group": "social",
+        "updated_at": "2026-03-24 10:00:00"
+    },
+    {
+        "setting_key": "github_url",
+        "setting_value": "https://github.com/rrexpress",
+        "setting_group": "social",
+        "updated_at": "2026-03-24 10:00:00"
+    },
+    {
+        "setting_key": "company_name",
+        "setting_value": "RR Express",
+        "setting_group": "general",
+        "updated_at": "2026-03-24 10:00:00"
+    },
+    {
+        "setting_key": "company_tagline",
+        "setting_value": "AI Solutions & Odoo ERP Services",
+        "setting_group": "general",
+        "updated_at": "2026-03-24 10:00:00"
+    }
+]

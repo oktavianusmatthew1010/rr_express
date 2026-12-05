@@ -1,0 +1,44 @@
+[
+    {
+        "title": "How AI is Transforming ERP Systems in 2026",
+        "slug": "ai-transforming-erp-2026",
+        "excerpt": "Discover how artificial intelligence is revolutionizing enterprise resource planning and what it means for your business.",
+        "content": "Artificial intelligence is fundamentally changing how businesses operate their ERP systems. From predictive analytics to automated workflows, AI-powered ERP solutions are delivering unprecedented efficiency gains.",
+        "category": "AI & ERP",
+        "tags": "AI,ERP,Odoo,Digital Transformation",
+        "image_url": "",
+        "author": "RR Express Team",
+        "is_published": true,
+        "published_at": "2026-03-20 09:00:00",
+        "created_at": "2026-03-20 09:00:00",
+        "updated_at": "2026-03-20 09:00:00"
+    },
+    {
+        "title": "5 Signs Your Business Needs an ERP System",
+        "slug": "5-signs-business-needs-erp",
+        "excerpt": "Is your business outgrowing its current systems? Here are five clear indicators that it's time to invest in an ERP solution.",
+        "content": "Many growing businesses reach a point where spreadsheets and disconnected software can no longer keep up. Here are five signs that your business is ready for an ERP system.",
+        "category": "ERP",
+        "tags": "ERP,Business Growth,Odoo,Efficiency",
+        "image_url": "",
+        "author": "RR Express Team",
+        "is_published": true,
+        "published_at": "2026-03-15 09:00:00",
+        "created_at": "2026-03-15 09:00:00",
+        "updated_at": "2026-03-15 09:00:00"
+    },
+    {
+        "title": "Machine Learning in Manufacturing: A Practical Guide",
+        "slug": "ml-manufacturing-practical-guide",
+        "excerpt": "Learn how machine learning is being applied in manufacturing to improve quality control, reduce downtime, and optimize production.",
+        "content": "Manufacturing is one of the industries benefiting most from machine learning adoption. From predictive maintenance to quality inspection, ML is transforming factory floors.",
+        "category": "AI & Machine Learning",
+        "tags": "Machine Learning,Manufacturing,AI,Automation",
+        "image_url": "",
+        "author": "RR Express Team",
+        "is_published": true,
+        "published_at": "2026-03-10 09:00:00",
+        "created_at": "2026-03-10 09:00:00",
+        "updated_at": "2026-03-10 09:00:00"
+    }
+]

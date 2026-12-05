@@ -1,0 +1,102 @@
+[
+    {
+        "section_key": "hero",
+        "title": "About RR Express",
+        "content": "We're a team of AI engineers and ERP specialists on a mission to help businesses harness the power of technology for growth and efficiency.",
+        "updated_at": "2026-03-30 12:00:00"
+    },
+    {
+        "section_key": "mission",
+        "title": "Our Mission",
+        "content": "To empower businesses of all sizes with accessible, powerful AI solutions and streamlined ERP systems that drive operational excellence, reduce costs, and unlock new growth opportunities.",
+        "updated_at": "2026-03-30 12:00:00"
+    },
+    {
+        "section_key": "vision",
+        "title": "Our Vision",
+        "content": "To be the leading technology partner for businesses seeking AI-driven transformation, recognized globally for innovation, reliability, and the measurable impact of our solutions.",
+        "updated_at": "2026-03-30 12:00:00"
+    },
+    {
+        "section_key": "values",
+        "data": [
+            {
+                "icon": "Lightbulb",
+                "title": "Innovation First",
+                "desc": "We stay at the forefront of AI and ERP technology, constantly exploring new approaches to solve business challenges."
+            },
+            {
+                "icon": "Target",
+                "title": "Results Driven",
+                "desc": "Every solution we build is measured by the tangible impact it creates — reduced costs, increased efficiency, and business growth."
+            },
+            {
+                "icon": "Users",
+                "title": "Client Partnership",
+                "desc": "We work as an extension of your team, understanding your business deeply to deliver solutions that truly fit your needs."
+            },
+            {
+                "icon": "Award",
+                "title": "Quality Excellence",
+                "desc": "We follow industry best practices and rigorous quality standards to ensure every deliverable exceeds expectations."
+            }
+        ],
+        "updated_at": "2026-03-30 12:00:00"
+    },
+    {
+        "section_key": "expertise",
+        "data": [
+            {
+                "icon": "Brain",
+                "title": "Artificial Intelligence",
+                "items": ["Machine Learning", "Deep Learning", "NLP", "Computer Vision", "Predictive Analytics"]
+            },
+            {
+                "icon": "Settings",
+                "title": "Odoo ERP",
+                "items": ["Implementation", "Custom Modules", "Integration", "Migration", "Support & Maintenance"]
+            },
+            {
+                "icon": "Globe",
+                "title": "Web & Cloud",
+                "items": ["Full-Stack Development", "Cloud Architecture", "API Design", "DevOps", "Microservices"]
+            }
+        ],
+        "updated_at": "2026-03-30 12:00:00"
+    },
+    {
+        "section_key": "milestones",
+        "data": [
+            {
+                "year": "2015",
+                "event": "Company founded with a vision to democratize AI for businesses"
+            },
+            {
+                "year": "2017",
+                "event": "Launched first OCR solution, serving 10+ enterprise clients"
+            },
+            {
+                "year": "2019",
+                "event": "Became certified Odoo partner, expanding ERP services"
+            },
+            {
+                "year": "2021",
+                "event": "Reached 100+ successful project deliveries milestone"
+            },
+            {
+                "year": "2023",
+                "event": "Expanded AI product suite with Report Generator and MOM AI"
+            },
+            {
+                "year": "2025",
+                "event": "Serving 50+ clients across 12 countries worldwide"
+            }
+        ],
+        "updated_at": "2026-03-30 12:00:00"
+    },
+    {
+        "section_key": "hero_image",
+        "image_url": "https://mgx-backend-cdn.metadl.com/generate/images/627514/2026-03-24/5b4c8345-fc2c-4e45-a14d-f85d291333af.png",
+        "updated_at": "2026-03-30 12:00:00"
+    }
+]

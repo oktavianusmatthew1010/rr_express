@@ -1,0 +1,65 @@
+{
+    "title": "portfolio_items",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer",
+            "description": "Primary key, auto-increment"
+        },
+        "title": {
+            "type": "string",
+            "description": "Project title"
+        },
+        "description": {
+            "type": "string",
+            "description": "Short project description"
+        },
+        "problem": {
+            "type": "string",
+            "description": "Problem statement"
+        },
+        "solution": {
+            "type": "string",
+            "description": "Solution description"
+        },
+        "technologies": {
+            "type": "string",
+            "description": "Comma-separated technologies used"
+        },
+        "results": {
+            "type": "string",
+            "description": "Key results achieved"
+        },
+        "image_url": {
+            "type": "string",
+            "description": "Project image URL"
+        },
+        "category": {
+            "type": "string",
+            "description": "Project category"
+        },
+        "sort_order": {
+            "type": "integer",
+            "description": "Display order"
+        },
+        "is_active": {
+            "type": "boolean",
+            "description": "Whether the item is active"
+        },
+        "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Creation timestamp"
+        },
+        "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Update timestamp"
+        }
+    },
+    "required": [
+        "id",
+        "title",
+        "description"
+    ]
+}
