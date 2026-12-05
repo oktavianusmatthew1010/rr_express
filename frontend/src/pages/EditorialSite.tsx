@@ -9,7 +9,7 @@ import { canonicalOrigin, childPages, editorialKeys, type Certification, type Ed
 import { ContactSection, TrackingForm } from "./CourierSite";
 import { ServicesOverview } from "./ServicesOverview";
 import { IndustriesOverview } from "./IndustriesOverview";
-import { ServiceDetailPage } from "./ServiceDetailPage";
+import { DetailPage } from "./DetailPage";
 
 const wrap = "mx-auto w-full max-w-7xl px-5 sm:px-8";
 const card = "glass-panel rounded-[2rem]";
@@ -249,7 +249,8 @@ export function EditorialSite({ path }: { path: EditorialPath }) {
 
   if (path === "/services") return <ServicesOverview path={path} page={page} />;
   if (path === "/industries") return <IndustriesOverview path={path} page={page} />;
-  if (path.startsWith("/services/")) return <ServiceDetailPage path={path} page={page} />;
+  if (path.startsWith("/services/")) return <DetailPage path={path} page={page} group="/services" />;
+  if (path.startsWith("/industries/")) return <DetailPage path={path} page={page} group="/industries" />;
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-periwinkle text-ink periwinkle-gradient">

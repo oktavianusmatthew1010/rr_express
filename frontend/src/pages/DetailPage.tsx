@@ -2,19 +2,34 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight, ArrowUpRight, BadgeCheck, Banknote, Boxes, Building2, CalendarCheck, Camera, CheckCircle2, ChevronDown,
   ChevronRight, Clock, FileCheck2, Gauge, Globe2, Headphones, Layers, Lock, Mail, MapPinned, Moon, Package, PhoneCall,
-  Plane, Route, ShieldCheck, Ship, Stethoscope, Timer, Truck, Wallet, Zap, type LucideIcon,
+  Cpu, Factory, Laptop, Plane, Route, ShieldCheck, Ship, Smartphone, Stethoscope, Timer, Truck, Wallet, Watch, Zap,
+  type LucideIcon,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
-import { CtaBand, LogoWall, Paragraphs, SectionHeader, ghostBtn, h2, primaryBtn, wrap } from "@/components/marketing";
+import { CtaBand, LogoWall, Paragraphs, SectionHeader, ghostBtn, h2, parseTitledLines, primaryBtn, wrap } from "@/components/marketing";
 import { resolveSection, useContentQuery, usePublicContent } from "@/lib/public-content";
 import { canonicalOrigin, childPages, editorialKeys, type EditorialPage, type EditorialPath } from "@/lib/sitemap-v3";
 
 type Section = EditorialPage["sections"][number];
 type Item = { title: string; description: string };
+type Parsed = { intro?: string; items: Item[] };
 
-const serviceIcons: Record<string, LucideIcon> = {
+export type DetailGroup = "/services" | "/industries";
+
+const groupCopy: Record<DetailGroup, { more: string; all: string; label: string }> = {
+  "/services": { more: "Explore other services", all: "All services", label: "More from RR Express" },
+  "/industries": { more: "Explore other industries", all: "All industries", label: "Sectors we serve" },
+};
+
+const icons: Record<string, LucideIcon> = {
+  "medical-devices-healthcare": Stethoscope,
+  "luxury-watches-branded-goods": Watch,
+  "corporate-it-laptop-onboarding": Laptop,
+  "electronic-components": Cpu,
+  "industrial-engineering": Factory,
+  electronics: Smartphone,
   "domestic-delivery": Package,
   "international-delivery": Globe2,
   "freight-forwarding": Ship,
@@ -26,7 +41,13 @@ const serviceIcons: Record<string, LucideIcon> = {
   "cross-border-delivery": Route,
 };
 
-const serviceImages: Record<string, [string, string]> = {
+const images: Record<string, [string, string]> = {
+  "medical-devices-healthcare": ["/images/rr-source-feature-4.webp", "Warehouse worker carrying a carton"],
+  "luxury-watches-branded-goods": ["/images/rr-source-feature-3.webp", "Courier handing a parcel to a customer"],
+  "corporate-it-laptop-onboarding": ["/images/rr-source-feature-3.webp", "Courier handing a parcel to a customer"],
+  "electronic-components": ["/images/rr-source-values.webp", "Warehouse aisle with stocked pallet racking"],
+  "industrial-engineering": ["/images/rr-source-about-2.webp", "Container ship and cranes at a cargo port"],
+  electronics: ["/images/rr-source-feature-4.webp", "Warehouse worker carrying a carton"],
   "domestic-delivery": ["/images/rr-source-feature-3.webp", "Courier handing a parcel to a customer"],
   "international-delivery": ["/images/rr-source-feature-1.webp", "Cargo vessel at sea viewed from above"],
   "freight-forwarding": ["/images/rr-source-about-2.webp", "Container ship and cranes at a cargo port"],
@@ -65,6 +86,13 @@ const iconFor = (title: string) => itemIcons.find(([pattern]) => pattern.test(ti
 const lines = (body: string) => body.split("\n").map((line) => line.trim()).filter(Boolean);
 const clean = (line: string) => line.replace(/^[*•]\s+/, "").trim();
 const isStep = (line: string) => /^(?:[*•]\s+)?step\s*\d+\s*[—–:-]/i.test(line);
+
+/** Title/description items, either "* Title: description" lines or "intro, then title line / description line" pairs. */
+function parseItems(body: string): { intro?: string; items: Item[] } | null {
+  const titled = parseTitledLines(body);
+  if (titled && titled.length >= 2) return { items: titled };
+  return parsePairs(body);
+}
 
 /** "intro (optional), then title/description pairs". Titles are short; descriptions are sentences. */
 function parsePairs(body: string): { intro?: string; items: Item[] } | null {
@@ -105,7 +133,7 @@ function Overview({ section, name }: { section: Section; name: string }) {
         <aside className="lg:col-span-5">
           <div className="space-y-5 rounded-3xl border border-navy/10 bg-periwinkle p-7 sm:p-8 lg:sticky lg:top-32">
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-navy/60">Get started</p>
-            <h3 className="font-display text-2xl font-extrabold leading-tight text-navy">Get a quote for {name.toLowerCase()}</h3>
+            <h3 className="font-display text-2xl font-extrabold leading-tight text-navy">Get a quote for {name}</h3>
             <p className="text-sm leading-relaxed text-ink-variant">Tell us what you’re sending, where it’s going and when it needs to arrive. We’ll reply with the best option and price.</p>
             <Link to="/contact-us#contact-form" className={`${primaryBtn} w-full`}>{content.quoteLabel}<ArrowRight aria-hidden size={17} /></Link>
             <div className="space-y-3 border-t border-navy/10 pt-5 text-sm">
@@ -123,7 +151,7 @@ function Overview({ section, name }: { section: Section; name: string }) {
   );
 }
 
-function Benefits({ section, parsed }: { section: Section; parsed: NonNullable<ReturnType<typeof parsePairs>> }) {
+function Benefits({ section, parsed }: { section: Section; parsed: Parsed }) {
   return (
     <section aria-labelledby="benefits-heading" className="py-20 periwinkle-gradient sm:py-24">
       <div className={wrap}>
@@ -205,20 +233,21 @@ function FaqSection({ section }: { section: Section }) {
   );
 }
 
-function OtherServices({ current }: { current: EditorialPath }) {
+function Siblings({ current, group }: { current: EditorialPath; group: DetailGroup }) {
   const { data } = useContentQuery();
-  const siblings = childPages("/services").filter((path) => path !== current);
+  const siblings = childPages(group).filter((path) => path !== current);
+  const copy = groupCopy[group];
   return (
     <section aria-labelledby="more-heading" className="bg-white py-20 sm:py-24">
       <div className={wrap}>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <SectionHeader id="more-heading" label="More from RR Express" title="Explore other services" />
-          <Link to="/services" className={ghostBtn}>All services <ArrowRight aria-hidden size={17} /></Link>
+          <SectionHeader id="more-heading" label={copy.label} title={copy.more} />
+          <Link to={group} className={ghostBtn}>{copy.all} <ArrowRight aria-hidden size={17} /></Link>
         </div>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className={`grid gap-3 sm:grid-cols-2 ${siblings.length % 4 === 0 || siblings.length > 6 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
           {siblings.map((path) => {
             const page = resolveSection(editorialKeys[path], data?.[editorialKeys[path]]);
-            const Icon = serviceIcons[path.split("/").pop() ?? ""] ?? Package;
+            const Icon = icons[path.split("/").pop() ?? ""] ?? Package;
             return (
               <li key={path}>
                 <Link to={path} className="group flex h-full items-center gap-4 rounded-2xl border border-navy/10 bg-white p-4 transition hover:border-navy/25 hover:bg-periwinkle-soft">
@@ -237,21 +266,21 @@ function OtherServices({ current }: { current: EditorialPath }) {
   );
 }
 
-export function ServiceDetailPage({ path, page }: { path: EditorialPath; page: EditorialPage }) {
+export function DetailPage({ path, page, group }: { path: EditorialPath; page: EditorialPage; group: DetailGroup }) {
   const content = usePublicContent();
   const { data } = useContentQuery();
   const slug = path.split("/").pop() ?? "";
-  const Icon = serviceIcons[slug] ?? Package;
-  const [image, imageAlt] = serviceImages[slug] ?? [content.heroImage, ""];
+  const Icon = icons[slug] ?? Package;
+  const [image, imageAlt] = images[slug] ?? [content.heroImage, ""];
   const canonical = `${canonicalOrigin}${path}`;
-  const parentName = resolveSection(editorialKeys["/services"], data?.[editorialKeys["/services"]]).name;
+  const parentName = resolveSection(editorialKeys[group], data?.[editorialKeys[group]]).name;
 
   const copy = page.sections.filter((section) => section.kind === "copy");
   const overview = copy[0];
   const stepsSection = copy.slice(1).find((section) => lines(section.body).some(isStep));
   const steps = stepsSection && parsePairs(stepsSection.body);
-  const benefitsSection = copy.slice(1).find((section) => section !== stepsSection && parsePairs(section.body));
-  const benefits = benefitsSection && parsePairs(benefitsSection.body);
+  const benefitsSection = copy.slice(1).find((section) => section !== stepsSection && parseItems(section.body));
+  const benefits = benefitsSection && parseItems(benefitsSection.body);
   const others = copy.slice(1).filter((section) => section !== stepsSection && section !== benefitsSection);
   const partners = page.sections.find((section) => section.kind === "partners");
   const faq = page.sections.find((section) => section.kind === "faq");
@@ -271,7 +300,7 @@ export function ServiceDetailPage({ path, page }: { path: EditorialPath; page: E
               <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm font-semibold text-navy/60">
                 <Link to="/" className="hover:text-express">Home</Link>
                 <ChevronRight aria-hidden size={14} />
-                <Link to="/services" className="hover:text-express">{parentName}</Link>
+                <Link to={group} className="hover:text-express">{parentName}</Link>
                 <ChevronRight aria-hidden size={14} />
                 <span aria-current="page" className="text-navy">{page.name}</span>
               </nav>
@@ -320,9 +349,9 @@ export function ServiceDetailPage({ path, page }: { path: EditorialPath; page: E
             </div>
           </section>
         ))}
-        {partners && <LogoWall heading={partners.heading} body={partners.body} logos={content.partners} />}
+        <LogoWall heading={partners?.heading || "Trusted by more than 365,000 clients"} body={partners?.body} logos={content.partners} />
         {faq && <FaqSection section={faq} />}
-        <OtherServices current={path} />
+        <Siblings current={path} group={group} />
         <CtaBand heading={cta?.heading || "Ready to ship?"} body={cta?.body} action={cta?.action || content.contactLabel}
           to={cta?.link || "/contact-us#contact-form"} phone={content.phone} />
       </main>
