@@ -58,10 +58,22 @@ non-interactive SSH session.
    ```
 
 5. Authorize a dedicated SSH automation key for `ukidev` with forwarding and
-   interactive access disabled. Prefer a forced-command wrapper that accepts
-   only `/usr/local/bin/deploy-rr-express` followed by one lowercase 40-digit
-   hex SHA. If SSH is private, use an Actions runner with access to that
-   network rather than opening SSH to the internet.
+   interactive access disabled. Install the forced-command wrapper, which
+   accepts only `/usr/local/bin/deploy-rr-express` followed by one lowercase
+   40-digit hex SHA, and pin the automation key to it:
+
+   ```bash
+   sudo install -o root -g root -m 0755 \
+     deploy/deploy-rr-express-github.sh /usr/local/bin/deploy-rr-express-github
+   ```
+
+   ```authorized_keys
+   restrict,command="/usr/local/bin/deploy-rr-express-github" ssh-ed25519 AAAAC3Nza... github-actions-staging
+   ```
+
+   Keep a separate key for interactive administration and never reuse the
+   automation key for it. If SSH is private, use an Actions runner with access
+   to that network rather than opening SSH to the internet.
 6. For HTTPS, enable `deploy/staging-http.nginx.conf` first and create the
    webroot at `/var/www/rr-express-acme`. Request the certificate using
    Certbot's webroot challenge. Install `deploy/rr-express.nginx.conf` as
