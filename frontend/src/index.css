@@ -216,3 +216,28 @@
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--primary) / 0.55);
 }
+
+/*
+ * Optimark chatbot: the plugin's gift-box mini-game styles `.ai-cs-box` with
+ * `position: relative; width: 58px; height: 54px`, which also matches the chat
+ * panel and squashes it under the footer. Restore the panel's intended layout
+ * with a more specific selector. Safe to remove once the plugin renames the class.
+ */
+section.ai-cs-box.ai-cs-themed {
+  position: fixed;
+  top: auto;
+  left: auto;
+  right: 20px;
+  bottom: 78px;
+  width: min(380px, calc(100vw - 32px));
+  height: min(620px, calc(100vh - 104px));
+  cursor: auto;
+  transform: none;
+  transition: none;
+}
+
+section.ai-cs-box.ai-cs-themed.ai-cs-fullscreen {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
