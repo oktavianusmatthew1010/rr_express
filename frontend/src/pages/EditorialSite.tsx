@@ -8,6 +8,7 @@ import { useContentQuery, useEditorialPage, usePublicContent, resolveSection } f
 import { canonicalOrigin, childPages, editorialKeys, type Certification, type EditorialPage, type EditorialPath } from "@/lib/sitemap-v3";
 import { ContactSection, TrackingForm } from "./CourierSite";
 import { ServicesOverview } from "./ServicesOverview";
+import { IndustriesOverview } from "./IndustriesOverview";
 
 const wrap = "mx-auto w-full max-w-7xl px-5 sm:px-8";
 const card = "glass-panel rounded-[2rem]";
@@ -246,6 +247,7 @@ export function EditorialSite({ path }: { path: EditorialPath }) {
   const canonical = `${canonicalOrigin}${path}`;
 
   if (path === "/services") return <ServicesOverview path={path} page={page} />;
+  if (path === "/industries") return <IndustriesOverview path={path} page={page} />;
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-periwinkle text-ink periwinkle-gradient">
