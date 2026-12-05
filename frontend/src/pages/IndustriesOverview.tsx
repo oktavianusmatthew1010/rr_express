@@ -7,7 +7,7 @@ import {
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
-import { CtaBand, PageHero, Paragraphs, SectionHeader, ghostBtn, h2, parseTitledLines, primaryBtn, wrap } from "@/components/marketing";
+import { CtaBand, LogoWall, PageHero, Paragraphs, SectionHeader, ghostBtn, h2, parseTitledLines, primaryBtn, wrap } from "@/components/marketing";
 import { resolveSection, useContentQuery, usePublicContent } from "@/lib/public-content";
 import { canonicalOrigin, childPages, editorialKeys, type EditorialPage, type EditorialPath } from "@/lib/sitemap-v3";
 
@@ -187,23 +187,6 @@ function CoreFeatures({ section }: { section: Section }) {
   );
 }
 
-function Partners({ section, logos }: { section: Section; logos: string[] }) {
-  return (
-    <section aria-labelledby="partners-heading" className="bg-white py-20 sm:py-24">
-      <div className={wrap}>
-        <SectionHeader id="partners-heading" center label="Our clients & partners" title={section.heading} intro={section.body || undefined} />
-        <ul aria-label="RR Express clients and network partners" className="mt-12 grid grid-cols-3 gap-px overflow-hidden rounded-3xl border border-navy/10 bg-navy/10 sm:grid-cols-5 lg:grid-cols-7">
-          {logos.map((src, index) => (
-            <li key={`${src}-${index}`} className="flex h-24 items-center justify-center bg-white p-5">
-              <img src={src} alt="" loading="lazy" className="max-h-10 w-full object-contain opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0" />
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 export function IndustriesOverview({ path, page }: { path: EditorialPath; page: EditorialPage }) {
   const content = usePublicContent();
   const children = childPages(path);
@@ -240,7 +223,7 @@ export function IndustriesOverview({ path, page }: { path: EditorialPath; page: 
             </div>
           </section>
         ))}
-        {partners && <Partners section={partners} logos={content.partners} />}
+        {partners && <LogoWall heading={partners.heading} body={partners.body} logos={content.partners} />}
 
         <CtaBand heading={cta?.heading || "Need a delivery partner for your industry?"}
           body={cta?.body || "Tell us what you ship and how often. We’ll recommend the right service and handling."}

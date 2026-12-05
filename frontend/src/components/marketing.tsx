@@ -108,3 +108,20 @@ export function CtaBand({ heading, body, action, to, phone }: { heading: string;
     </section>
   );
 }
+
+export function LogoWall({ heading, body, logos, label = "Our clients & partners" }: { heading: string; body?: string; logos: string[]; label?: string }) {
+  return (
+    <section aria-labelledby="partners-heading" className="bg-white py-20 sm:py-24">
+      <div className={wrap}>
+        <SectionHeader id="partners-heading" center label={label} title={heading} intro={body || undefined} />
+        <ul aria-label="RR Express clients and network partners" className="mt-12 grid grid-cols-3 gap-px overflow-hidden rounded-3xl border border-navy/10 bg-navy/10 sm:grid-cols-5 lg:grid-cols-7">
+          {logos.map((src, index) => (
+            <li key={`${src}-${index}`} className="flex h-24 items-center justify-center bg-white p-5">
+              <img src={src} alt="" loading="lazy" className="max-h-10 w-full object-contain opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
