@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Toaster } from '@/components/ui/sonner';
@@ -35,35 +35,12 @@ const HeroSlidesManager = lazy(() => import('./pages/admin/HeroSlidesManager'));
 const AboutUsManager = lazy(() => import('./pages/admin/AboutUsManager'));
 const MediaLibrary = lazy(() => import('./pages/admin/MediaLibrary'));
 const LeadsManager = lazy(() => import('./pages/admin/LeadsManager'));
-const FloatingChat = lazy(() => import('@/components/FloatingChat'));
 const AnalyticsTracker = lazy(() => import('@/components/AnalyticsTracker'));
 
 const queryClient = new QueryClient();
 
-const DeferredFloatingChat = () => {
-  const [showChat, setShowChat] = useState(false);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setShowChat(true), 2000);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  if (!showChat) {
-    return null;
-  }
-
-  return (
-    <Suspense fallback={null}>
-      <FloatingChat />
-    </Suspense>
-  );
-};
-
 const Layout = () => {
   const location = useLocation();
-  const showChat = /^\/(?:blog|portfolio)(?:\/|$)/.test(location.pathname) ||
-    (/^\/services\/[^/]+/.test(location.pathname) &&
-      !editorialPaths.some((path) => path === location.pathname.replace(/\/$/, '')));
 
   useEffect(() => {
     if (location.hash) {
@@ -114,7 +91,6 @@ const Layout = () => {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
-      {showChat && <DeferredFloatingChat />}
     </>
   );
 };
