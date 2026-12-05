@@ -3,7 +3,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { CourierHome, CourierServices, CourierAbout, CourierContact, CourierPolicy } from './pages/CourierSite';
+import { EditorialSite, LegacyRedirect } from './pages/EditorialSite';
+import { editorialPaths, legacyPaths } from '@/lib/sitemap-v3';
 // MODULE_IMPORTS_START
 // MODULE_IMPORTS_END
 
@@ -60,7 +61,9 @@ const DeferredFloatingChat = () => {
 
 const Layout = () => {
   const location = useLocation();
-  const showChat = /^\/(?:blog|portfolio)(?:\/|$)|^\/services\/[^/]+/.test(location.pathname);
+  const showChat = /^\/(?:blog|portfolio)(?:\/|$)/.test(location.pathname) ||
+    (/^\/services\/[^/]+/.test(location.pathname) &&
+      !editorialPaths.some((path) => path === location.pathname.replace(/\/$/, '')));
 
   useEffect(() => {
     if (location.hash) {
@@ -74,22 +77,12 @@ const Layout = () => {
     <>
       <Suspense fallback={null}>
         <Routes>
-          <Route path="/" element={<CourierHome />} />
-          <Route path="/services" element={<CourierServices />} />
-          <Route path="/services.aspx" element={<CourierServices />} />
+          {editorialPaths.map((path) => <Route key={path} path={path} element={path === "/blog" ? <Blog /> : <EditorialSite path={path} />} />)}
+          {Object.entries(legacyPaths).map(([from, to]) => <Route key={from} path={from} element={<LegacyRedirect to={to} />} />)}
           <Route path="/services/:slug" element={<ServiceDetail />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/portfolio/:slug" element={<PortfolioDetail />} />
-          <Route path="/about" element={<CourierAbout />} />
-          <Route path="/about.aspx" element={<CourierAbout />} />
-          <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogArticle />} />
-          <Route path="/contact" element={<CourierContact />} />
-          <Route path="/contacts" element={<CourierContact />} />
-          <Route path="/contacts.aspx" element={<CourierContact />} />
-          <Route path="/terms-condition.aspx" element={<CourierPolicy policy="terms-condition" />} />
-          <Route path="/privacy-policy.aspx" element={<CourierPolicy policy="privacy-policy" />} />
-          <Route path="/data-protection.aspx" element={<CourierPolicy policy="data-protection" />} />
           <Route path="/auth/callback" element={<AuthCallback />} />
           <Route path="/auth/error" element={<AuthError />} />
           {/* Admin Routes */}

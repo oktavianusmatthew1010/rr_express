@@ -33,15 +33,15 @@ function PageTitle({ title, label }: { title: string; label: string }) {
   );
 }
 
-function TrackingForm() {
+export function TrackingForm({ label }: { label?: string }) {
   const content = usePublicContent();
   function track(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const field = form.elements.namedItem("trackingNumber") as HTMLTextAreaElement;
-    const numbers = field.value.split(/\r?\n/).map((number) => number.trim()).filter(Boolean);
-    if (!numbers.length) {
-      field.setCustomValidity("Enter at least one tracking number.");
+    const numbers = field.value.split(/[,\r\n]+/).map((number) => number.trim()).filter(Boolean);
+    if (!numbers.length || numbers.length > 25) {
+      field.setCustomValidity(numbers.length ? "Enter no more than 25 tracking numbers." : "Enter at least one tracking number.");
       field.reportValidity();
       return;
     }
@@ -54,7 +54,7 @@ function TrackingForm() {
   }
 
   return (
-    <form onSubmit={track} className={`${panel} max-w-lg space-y-3 p-5 sm:p-6`} aria-label={content.trackingTitle}>
+    <form onSubmit={track} className={`${panel} max-w-xl space-y-3 p-5 sm:p-6`} aria-label={label ?? content.trackingTitle}>
       <label htmlFor="trackingNumber" className="label-caps block text-xs text-navy">{content.trackingField}</label>
       <textarea
         id="trackingNumber"
@@ -140,11 +140,11 @@ function ContactForm({ title }: { title: string }) {
   );
 }
 
-function ContactSection({ title }: { title: string }) {
+export function ContactSection({ title }: { title: string }) {
   const content = usePublicContent();
   const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(content.address)}`;
   return (
-    <div className={`${shell} grid gap-6 lg:grid-cols-[1.2fr_1fr]`}>
+    <div id="contact-form" className={`${shell} grid scroll-mt-32 gap-6 lg:grid-cols-[1.2fr_1fr]`}>
       <ContactForm title={title} />
       <section className={`${panel} overflow-hidden`}>
         <div className="space-y-4 p-6 sm:p-8">

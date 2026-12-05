@@ -13,6 +13,23 @@ from services import admin_session
 router = APIRouter(prefix="/api/v1/public-content", tags=["public-content"])
 SECTIONS = {"header", "tracking", "network", "homeAbout", "delivery", "partners",
             "services", "about", "contact", "footer", "policies"}
+SECTIONS.update({
+    "page-home", "page-tracking", "page-services", "page-industries", "page-blog",
+    "page-about-us", "page-contact-us", "page-terms-conditions", "page-privacy-policy",
+    "page-data-protection",
+})
+SECTIONS.update(f"page-services--{slug}" for slug in (
+    "domestic-delivery", "international-delivery", "freight-forwarding", "truck-delivery",
+    "on-demand-delivery", "next-day-delivery", "same-day-delivery",
+    "medical-specialised-delivery", "cross-border-delivery",
+))
+SECTIONS.update(f"page-industries--{slug}" for slug in (
+    "medical-devices-healthcare", "luxury-watches-branded-goods", "corporate-it-laptop-onboarding",
+    "electronic-components", "industrial-engineering", "electronics",
+))
+SECTIONS.update(f"page-about-us--{slug}" for slug in (
+    "our-story", "our-team", "certifications-compliance",
+))
 
 
 class SectionUpdate(BaseModel):

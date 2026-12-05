@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /admin
 
-Sitemap: https://rrexpress.com/sitemap.xml
+Sitemap: https://www.rrexpress.com.sg/sitemap.xml

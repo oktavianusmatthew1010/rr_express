@@ -4,18 +4,23 @@ import { ArrowUpRight, Plus, Save, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { apiRequest } from "@/lib/admin-api";
 import {
-  contentKey, isLinkField, resolveSection, sections, useContentQuery, validContentString,
+  contentKey, isLinkField, optionalEditorialField, resolveSection, sections, useContentQuery, validContentString,
   type ContentRecord, type ContentValue, type Section,
 } from "@/lib/public-content";
+import { editorialGroups } from "@/lib/sitemap-v3";
 
 const groups: Record<Section, [string, string]> = {
-  header: ["Header", "/"], tracking: ["Home / Parcel tracking", "/"],
+  header: ["Header", "/"], tracking: ["Parcel tracking form", "/tracking"],
   network: ["Home / Trust and benefits", "/"], homeAbout: ["Home / About preview", "/"],
-  delivery: ["Home / Delivery features", "/"], partners: ["Home / Partners", "/"],
-  services: ["Services page", "/services"], about: ["About page", "/about"],
-  contact: ["Contact and office details", "/contact"], footer: ["Footer", "/"],
-  policies: ["Legal policies", "/terms-condition.aspx"],
+  delivery: ["Home / Services button", "/"], partners: ["Home / Partner logos", "/"],
+  services: ["Legacy service content", "/services"], about: ["Legacy about content", "/about-us"],
+  contact: ["Contact form and office details", "/contact-us"], footer: ["Footer", "/"],
+  policies: ["Legacy policy content", "/terms-conditions"],
+  ...editorialGroups,
 };
+const visibleGroups = (Object.keys(groups) as Section[]).filter((key) =>
+  !["network", "homeAbout", "services", "about", "policies"].includes(key));
+const inactiveFields = ["homeTitle", "trackingTitle", "trackingPortal", "deliveryHeading", "features", "partnersHeading", "contactTitle", "contactEyebrow"];
 
 const labels: Record<string, string> = {
   heroImage: "Hero image URL", logo: "Logo image URL", mapEmbed: "Google Maps embed URL",
@@ -33,13 +38,13 @@ const emptyItem = (template: ContentValue): ContentValue =>
   typeof template === "string" ? "" : Array.isArray(template) ? [] :
     Object.fromEntries(Object.entries(template).map(([key, value]) => [key, emptyItem(value)]));
 
-function Fields({ name, value, template, change, label = labelFor(name) }: {
-  name: string; value: ContentValue; template: ContentValue; change: (value: ContentValue) => void; label?: string;
+function Fields({ name, value, template, change, editorial, label = labelFor(name) }: {
+  name: string; value: ContentValue; template: ContentValue; change: (value: ContentValue) => void; label?: string; editorial: boolean;
 }) {
   if (typeof value === "string") {
     const props = {
       value,
-      required: true,
+      required: !editorial || !optionalEditorialField(name),
       maxLength: 64_000,
       onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         change(event.target.value);
@@ -49,7 +54,7 @@ function Fields({ name, value, template, change, label = labelFor(name) }: {
     const multiline = name === "body" || /description|intro/i.test(name);
     return (
       <label className="grid min-w-0 gap-1.5 text-sm font-semibold text-navy">
-        {label}
+        {editorial && name === "body" ? "Body (plain text)" : label}
         {multiline && !isLinkField(name)
           ? <textarea {...props} rows={name === "body" ? 9 : 3} />
           : <input {...props} type={name === "email" ? "email" : "text"} />}
@@ -58,14 +63,14 @@ function Fields({ name, value, template, change, label = labelFor(name) }: {
   }
 
   if (Array.isArray(value) && Array.isArray(template)) {
-    const fixed = name === "serviceGroups";
+    const fixed = name === "serviceGroups" || editorial;
     return (
       <fieldset className="min-w-0 space-y-3 rounded-2xl border border-navy/15 p-3 sm:p-4">
         <legend className="px-2 text-sm font-bold text-navy">{label}</legend>
         {value.map((item, index) => (
           <div key={index} className="flex items-start gap-2">
             <div className="min-w-0 flex-1">
-              <Fields name={name} label={`Item ${index + 1}`} value={item} template={template[index] ?? template[0]}
+              <Fields name={name} editorial={editorial} label={`Item ${index + 1}`} value={item} template={template[index] ?? template[0]}
                 change={(next) => change(value.map((entry, i) => i === index ? next : entry))} />
             </div>
             {!fixed && <Button type="button" variant="ghost" size="icon" aria-label={`Remove ${label} item ${index + 1}`}
@@ -85,8 +90,8 @@ function Fields({ name, value, template, change, label = labelFor(name) }: {
     return (
       <fieldset className="grid min-w-0 gap-4 rounded-2xl border border-navy/15 p-3 sm:p-4">
         <legend className="px-2 text-sm font-bold text-navy">{label}</legend>
-        {Object.entries(value).map(([key, child]) => (
-          <Fields key={key} name={key} value={child} template={template[key]}
+        {Object.entries(value).filter(([key]) => !editorial || key !== "kind").map(([key, child]) => (
+          <Fields key={key} name={key} editorial={editorial} value={child} template={template[key]}
             change={(next) => change({ ...value, [key]: next })} />
         ))}
       </fieldset>
@@ -95,12 +100,13 @@ function Fields({ name, value, template, change, label = labelFor(name) }: {
   return null;
 }
 
-function invalidField(value: ContentValue, name: string): string | undefined {
-  if (typeof value === "string") return validContentString(value, name) ? undefined : labelFor(name);
+function invalidField(value: ContentValue, name: string, editorial: boolean): string | undefined {
+  if (typeof value === "string") return validContentString(value, name) ||
+    (editorial && optionalEditorialField(name) && !value.trim()) ? undefined : labelFor(name);
   const children: [string, ContentValue][] = Array.isArray(value)
     ? value.map((item) => [name, item]) : Object.entries(value);
   for (const [key, child] of children) {
-    const failure = invalidField(child, key);
+    const failure = invalidField(child, key, editorial);
     if (failure) return failure;
   }
 }
@@ -113,6 +119,7 @@ export default function WebsiteContent() {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ text: string; error?: boolean }>();
   const value = draft ?? resolveSection(section, query.data?.[section]);
+  const editorial = section.startsWith("page-");
 
   useEffect(() => {
     if (!draft) return;
@@ -124,7 +131,7 @@ export default function WebsiteContent() {
   async function publish(event: FormEvent) {
     event.preventDefault();
     if (!draft || saving) return;
-    const invalid = invalidField(draft, section);
+    const invalid = invalidField(draft, section, editorial);
     if (invalid) {
       setMessage({ text: `Check ${invalid}. Enter text or a valid HTTPS or site-relative link where required.`, error: true });
       return;
@@ -154,8 +161,8 @@ export default function WebsiteContent() {
         <p className="mt-2 text-sm text-white/80">Choose a section, edit its content, then publish it to the public site.</p>
       </header>
       <div className="grid gap-5 md:grid-cols-[14rem_minmax(0,1fr)]">
-        <nav aria-label="Content sections" className="flex flex-wrap gap-1 self-start rounded-2xl border border-navy/10 bg-white p-2 md:sticky md:top-4 md:grid">
-          {(Object.keys(groups) as Section[]).map((key) => (
+        <nav aria-label="Content sections" className="flex max-h-64 flex-wrap gap-1 self-start overflow-y-auto rounded-2xl border border-navy/10 bg-white p-2 md:sticky md:top-4 md:grid md:max-h-[calc(100dvh-3rem)]">
+          {visibleGroups.map((key) => (
             <button key={key} type="button" aria-pressed={key === section} disabled={saving}
               className={`rounded-xl px-3 py-2.5 text-left text-sm font-semibold ${key === section ? "bg-navy text-white" : "text-navy hover:bg-periwinkle"}`}
               onClick={() => {
@@ -177,8 +184,8 @@ export default function WebsiteContent() {
               </a>
             </div>
             <fieldset disabled={saving} className="grid min-w-0 gap-4">
-              {Object.entries(value).map(([key, field]) => (
-                <Fields key={`${section}-${key}`} name={key} value={field} template={(sections[section] as ContentRecord)[key]}
+              {Object.entries(value).filter(([key]) => !inactiveFields.includes(key)).map(([key, field]) => (
+                <Fields key={`${section}-${key}`} name={key} editorial={editorial} value={field} template={(sections[section] as ContentRecord)[key]}
                   change={(next) => { setDraft({ ...value, [key]: next }); setMessage(undefined); }} />
               ))}
             </fieldset>

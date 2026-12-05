@@ -1,0 +1,850 @@
+{
+  "/": {
+    "name": "Homepage",
+    "title": "Courier & Logistics Services Singapore | RR Express",
+    "description": "RR Express provides reliable courier, delivery, logistics and freight forwarding services across Singapore, tailored for local businesses and global shipments.",
+    "keywords": "courier service singapore, Delivery Service Singapore, Logistics Company Singapore, Freight Forwarding Singapore",
+    "heading": "Courier & Delivery Service in Singapore",
+    "intro": "Book, track, and manage deliveries with 24/7 support and real-time tracking.",
+    "sections": [
+      {
+        "heading": "Trusted by 365,000+ happy clients and leading companies",
+        "body": "",
+        "action": "",
+        "kind": "partners"
+      },
+      {
+        "heading": "Stress Less, Ship with RR Express",
+        "body": "* 15+ Years of Experience: Reliable logistics partner since 2006.\n* One-Stop Solutions: Domestic and international shipping by air, sea and land with full support.\n* Global Expertise: Ship to Singapore, Australia, the UK and Southeast Asia.\n* 24/7 Tracking: Real-time tracking and electronic proof of delivery in one platform.\n* Secure Handling: We handle your shipments with care.\n* Full Support: Get help from our dedicated customer service team.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Ship Anywhere, Easily & Hassle-Free",
+        "body": "* Domestic Courier Service: Urgent two- or four-hour service, same-day, next-working-day and three-day delivery.\n* International Courier Service: Import and export delivery, with clearance and permit support.\n* Special Delivery: Airports, army camps, hospitals, Jurong Island, shipyards, Jurong Port, PSA and Sentosa.\n* Truck Services: Within Singapore and between Singapore and Malaysia.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Real Stories of Successful Deliveries",
+        "body": "Darren\nWe regularly ship bulk goods to Australia and have tried a few freight forwarders in the past, but RR Express has been the most reliable by far. Their courier service in Singapore is well-organized, and the team is responsive.\nStephanie\nNeeded to send a last-minute parcel shipping from Singapore to Malaysia and RR Express handled everything. The tracking system is user-friendly too. Great experience with this courier service in Singapore!\nNadia\nI’ve been using RR Express for business deliveries within Singapore. So far, they’ve been reliable and deliveries usually arrive on time.\nJeremy\nRR Express has been my go-to courier service in Singapore for the past year. Punctual, affordable, and easy to work with. Whether a document or a small parcel, it'll reach safely and on time.\nClara\nHad to send a document urgently across town and tried their same day delivery. Wasn’t sure what to expect, but it arrived in under 3 hours. Not bad at all—will probably use them again for last-minute stuff.\nFarah\nUse RR Express a few times already. Quite fast, no delay, and they always update.\nJason\nCall them in morning, package arrive afternoon. Very fast. If need same day delivery Singapore, can count on them.\nWei Jie\nMy company use RR Express for some global shipping job. So far smooth, price also okay. At least they reply fast and update us if delay.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "We Are the Future of Delivery",
+        "body": "",
+        "action": "Book and deliver now",
+        "kind": "cta"
+      }
+    ]
+  },
+  "/tracking": {
+    "name": "Tracking",
+    "title": "Track Your Package | RR Express",
+    "description": "Track your RR Express shipment in real time. Enter your tracking number to view live courier status, delivery updates, ETA and proof of delivery online.",
+    "keywords": "RR Express Tracking, Courier Tracking Singapore, Shipment Tracking Singapore, Track Parcel Singapore",
+    "heading": "Track Your Shipment",
+    "intro": "Enter up to 25 tracking numbers — separate by commas or new lines.",
+    "sections": []
+  },
+  "/services": {
+    "name": "Services",
+    "title": "Logistics Services in Singapore | RR Express",
+    "description": "Explore RR Express logistics services in Singapore, including domestic and international delivery, freight forwarding, and on demand courier solutions.",
+    "keywords": "logistics services singapore",
+    "heading": "Courier & Logistics Services",
+    "intro": "Deliver with Care, Reasonable Fare\nSame-day, next-day, and custom delivery solutions tailored to your needs",
+    "sections": [
+      {
+        "heading": "Domestic Courier Services",
+        "body": "Backed by deep industry experience, RR Express delivers end-to-end domestic logistics solutions through a robust range of services, enabling businesses to operate with greater speed, reliability, and coverage across nations.\nDistribution over 500 Items in One Collection \nGuaranteed multi-point delivery completed within 3 working days.\nUrgent Special Service\nFast-track shipments for your most urgent delivery requirements, whether it’s 2 or 4 hours.\nPriority Service\nSame-day delivery before 10.30 am collection.\nDocument & Parcel Delivery\nEnsure prompt next-day delivery for both important documents and standard parcels, with trusted handling and islandwide reach.\nFreight/Trucking\nFlexible freight transport options to move larger volumes promptly and professionally.\nOut of Delivery Zone Delivery\nAirport, Jurong Island, Jurong Port, MBS, Keppel District, Shipyard, Camp, Hospital",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Deliver with Care with Reasonable Fare",
+        "body": "Same-day, next-day, and custom delivery solutions tailored to your needs\nFreight Services\nWe provide reliable freight forwarding solutions for global shipments — whether by sea (FCL/LCL) or air (parcel to bulk cargo). Choose the mode that fits your timeline and budget, with full support from port to destination.\nLand Service\nSeamless overland delivery between Singapore and Malaysia, with consistent scheduling and reliable service.\nCourier Service\nShip globally with door-to-door courier services via our integrated logistics and partner networks.\nFTZ Clearance\nSimplify your Free Trade Zone (FTZ) shipments with professional clearance support and regulatory compliance handling.\nCargo Insurance\nProtect your cargo with flexible insurance options — covering both high-value and general goods in transit.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Ready to Ship?",
+        "body": "Speak to our team and find the best shipping solution for your needs.",
+        "action": "Consult with Us",
+        "kind": "cta"
+      }
+    ]
+  },
+  "/services/domestic-delivery": {
+    "name": "Domestic Delivery",
+    "title": "Domestic Delivery Singapore | RR Express",
+    "description": "Fast, reliable domestic delivery across Singapore. RR Express handles parcels, documents and business shipments island-wide with real-time tracking and support.",
+    "keywords": "domestic delivery singapore",
+    "heading": "Domestic Delivery Services",
+    "intro": "Same-day, next-day, and custom delivery solutions tailored to your needs.",
+    "sections": [
+      {
+        "heading": "Domestic Delivery Services",
+        "body": "RR Express picks up, routes, and delivers islandwide with optimized dispatch and proof of delivery.\nFrom small parcels to bulky items, choose your speed (same-day/next-day/scheduled) and track every stop until it arrives.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Trusted by over 365,000+ satisfied clients",
+        "body": "",
+        "action": "",
+        "kind": "partners"
+      },
+      {
+        "heading": "Why Domestic Delivery With RR Express?",
+        "body": "End-to-end domestic logistics solutions to help businesses operate with greater speed, reliability, and coverage across the nation.\n* Domestic Expertise\n15+ years delivering across Singapore with reliable ETAs.\n* Flexible Speeds\nSame-day, next-day, or scheduled, managed in one dashboard.\n* Real-Time Tracking\nReal-time GPS updates and time-stamped proof of delivery.\n* Secure & Reliable\nCareful handling backed by clear SLAs and predictable pricing.\n* Built for Business\nBulk uploads, integrations, and responsive local support.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "How to Send Domestic Package",
+        "body": "* Step 1 — Create Your Account\nSign up in minutes and verify your details to get started.\n* Step 2 — Get a Quote\nEnter pickup & drop-off, compare services, and pick what fits your budget & timeline.\n* Step 3 — Finish Booking\nSchedule pickup, confirm details, and pay—labels/e-waybills provided if needed.\n* Step 4 — Track Live\nFollow every step with real-time tracking and proof of delivery.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Ready to Ship?",
+        "body": "Discuss with our team to find the best shipping solution for your needs.",
+        "action": "Contact Us",
+        "kind": "cta"
+      }
+    ]
+  },
+  "/services/international-delivery": {
+    "name": "International Delivery",
+    "title": "International Delivery Singapore | RR Express",
+    "description": "Ship internationally with RR Express. Reliable international delivery and courier solutions from Singapore to destinations worldwide, backed by expert support.",
+    "keywords": "international delivery singapore",
+    "heading": "International Delivery Services",
+    "intro": "Ship from Singapore to global destinations with clear customs, duty options, and reliable line-haul, fast.",
+    "sections": [
+      {
+        "heading": "Go Global, Skip the Customs Headaches",
+        "body": "RR Express prepares commercial invoices, and export data, then moves your parcels via express, economy, or freight.\nTrack every milestone from pickup to final mile. With pre clearance and predictable ETAs, your international orders arrive on time.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Trusted by over 365,000+ satisfied clients",
+        "body": "",
+        "action": "",
+        "kind": "partners"
+      },
+      {
+        "heading": "Why International Delivery With RR Express?",
+        "body": "Leveraging strong partnerships, global networks, and modern logistics tech, RR Express moves your cargo worldwide, efficiently, securely, and transparently.\n* Global Network\nDoor to door coverage with in-market partners and Singapore-savvy ops.\n* Customs Made Simple\nPaperwork, duties, and regulations handled to keep freight moving.\n* Express, Economy, or Freight\nExpress air, economy air/land, and sea options—with predictable ETAs.\n* End-to-End Visibility\nMilestone tracking and time-stamped proof of delivery on every order.\n* Built for Businesses\nConsolidation, insurance, SLAs, and an account team that picks up fast.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "How International Delivery Works",
+        "body": "* Step 1 — Create Your Account\nSign up in minutes and verify your details to get started.\n* Step 2 — Get a Quote\nEnter pickup & drop-off, compare services, and pick what fits your budget & timeline.\n* Step 3 — Finish Booking\nSchedule pickup, confirm details, and pay—labels/e-waybills provided if needed.\n* Step 4 — Track Live\nFollow every step with real-time tracking and proof of delivery.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Ready to Ship?",
+        "body": "Discuss with our team to find the best shipping solution for your needs.",
+        "action": "Contact Us",
+        "kind": "cta"
+      }
+    ]
+  },
+  "/services/freight-forwarding": {
+    "name": "Freight Forwarding",
+    "title": "Freight Forwarder in Singapore | RR Express",
+    "description": "RR Express is a trusted freight forwarder in Singapore, offering air, sea and land freight solutions with customs handling for businesses of every size.",
+    "keywords": "freight forwarder singapore",
+    "heading": "Freight Forwarding Delivery Services",
+    "intro": "Move cargo worldwide by air, sea, and land, consolidation, customs clearance, and reliable schedules handled end-to-end with RR Express.",
+    "sections": [
+      {
+        "heading": "Deliver Worldwide, Securely & On Schedule",
+        "body": "RR Express designs optimized multi-modal routes, books space with carriers, and manages export/import paperwork from pickup to final mile.\nChoose Air Freight, Sea Freight, or Cross border Trucking. Track milestones and documents in one view for predictable ETAs and smooth handovers.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Trusted by over 365,000+ satisfied clients",
+        "body": "",
+        "action": "",
+        "kind": "partners"
+      },
+      {
+        "heading": "Why Freight Forwarding With RR Express?",
+        "body": "Secure capacity across air, sea, and land, with clear ETAs, proactive milestone updates, and managed customs and compliance from pickup to final mile.\n* Expert Route Planning\nOptimized air/sea/land options to balance speed, cost, and reliability.   .\n* Space Booking\nLCL/FCL, co-loading, and secured allocations, even in peak seasons.\n* Customs & Compliance\nHS classification, duties, and permits handled correctly the first time.\n* End to End Handling\nDoor pickup, port handling, warehousing, and final mile where needed.\n* Cargo Protection\nProper packing and optional insurance for extra peace of mind.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "How Freight Forwarding Works",
+        "body": "* Step 1 — Create Your Account\nSign up in minutes and verify your details to get started.\n* Step 2 — Get a Quote\nEnter pickup & drop-off, compare services, and pick what fits your budget & timeline.\n* Step 3 — Finish Booking\nSchedule pickup, confirm details, and pay—labels/e-waybills provided if needed.\n* Step 4 — Track Live\nFollow every step with real-time tracking and proof of delivery.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Ready to Ship?",
+        "body": "Discuss with our team to find the best shipping solution for your needs.",
+        "action": "Contact Us",
+        "kind": "cta"
+      }
+    ]
+  },
+  "/services/truck-delivery": {
+    "name": "Truck Delivery",
+    "title": "Truck Delivery Singapore | RR Express",
+    "description": "Reliable truck delivery service in Singapore for bulky, heavy and large-volume shipments. RR Express handles loading, transport and delivery safely and on time.",
+    "keywords": "truck delivery singapore",
+    "heading": "Truck Delivery",
+    "intro": "Reliable truck delivery service in Singapore for bulky, heavy and large-volume shipments. RR Express handles loading, transport and delivery safely and on time.",
+    "sections": [
+      {
+        "kind": "copy",
+        "heading": "Truck services across Singapore and Malaysia",
+        "body": "Singapore to Singapore\nMalaysia to Singapore\nSingapore to Malaysia",
+        "action": ""
+      },
+      {
+        "kind": "cta",
+        "heading": "Request a Truck Delivery Quote",
+        "body": "Tell us your route, cargo size and preferred delivery window.",
+        "action": ""
+      }
+    ]
+  },
+  "/services/on-demand-delivery": {
+    "name": "On Demand Delivery",
+    "title": "On Demand Delivery Singapore | RR Express",
+    "description": "Need something delivered now? RR Express offers on demand delivery across Singapore for urgent parcels, last-mile needs and time-sensitive business shipments.",
+    "keywords": "on demand delivery singapore",
+    "heading": "On-Demand Delivery Services",
+    "intro": "Instant pickup, direct point-to-point delivery, and real-time tracking—handled by RR Express riders and vans across Singapore.",
+    "sections": [
+      {
+        "heading": "Deliver Anywhere in Singapore, Fast & Easy",
+        "body": "RR Express dispatches the nearest rider or van for a dedicated. Book in seconds, choose your pickup window, and follow your parcel to drop-off.\nKeep customers informed with status updates and time-stamped proof of delivery, so urgent orders arrive fast.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Trusted by over 365,000+ satisfied clients",
+        "body": "",
+        "action": "",
+        "kind": "partners"
+      },
+      {
+        "heading": "Why On Demand Delivery With RR Express?",
+        "body": "Flexible, on-demand deliveries with guaranteed time windows, live updates, and verifiable proof—built for last-minute needs.\n* Fast Pickup\nIsland-wide distribution for campaigns, launches, and store replenishment.\n* Live ETA & Updates\nTrack every step in real time and share the link with customers.\n* Direct to the Door\nNo extra stops, straight from pickup to delivery.\n* Extra Care When Needed\nFragile items? Two person team and lift gate available.\n* Freight / Trucking\nFlexible transport for heavier cargo and multi-stop routes—handled promptly and professionally.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "How On Demand Delivery Works",
+        "body": "* Step 1 — Create Your Account\nSign up in minutes and verify your details to get started.\n* Step 2 — Get a Quote\nEnter pickup & drop-off, compare services, and pick what fits your budget & timeline.\n* Step 3 — Finish Booking\nSchedule pickup, confirm details, and pay—labels/e-waybills provided if needed.\n* Step 4 — Track Live\nFollow every step with real-time tracking and proof of delivery.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Ready to Ship?",
+        "body": "Discuss with our team to find the best shipping solution for your needs.",
+        "action": "Contact Us",
+        "kind": "cta"
+      }
+    ]
+  },
+  "/services/next-day-delivery": {
+    "name": "Next Day Delivery",
+    "title": "Next Day Delivery Singapore | RR Express",
+    "description": "Get your parcel delivered the next day with RR Express. Reliable next day delivery service across Singapore for businesses and individuals who need speed.",
+    "keywords": "next day delivery singapore",
+    "heading": "Next-Day Delivery Services",
+    "intro": "Book by cut-off, arrive tomorrow. Door-to-door service with guaranteed windows, live tracking, and proof of delivery.",
+    "sections": [
+      {
+        "heading": "Deliver Anywhere in Singapore, Fast & Easy",
+        "body": "RR Express collects late, line-hauls overnight, and dispatches early-morning routes so parcels reach customers the next business day. Choose AM/PM or end-of-day slots, get real-time updates, and receive timestamped POD.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Trusted by over 365,000+ satisfied clients",
+        "body": "",
+        "action": "",
+        "kind": "partners"
+      },
+      {
+        "heading": "Why Next-Day Delivery With RR Express?",
+        "body": "Leveraging strong partnerships, a proven network, and modern logistics tech, RR Express gets your parcels delivered on time—reliably and transparently.\n* Late Cut-Off Pickups\nBook urgent or same-day pickups in a time slot that suits you.  .\n* AM/PM Delivery Windows\nPick the time band that fits your promise.\n* SLA-Backed ETAs\nPredictable timelines you can rely on.\n* Live Tracking & Alerts\nReal-time status with shareable tracking links.\n* Track It Live\nSee the ETA and get photo/signature when it’s delivered.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "How Next Day Delivery Works",
+        "body": "* Step 1 — Create Your Account\nSign up in minutes and verify your details to get started.\n* Step 2 — Get a Quote\nEnter pickup & drop-off, compare services, and pick what fits your budget & timeline.\n* Step 3 — Finish Booking\nSchedule pickup, confirm details, and pay—labels/e-waybills provided if needed.\n* Step 4 — Track Live\nFollow every step with real-time tracking and proof of delivery.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Ready to Ship?",
+        "body": "Discuss with our team to find the best shipping solution for your needs.",
+        "action": "Contact Us",
+        "kind": "cta"
+      }
+    ]
+  },
+  "/services/same-day-delivery": {
+    "name": "Same Day Delivery",
+    "title": "Same Day Delivery Singapore | RR Express",
+    "description": "Need it there today? RR Express offers same day delivery across Singapore for urgent parcels, documents and business shipments with real-time tracking.",
+    "keywords": "same day delivery singapore",
+    "heading": "Same-Day Delivery Services",
+    "intro": "Need it there today? RR Express offers same day delivery across Singapore for urgent parcels, documents and business shipments with real-time tracking.",
+    "sections": [
+      {
+        "heading": "Deliver Anywhere in Singapore, Fast & Easy",
+        "body": "Book a same-day shipment for urgent parcels and documents across Singapore, with live updates and proof of delivery.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Trusted by over 365,000+ satisfied clients",
+        "body": "",
+        "action": "",
+        "kind": "partners"
+      },
+      {
+        "heading": "Why Same Day Delivery With RR Express?",
+        "body": "Book now and move it today, no handovers, no detours. Enjoy rapid collection, direct routing, accurate ETAs, and clear proof of delivery for every shipment.\n* Fast Pickup\nOn-demand or scheduled pickup in as little as 60–90 minutes.   .\n* Point-to-Point\nDedicated run straight to the recipient—no hub handovers.\n* 2 / 4 Hour Windows\nPick the turnaround that fits your urgency and budget.\n* Live Updates\nReal-time updates with shareable tracking links.\n* Photo of Delivery\nTimestamped proof on completion with instant confirmation.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "How Same Day Delivery Works",
+        "body": "* Step 1 — Create Your Account\nSign up in minutes and verify your details to get started.\n* Step 2 — Get a Quote\nEnter pickup & drop-off, compare services, and pick what fits your budget & timeline.\n* Step 3 — Finish Booking\nSchedule pickup, confirm details, and pay—labels/e-waybills provided if needed.\n* Step 4 — Track Live\nFollow every step with real-time tracking and proof of delivery.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Ready to Ship?",
+        "body": "Discuss with our team to find the best shipping solution for your needs.",
+        "action": "Contact Us",
+        "kind": "cta"
+      }
+    ]
+  },
+  "/services/medical-specialised-delivery": {
+    "name": "Medical & Specialised Delivery",
+    "title": "Medical & Specialised Delivery | RR Express",
+    "description": "RR Express provides specialised delivery for medical, sensitive and time-critical shipments across Singapore, handled with care, speed and full traceability.",
+    "keywords": "specialised delivery service singapore",
+    "heading": "Medical & Specialised Delivery",
+    "intro": "Secure, time-critical delivery for medical and sensitive shipments — handled with care, tracked in real time.",
+    "sections": [
+      {
+        "heading": "Delivery Built for Sensitive & Time-Critical Shipments",
+        "body": "RR Express follows defined handling protocols for medical samples, pharmaceuticals and other sensitive cargo, with priority routing to protect narrow delivery windows. Every shipment is tracked end-to-end, with timestamped proof of delivery for full accountability.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Trusted by healthcare providers and clinics across Singapore",
+        "body": "",
+        "action": "",
+        "kind": "partners"
+      },
+      {
+        "heading": "Why Choose RR Express for Specialised Delivery?",
+        "body": "Book with confidence — every specialised shipment is prioritised, tracked and handled to protocol from pickup to drop-off.\nPriority Handling\nDedicated handling protocols for medical, sensitive and regulated items.\nTime-Critical Routing\nPriority dispatch and direct routing to protect tight delivery windows.\nFull Traceability\nReal-time tracking with shareable links from pickup to delivery.\nProof of Delivery\nTimestamped photo and signature confirmation on completion.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "How Specialised Delivery Works",
+        "body": "Step 1 — Book Your Pickup\nShare shipment details and any special handling requirements when booking.\nStep 2 — We Confirm Requirements\nOur team confirms handling protocol, timing and routing before dispatch.\nStep 3 — Priority Dispatch\nYour shipment is picked up and routed directly, with no unnecessary handovers.\nStep 4 — Track & Confirm\nFollow the shipment live and receive proof of delivery once it arrives.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Need a Reliable Partner for Sensitive Deliveries?",
+        "body": "Speak with our team to find the right specialised delivery solution for your shipment.",
+        "action": "Contact Us",
+        "kind": "cta"
+      },
+      {
+        "heading": "FAQ",
+        "body": "What kind of shipments qualify as \"specialised delivery\"?\nMedical samples, pharmaceuticals, and other sensitive or time-critical items that require particular handling or strict delivery windows.\nCan I request a specific handling protocol?\nYes — let us know your requirements when booking and our team will confirm the appropriate handling process.\nDo I get proof once the delivery is completed?\nYes, every specialised delivery includes timestamped photo and/or signature proof of delivery.",
+        "action": "",
+        "kind": "faq"
+      }
+    ]
+  },
+  "/services/cross-border-delivery": {
+    "name": "Cross Border Delivery",
+    "title": "Singapore to Indonesia Delivery | RR Express",
+    "description": "Reliable cross border delivery from Singapore to Indonesia. RR Express handles parcels, freight and customs clearance for smooth, hassle-free shipments.",
+    "keywords": "delivery service singapore to indonesia",
+    "heading": "Singapore to Indonesia Delivery",
+    "intro": "Seamless cross-border shipping, with customs clearance handled for you.",
+    "sections": [
+      {
+        "heading": "One Partner for the Singapore–Indonesia Route",
+        "body": "RR Express manages the full journey across the Singapore–Indonesia border — transport, documentation and customs clearance — so your shipment moves smoothly without unnecessary hold-ups at either end.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Trusted by businesses shipping regularly between Singapore and Indonesia",
+        "body": "",
+        "action": "",
+        "kind": "partners"
+      },
+      {
+        "heading": "Why Ship Cross-Border With RR Express?",
+        "body": "Clear pricing, dependable transit times, and a team that handles the paperwork so you don't have to.\nDedicated Route Coverage\nA shipping lane built specifically for Singapore to Indonesia deliveries.\nCustoms Handled For You\nWe manage documentation and customs clearance on your behalf.\nCompetitive Rates\nTransparent, competitive pricing for cross-border shipments.\nFull Tracking\nTrack your shipment across the entire journey, border included.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "How Cross Border Delivery Works",
+        "body": "Step 1 — Get a Quote\nShare your shipment details and destination in Indonesia for a quote.\nStep 2 — Prepare Documentation\nWe guide you through the paperwork needed for smooth customs clearance.\nStep 3 — Pickup & Line Haul\nYour shipment is collected and transported across the border.\nStep 4 — Track & Deliver\nFollow your shipment live until it's delivered at its Indonesian destination.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Shipping to Indonesia?",
+        "body": "Talk to our team about the best cross-border delivery solution for your shipment.",
+        "action": "Contact Us",
+        "kind": "cta"
+      },
+      {
+        "heading": "FAQ",
+        "body": "Which areas in Indonesia do you deliver to?\nCoverage varies by shipment type — contact our team with your destination for confirmation.\nDo you handle customs clearance?\nYes, our team manages the documentation and customs process for you.\nHow long does Singapore to Indonesia delivery take?\nTransit time depends on the service and destination — our team will confirm this when you request a quote.",
+        "action": "",
+        "kind": "faq"
+      }
+    ]
+  },
+  "/industries": {
+    "name": "Industries",
+    "title": "Industry Logistics Solutions Singapore | RR Express",
+    "description": "RR Express delivers tailored logistics solutions across industries in Singapore, including healthcare, luxury goods, electronics, IT and industrial sectors.",
+    "keywords": "industry logistics solutions singapore",
+    "heading": "Industry Delivery Solutions",
+    "intro": "Same-day, next-day, and custom delivery solutions tailored to your needs",
+    "sections": [
+      {
+        "heading": "Trusted by more than 365,000 clients",
+        "body": "",
+        "action": "",
+        "kind": "partners"
+      },
+      {
+        "heading": "For Personal Deliveries",
+        "body": "* Everyday Parcel Delivery: Send gifts, personal items, or online purchases with Singapore’s trusted courier.\n* Special Delivery: From birthdays to weddings, ensure precious items arrive safely and on time.\n* Express Pickup & Drop-Off: Need it fast? Book same-day delivery for urgent parcels and documents.\n* International Shipping: Ship worldwide with ease. RR Express handles clearance and permits.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "For Business Deliveries",
+        "body": "* 24/7 Service for Business: Book, track, and manage deliveries anywhere with our all-in-one platform.\n* Trusted by Corporates: Reliable delivery for campaigns, events, and government projects.\n* Document Delivery: Secure, discreet, and reliable shipping for important documents.\n* Bulk Parcel Delivery: Support for high-volume and cross-border shipments.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Stress Less, Deliver with RR Express",
+        "body": "* 15+ Year Experience: Reliable logistics partner since 2006.\n* One-Stop Solution: Domestic & international via air, sea & land.\n* Global Expertise: Ship to Singapore, Australia, UK & SEA.\n* 24/7 Tracking: Real-time status and proof of delivery.\n* Secured: Careful handling for your peace of mind.\n* Full Support: Dedicated customer service.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Core Features",
+        "body": "On-Demand, 7 Days a Week: Flexible time windows.\nReal-time GPS Tracking 24/7: End-to-end visibility.\nProof of Delivery: Photo and e-signature.\nInsured up to SGD $200: Added protection.\nCash on Delivery: Collect on arrival (where available).\nAPI Integration: Automate bookings and updates.",
+        "action": "",
+        "kind": "copy"
+      }
+    ]
+  },
+  "/industries/medical-devices-healthcare": {
+    "name": "Medical Devices & Healthcare",
+    "title": "Medical Device Logistics Singapore | RR Express",
+    "description": "Secure, compliant logistics for medical devices and healthcare products across Singapore. RR Express ensures safe, timely delivery for critical shipments.",
+    "keywords": "medical device logistics singapore",
+    "heading": "Medicine Delivery Service in Singapore",
+    "intro": "Not a pharmacy—RR Express is a trusted medical logistics partner. From urgent prescriptions to bulk medical supplies, RR Express delivers sensitive and time-critical items safely and on schedule.",
+    "sections": [
+      {
+        "heading": "Medicine on the Way, No Delay",
+        "body": "Pharmacies and healthcare providers often face urgent orders and time-critical deliveries. RR Express removes that burden with logistics built for healthcare businesses.\nFrom prescriptions to bulk medical stock, RR Express provides same-day, next-day, and urgent courier services across Singapore—plus international freight by air, sea, and land.",
+        "action": "Get Started",
+        "kind": "copy"
+      },
+      {
+        "heading": "Stress Less, Deliver with RR Express",
+        "body": "* 15+ Year Experience: Reliable logistics partner since 2006.\n* One-Stop Solution: Domestic & international shipping via air, sea & land with full support.\n* Global Expertise: Ship to Singapore, Australia, UK & SEA made easy.\n* 24/7 Tracking: Real-time tracking and POD in one platform.\n* Secured: We handle with care for your peace of mind.\n* Full Support: Get 1-to-1 support from our dedicated customer service.",
+        "action": "",
+        "kind": "copy"
+      }
+    ]
+  },
+  "/industries/luxury-watches-branded-goods": {
+    "name": "Luxury Watches & Branded Goods",
+    "title": "Luxury Goods Logistics Singapore | RR Express",
+    "description": "RR Express provides secure, discreet logistics for luxury watches and branded goods across Singapore, with careful handling and insured transport options.",
+    "keywords": "luxury goods logistics singapore",
+    "heading": "Luxury Goods Delivery in Singapore",
+    "intro": "Not a boutique — a white-glove logistics partner. From watches and jewellery to fine art and other high-value items, RR Express moves every shipment discreetly, securely, and on time.",
+    "sections": [
+      {
+        "heading": "Scale Your Business, Ship With Ease",
+        "body": "High-value items need end-to-end care. RR Express handles boutique transfers, VIP deliveries, exhibition moves, and cross-border shipping under one accountable partner.\nSecure, sealed, and on-time delivery with concierge care, tailored schedules, and special handling for premium shipments across Singapore — plus international freight by air, sea, and land.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Stress Less, Deliver with RR Express",
+        "body": "* 15+ Year Experience: Reliable logistics partner since 2006.\n* One-Stop Solution: Domestic & international shipping via air, sea & land with full support.\n* Global Expertise: Ship to Singapore, Australia, UK & SEA made easy.\n* 24/7 Tracking: Real-time tracking and POD in one platform.\n* Secured: We handle with care for your peace of mind.\n* Full Support: Get 1-to-1 support from our dedicated customer service.",
+        "action": "",
+        "kind": "copy"
+      }
+    ]
+  },
+  "/industries/corporate-it-laptop-onboarding": {
+    "name": "Corporate IT & Laptop Onboarding",
+    "title": "IT Equipment Logistics Singapore | RR Express",
+    "description": "RR Express manages corporate IT equipment and laptop onboarding logistics for businesses in Singapore, from procurement to employee doorstep drop-off.",
+    "keywords": "IT equipment logistics singapore",
+    "heading": "Corporate IT & Laptop Onboarding Logistics",
+    "intro": "From central storage to every employee's doorstep — including work-from-home staff.",
+    "sections": [
+      {
+        "heading": "Onboarding Logistics Without the Headache",
+        "body": "RR Express helps IT and HR teams deliver laptops, equipment and accessories to new and existing employees — whether they're based at the office or working remotely — so onboarding day runs smoothly, every time.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Trusted by growing businesses across Singapore for equipment rollouts",
+        "body": "",
+        "action": "",
+        "kind": "partners"
+      },
+      {
+        "heading": "Why Choose RR Express for IT Logistics?",
+        "body": "Plan a rollout once, and let us handle delivery to every employee on the list.\nBulk & Individual Delivery\nFrom office-wide rollouts to single new-hire deliveries.\nDoorstep Delivery\nReach employees anywhere in Singapore, including remote staff.\nScheduled Rollouts\nCoordinate delivery timing around onboarding dates.\nSecure Handling\nCareful handling for laptops and sensitive equipment.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "How IT Equipment Delivery Works",
+        "body": "Step 1 — Share Your List\nSend us the equipment list and employee delivery addresses.\nStep 2 — We Plan the Rollout\nOur team schedules pickup and delivery around your onboarding dates.\nStep 3 — Coordinated Delivery\nEquipment is delivered directly to each employee, on time.\nStep 4 — Confirmation & Reporting\nReceive delivery confirmation for every item, for easy tracking.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Rolling Out Equipment to Your Team?",
+        "body": "Let's plan your IT onboarding logistics together — talk to our team.",
+        "action": "Contact Us",
+        "kind": "cta"
+      },
+      {
+        "heading": "FAQ",
+        "body": "Can you deliver to employees working from home?\nYes, we deliver island-wide, including to employees' home addresses.\nDo you support recurring onboarding batches?\nYes, we can set up a recurring schedule for regular new-hire onboarding.\nIs there a minimum order size?\nWe support both single-item and bulk deliveries — contact us to discuss your needs.",
+        "action": "",
+        "kind": "faq"
+      }
+    ]
+  },
+  "/industries/electronic-components": {
+    "name": "Electronic Components",
+    "title": "Electronic Components Logistics | RR Express",
+    "description": "Reliable logistics for electronic components in Singapore, from PCBs to industrial parts. RR Express ensures careful handling and on-time delivery.",
+    "keywords": "electronic components logistics singapore",
+    "heading": "Electronic Components Logistics",
+    "intro": "Careful handling for PCBs, parts and precision components — delivered on schedule.",
+    "sections": [
+      {
+        "heading": "Logistics Built for Precision Components",
+        "body": "Electronic components require more than standard courier handling. RR Express works with manufacturers and suppliers to move PCBs and precision parts safely, with packaging guidance and delivery timelines that keep your production schedule on track.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Trusted by manufacturers and suppliers across Singapore",
+        "body": "",
+        "action": "",
+        "kind": "partners"
+      },
+      {
+        "heading": "Why Choose RR Express for Component Logistics?",
+        "body": "Reliable delivery timing for one-off restocks or ongoing supply chain shipments.\nCareful Handling\nHandling suited to sensitive and precision components.\nSupplier & Manufacturer Support\nExperience serving component suppliers and manufacturers.\nRecurring Supply Delivery\nSet up regular deliveries to match your production cycle.\nScalable Shipments\nFrom single-item deliveries to large-volume shipments.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "How Component Delivery Works",
+        "body": "Step 1 — Get a Quote\nShare your component type, volume and delivery frequency.\nStep 2 — Confirm Handling Needs\nWe align on packaging and handling requirements.\nStep 3 — Scheduled or On-Demand Pickup\nChoose a one-off delivery or a recurring schedule.\nStep 4 — Track & Deliver\nFollow your shipment live until it reaches your production line.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Need Dependable Logistics for Electronic Components?",
+        "body": "Get in touch to discuss a delivery plan for your supply chain.",
+        "action": "Contact Us",
+        "kind": "cta"
+      },
+      {
+        "heading": "FAQ",
+        "body": "Can you handle recurring supply deliveries?\nYes, we can set up a regular delivery schedule aligned with your production needs.\nDo you provide packaging guidance for sensitive components?\nYes, our team can advise on suitable packaging for delicate components.\nWhat volumes can you support?\nFrom single-item shipments to large-volume, recurring deliveries.",
+        "action": "",
+        "kind": "faq"
+      }
+    ]
+  },
+  "/industries/industrial-engineering": {
+    "name": "Industrial & Engineering",
+    "title": "Industrial Logistics Singapore | RR Express",
+    "description": "RR Express supports industrial and engineering logistics in Singapore, from heavy equipment to spare parts, tailored for manufacturing and construction.",
+    "keywords": "industrial logistics singapore",
+    "heading": "Industrial & Engineering Logistics",
+    "intro": "Dependable delivery for equipment, parts and materials that keep your operations running.",
+    "sections": [
+      {
+        "heading": "Logistics That Understands Project Timelines",
+        "body": "Industrial and engineering businesses can't afford delivery delays. RR Express supports manufacturing, construction and engineering companies with delivery solutions for equipment, spare parts and materials — from a single urgent part to scheduled bulk deliveries.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Trusted by manufacturing and construction businesses across Singapore",
+        "body": "",
+        "action": "",
+        "kind": "partners"
+      },
+      {
+        "heading": "Why Choose RR Express for Industrial Logistics?",
+        "body": "From urgent spare parts to recurring bulk deliveries, we keep your operations moving.\nHeavy Equipment Handling\nSuitable for heavy and oversized industrial cargo.\nUrgent Spare Part Delivery\nFast dispatch when a part is needed on-site immediately.\nScheduled Bulk Deliveries\nSet up recurring deliveries aligned with project timelines.\nSector Experience\nFamiliar with the demands of manufacturing and construction.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "How Industrial Delivery Works",
+        "body": "Step 1 — Get a Quote\nShare cargo details, weight and delivery timeline.\nStep 2 — Confirm Logistics Plan\nWe plan the right vehicle and route for your shipment.\nStep 3 — Pickup & Transport\nYour cargo is collected and transported safely to site.\nStep 4 — Track & Deliver\nFollow the shipment live until it's delivered and confirmed.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Looking for a Logistics Partner for Industrial Shipments?",
+        "body": "Contact our team to discuss your equipment or materials delivery needs.",
+        "action": "Contact Us",
+        "kind": "cta"
+      },
+      {
+        "heading": "FAQ",
+        "body": "Can you handle urgent spare part deliveries?\nYes, we offer fast dispatch options for urgent industrial parts.\nDo you support scheduled, recurring deliveries?\nYes, we can set up a delivery schedule aligned with your project or production timeline.\nWhat size of cargo can you transport?\nFrom small spare parts to heavy, oversized industrial equipment — contact us with your requirements.",
+        "action": "",
+        "kind": "faq"
+      }
+    ]
+  },
+  "/industries/electronics": {
+    "name": "Electronics",
+    "title": "Electronics Logistics Singapore | RR Express",
+    "description": "RR Express delivers consumer electronics and gadgets safely across Singapore, offering reliable logistics solutions for retailers and online sellers alike.",
+    "keywords": "electronics logistics singapore",
+    "heading": "Electronics Delivery Services in Singapore",
+    "intro": "Not a gadget shop — a logistics partner. RR Express moves phones, gadgets, and accessories with precision handling, live tracking, and delivery windows that stick.",
+    "sections": [
+      {
+        "heading": "Keep Your Shelves Stocked",
+        "body": "Pre-orders, limited drops, and fragile SKUs need more than speed — they need control. RR Express runs electronics-ready pick/pack, marketplace orders, and store transfers so launches ship cleanly and arrive intact. From inbound receiving and replenishment to doorstep delivery and easy returns, RR Express offers same-day, next-day, and scheduled options across Singapore—plus regional shipping by air, sea, and land.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Stress Less, Deliver with RR Express",
+        "body": "* 15+ Year Experience: Reliable logistics partner since 2006.\n* One-Stop Solution: Domestic & international shipping via air, sea & land with full support.\n* Global Expertise: Ship to Singapore, Australia, UK & SEA made easy.\n* 24/7 Tracking: Real-time tracking and POD in one platform.\n* Secured: We handle with care for your peace of mind.\n* Full Support: Get 1-to-1 support from our dedicated customer service.",
+        "action": "",
+        "kind": "copy"
+      }
+    ]
+  },
+  "/blog": {
+    "name": "Blog",
+    "title": "Shipping Tips & Logistics Guides | RR Express",
+    "description": "Read shipping tips, logistics guides and delivery insights from RR Express to help businesses and individuals ship smarter and more efficiently in Singapore.",
+    "keywords": "shipping tips singapore",
+    "heading": "Latest News & Insights from RR Express",
+    "intro": "Practical shipping guides, industry updates, success stories, and product announcements—all in one place. Learn faster, ship smarter.",
+    "sections": [
+      {
+        "heading": "Spotlight Article",
+        "body": "Start with our editor’s pick, a timely piece that breaks down new regulations, best practices, or a customer win you can apply today. Quick read, real value.",
+        "action": "",
+        "kind": "copy"
+      }
+    ]
+  },
+  "/about-us": {
+    "name": "About Us",
+    "title": "About RR Express | Courier & Logistics Singapore",
+    "description": "Discover the people, story and standards behind RR Express, a courier and logistics provider serving Singapore.",
+    "keywords": "about rr express",
+    "heading": "About Us",
+    "intro": "Discover the people, story and standards behind RR Express, a courier and logistics provider serving Singapore.",
+    "sections": []
+  },
+  "/about-us/our-story": {
+    "name": "Our Story",
+    "title": "Our Story | RR Express Singapore",
+    "description": "Discover the journey of RR Express, from our beginnings to becoming a trusted logistics partner for businesses and individuals across Singapore.",
+    "keywords": "rr express company journey",
+    "heading": "Our Story — Built on Trust, Driven by Purpose",
+    "intro": "From a 2023 acquisition to a specialist in B2B last-mile logistics, this is the RR Express journey.",
+    "sections": [
+      {
+        "heading": "From Our Managing Director",
+        "body": "Welcome to RR Express.\n\nThe name we carry says everything about who we are. RR stands for Reliable and Responsible — two words I have lived by throughout my career, and two words that define the standard we hold ourselves to every single day.\n\nBefore stepping into the private sector, I spent 20 years as an Officer in the Singapore Armed Forces, the last decade of which was in logistics command. That career taught me that logistics is never just about moving things from point A to point B. It is about trust. It is about precision. It is about being accountable when it matters most — especially when the cargo is a high-value item that a business has staked its reputation on.\n\nIn 2023, I made the decision to acquire TCK Express — a company with over a decade of operational history, a trusted client roster, and a hardworking team. I saw more than a courier business. I saw a foundation. What it needed was a clear vision, elevated standards, and a direction built for the future of B2B logistics.\n\nIn August 2024, we rebranded as RR Express, a fresh identity that reflects our values, our specialisation, and our ambition.\n\nToday, RR Express serves clients across medical technology, luxury goods, corporate IT, and electronic components — delivering with the precision and care that high-value B2B cargo demands.\n\nTo every client who partners with us — your trust is not something we take lightly. It is the reason we come to work every day.\n\nDelson Soh Gim Chye\nManaging Director, RR Express (S) Pte Ltd",
+        "kind": "copy",
+        "action": ""
+      },
+      {
+        "heading": "Our Vision & Mission",
+        "body": "Our Vision\nTo be Singapore’s most reliable and responsible last-mile delivery service, setting the standard for timely and trustworthy deliveries that enhance customer satisfaction and business success.\nOur Mission\nOur mission is to provide seamless and dependable last-mile delivery solutions that meet the evolving needs of our clients and their customers. We are committed to operational excellence, fostering a culture of accountability, and delivering with integrity, ensuring every package reaches its destination on time and in perfect condition.",
+        "kind": "copy",
+        "action": ""
+      },
+      {
+        "heading": "Our Values",
+        "body": "* Reliability: We do what we say, every time, without exception.\n* Responsibility: We treat every consignment as if it were our own.\n* Compliance: We hold ourselves to the highest international standards.\n* Integrity: We are transparent with our clients at every step.\n* Growth: We build long-term partnerships, not one-off transactions.",
+        "kind": "copy",
+        "action": ""
+      }
+    ]
+  },
+  "/about-us/our-team": {
+    "name": "Our Team",
+    "title": "Meet Our Team | RR Express Singapore",
+    "description": "Meet the RR Express team, the experienced professionals behind our courier and logistics services, committed to reliable delivery across Singapore.",
+    "keywords": "rr express team",
+    "heading": "Meet Our Team",
+    "intro": "The people who make every delivery possible.",
+    "sections": [
+      {
+        "heading": "A Team That Takes Ownership of the Details",
+        "body": "Behind every on-time delivery is a team that plans routes, coordinates dispatch, drives our fleet and answers your questions. Our team's experience across courier, freight and logistics operations is what allows RR Express to stay dependable and adaptable.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Our Team",
+        "body": "Leadership & Management — Setting direction and ensuring service standards across the company.\nOperations & Dispatch — Planning routes and coordinating pickups and deliveries daily.\nDrivers & Riders — On the road across Singapore, delivering with care and punctuality.\nCustomer Support — Ready to answer questions and resolve issues quickly.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Interested in Joining Our Team?",
+        "body": "We're always looking for people who care about reliable service. Get in touch to learn more.",
+        "action": "Contact Us",
+        "kind": "cta"
+      }
+    ]
+  },
+  "/about-us/certifications-compliance": {
+    "name": "Certifications & Compliance",
+    "title": "Certifications & Compliance | RR Express",
+    "description": "Learn about RR Express's certifications and compliance standards, reflecting our commitment to secure, responsible logistics services in Singapore.",
+    "keywords": "logistics compliance singapore",
+    "heading": "Certifications & Compliance",
+    "intro": "Our commitment to secure, responsible logistics — built for B2B trust.",
+    "sections": [
+      {
+        "heading": "Why Compliance Matters to Our Clients",
+        "body": "For businesses evaluating a logistics partner, compliance isn't optional. RR Express operates in line with recognised industry standards and regulatory requirements, including Singapore's Personal Data Protection Act (PDPA), giving our B2B clients confidence in how their shipments and data are handled.",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Our Certifications & Standards",
+        "body": "* ISO 9001:2015\n* ISO 13485\n* ISO 14001\n* ISO 45001\n* bizSAFE Star\n* PDPA compliance",
+        "action": "",
+        "kind": "copy"
+      },
+      {
+        "heading": "Need Documentation for a Vendor Assessment?",
+        "body": "Contact our team for certification details to support your procurement or compliance review.",
+        "action": "Contact Us",
+        "kind": "cta"
+      }
+    ]
+  },
+  "/contact-us": {
+    "name": "Contact Us",
+    "title": "Contact RR Express | Courier & Logistics Singapore",
+    "description": "Contact RR Express for courier, delivery, logistics and freight forwarding services in Singapore. Reach our team for quotes, support or shipment enquiries",
+    "keywords": "contact rr express",
+    "heading": "Contact Us",
+    "intro": "Need a hand? Reach out to us directly through the options below.",
+    "sections": [
+      {
+        "heading": "Ready to Ship?",
+        "body": "Speak to our team and find the best shipping solution for your needs.",
+        "action": "Consult with Us",
+        "kind": "cta"
+      }
+    ]
+  },
+  "/terms-conditions": {
+    "name": "Terms & Conditions",
+    "title": "Terms & Conditions | RR Express Singapore",
+    "description": "Read the RR Express terms and conditions governing our courier, delivery, logistics and freight forwarding services offered across Singapore.",
+    "keywords": "rr express terms and conditions",
+    "heading": "Terms & Conditions",
+    "intro": "Read the RR Express terms and conditions governing our courier, delivery, logistics and freight forwarding services offered across Singapore.",
+    "sections": [
+      {
+        "heading": "Terms & Conditions",
+        "body": "Definitions  \n\"Delivery Item\" means all documents, packages, parcels or any part of the articles therein or contents thereof that travel under one consignment note, waybill and/or invoice and which may be transported by any means RR EXPRESS deems fit. \n\"IDA\" means the Info-Communications Development Authority of Singapore. \n“Preferred Delivery Date” means the date of delivery of the Delivery Item as specified by you on the consignment note, waybill and/or invoice upon your application for use of the RR EXPRESS Service \n“Preferred Time Zone” means the time slot for delivery of the Delivery Item indicated by RR EXPRESS on the consignment note, waybill and/or invoice and as selected by you upon your application for use of the RR EXPRESS Service \n\"Standard Terms and Conditions\" means the general terms and conditions set out here in respect of the RR EXPRESS Service. \n\"Specific Terms and Conditions\" means the specific terms and conditions, other than the Standard Terms and Conditions, which apply to services provided by RR EXPRESS from time to time. \n\"RR EXPRESS PTE LTD Service\" means services for the delivery or transportation of goods or packages by RR EXPRESS within Singapore in accordance with the Standard Terms and Conditions set out herein.\n\"RR EXPRESS\" means RR EXPRESS PTE LTD \n1.  Application  \n1.a You hereby agree that you have applied for use of the RR EXPRESS Service on the Standard Terms and Conditions set out herein. These Standard Terms and Conditions shall apply to any application for use of the RR EXPRESS Service at any of RR EXPRESS’s designated branches and offices offering the RR EXPRESS Service during its opening hours. In the event that there are any changes to the Opening Hours, RR EXPRESS will notify all its designated branches and offices offering the RR EXPRESS Service of such change. \n1.b These Standard Terms and Conditions shall be in addition to and not in derogation of any Specific Terms and Conditions unless expressly excluded by such Specific Terms and Conditions. To the extent that there is any inconsistency or conflict between any part of these Standard Terms and Conditions and the Specific Terms and Conditions, the provisions of the Specific Terms and Conditions shall prevail over the provisions of these Standard Terms and Conditions. \n1.c The consignment note, waybill or invoice issued to you by RR EXPRESS in connection with your application for use of the RR EXPRESS Service shall incorporate these Standard Terms and Conditions. \n2. Customer’s Obligations\nYou shall ensure that the Delivery Item is packed in a case, wrapper or container appropriate to the nature and weight of the Delivery Item such that no part of the Delivery Item may be removed without the case, wrapper or container being torn or broken, a seal being broken or two adhesive surfaces being forced part. In the event that packing of the Delivery Item is deemed by RR EXPRESS to be unsuitable for transportation, you shall, upon notification by RR EXPRESS, re-pack the Delivery Item in a suitable case, wrapper or container, failing which RR EXPRESS will re-pack the Delivery Item at your expense\n You shall ensure that the Delivery Item is adequately packed so as to protect against damage to the Delivery Item during the course of delivery; and\n(in the case of a Delivery Item of a fragile nature) that the Delivery Item shall be packed in a case or container of sufficient durability and strength and shall be encased in or surrounded by sufficient and suitable protective material inside that case or container such that the Delivery Item is guarded against damage that may result from any force, pressure or blows to which postal items are ordinarily subject during the course of delivery and that such Delivery Item shall bear the words \"FRAGILE\" prominently displayed in capital letters on the face of the case or container and above the address of the named addressee; and\n(in the case of a Delivery Item which is susceptible to damage by bending) that the Delivery Item shall be packed in a case or container of sufficient durability and strength to prevent the Delivery Item from being bent or otherwise damaged during the course of delivery and such case or container shall bear the words \"DO NOT BEND\" prominently displayed in capital letters on the face of the case or container and above the address of the named addressee.\n2.c You shall state on the address label or consignment note provided by RR EXPRESS in respect of each Delivery Item all information required in the address label, consignment note, waybill and/or invoice, including without limitation: \nYour name, address (including the postal code) and telephone number;\nThe addressee’s name, delivery address (including the postal code) and telephone number;\nThe Preferred Delivery Date and Preferred Time Zone;\nDescription of the contents of the Delivery Item; and\nSpecial precautions to be taken in respect of the Delivery Item e.g. \"FRAGILE\",\n\"PERISHABLE\", \"DO NOT BEND\" etc. \n3. RR EXPRESS’s Right to Inspect Contents\n3.a RR EXPRESS may, at any time, in its absolute and sole discretion, open and inspect the contents of the Delivery Item for any reason whatsoever including without limitation the verification of the contents of the Delivery Item. If upon such opening and inspection, the description and declaration of the contents of the Delivery Item is verified as being incorrect or misleading, RR EXPRESS shall charge to you the shipment charges applicable to the contents discovered. \n4. Refusal of Shipments \n4.a You hereby agree and acknowledge that RR EXPRESS may decline to deliver any item where: \n(1) the application for delivery does not comply with the Standard Terms and Conditions stipulated herein;\n(2) you fail to accurately describe and declare the contents of the Delivery Item;\n(3) the packing of the Delivery Item is deemed unacceptable for delivery;\n(4) delivery is prevented, impeded or otherwise made unsafe or difficult by reason of unforeseen events such an act of God or event of force majeure; or\n(5) you request any change to the scope of the RR EXPRESS Service to which RR EXPRESS does not agree to in writing;\n(6) RR EXPRESS is of the opinion that it is unable to deliver any item safely or legally including without limitation the following items;\n- Explosives, firearms or other offensive weapons, flammable or hazardous materials, poisonous or infectious substances, blood or blood products (whether infectious or not), dangerous or undesirable goods and all items prohibited by the International Air Transport Association, the International Civil Aviation Organization or any relevant government authority or under any applicable law or regulation;\n- Human or animal remains, memorial tablets or any items for use in religious ceremonies;\n- Live animals;\n- Credit cards, debit cards or cash cards;\n- Currency, cheques, bills or any bearer form negotiable instruments;\n- Share certificates or other documents evidencing title to securities;\n- Personal documents issued by government authorities such as identification cards, passports, driver’s licenses, birth certificates etc.;\n- Original copies of any record, drawing, document or electronic recording of which duplicates or copies have not been made and kept by you;\n- Documents containing a substantial amount of confidential information;\n- Precious metals and stones;\n- Illegal narcotics or drugs; or\n- Any package (or its contents thereof) of a value exceeding SGD800.00.\n4.b In the event that RR EXPRESS discovers during the course of delivery that a Delivery Item consists of any goods, items, products or materials referred to in Clauses 4.a(i), (ii) or (iii), RR EXPRESS reserves the right to dispose of the Delivery Item forthwith and shall notify you of the disposal within a reasonable period from the disposal. You shall bear any costs incurred or charges imposed by RR EXPRESS in connection with such disposal. \n5. Charges \n5.a In consideration of RR EXPRESS’s provision of the RR EXPRESS PTE LTD, you shall pay to RR EXPRESS such amount of fees as determined by RR EXPRESS upon your application for use of the RR EXPRESS PTE LTD (\"Fees\"). The schedule of Fees prevailing from time to time can be found at each of RR EXPRESS’s designated branches and offices offering the RR EXPRESS PTE LTD. \n5.b Notwithstanding Clause 5.a, RR EXPRESS reserves the right to claim the Fees from the addressee of the Delivery Item upon delivery. \n5.c There will be no refund of the Fees once paid to RR EXPRESS, save in cases where any of the events in Clause 10.a(e) result in delay in delivery or damage to the Delivery Item which RR EXPRESS deems significant. \n6. Outsourcing Transportation \n6.a RR EXPRESS has the right to enter into any sub-contract for performance of its obligations hereunder without prior notification to you provided always that RR EXPRESS shall remain at all times primarily responsible to you for its obligations.  \n7. Delivery Date \n7.a RR EXPRESS shall make every reasonable effort to deliver the Delivery Item to the addressee by the Preferred Delivery Date and during the Preferred Time Zone indicated by you on the consignment note, waybill and/or invoice and in accordance with the RR EXPRESS  PTE LTD Service delivery schedule prevailing from time to time. \n7.b In the event that you fail to specify the Preferred Delivery Date and/or Preferred Time Zone on the consignment note, waybill and/or invoice, the Delivery Item will be delivered in accordance with the RR EXPRESS  PTE LTD delivery schedule prevailing from time to time. \n7.c Notwithstanding Clauses 7.a and 7.b, you hereby agree and acknowledge that all deliveries are subject to potential delays including but not limited to delays resulting from adverse traffic conditions. In the event that RR EXPRESS is unable to deliver the Delivery Item by the Preferred Delivery Date and/or during the Preferred Time Zone, RR EXPRESS shall make every reasonable effort to deliver the Delivery Item on the day after the Preferred Delivery Date. \n7.d You may instruct RR EXPRESS to discontinue delivery of a Delivery Item, send the Delivery Item back to you, forward the Delivery Item to another addressee or to dispose of the Delivery Item, provided that the Delivery Item is still in RR EXPRESS’s possession and has not been handed over to the addressee. The costs arising from the aforesaid instructions shall be borne by you. Notwithstanding the foregoing, RR EXPRESS reserves the right to decline to accept such instructions for any reason whatsoever. In the event that RR EXPRESS declines to accept such instructions, you will be notified without undue delay. \n8. Deliveries and Undeliverables \n8.a Delivery is deemed have been completed where the Delivery Item is delivered to the addressee’s address as specified by you but not necessarily to the named addressee personally. \n8.b In the event that the addressee is found to be absent from the address specified by you and no other persons are present to take delivery of the Delivery Item, the Delivery Item will be held at any of RR EXPRESS’s offices or branches and a delivery failure report shall be made at such office or branch containing the following particulars: the attempted time and date of delivery and telephone number for inquiries regarding retrieval of the Delivery Item. \n8.c RR EXPRESS may deliver the Delivery Item to an alternative addressee and address specified by you provided only that such alternative addressee and address are clearly written on the address label, consignment note, waybill and/or invoice. \n8.d In the event that the named addressee refuses to take delivery of the Delivery Item or refuses to pay the Fees, RR EXPRESS is unable to identify or locate the named addressee after making every reasonable effort, the Delivery has been deemed by RR EXPRESS to be unacceptable for delivery or RR EXPRESS is unable to deliver the Delivery Item for any reason whatsoever, RR EXPRESS shall notify you of the delivery failure and seek your instructions as to the appropriate action to be taken, such as the disposal or re-delivery of the Delivery Item, within a reasonable period from the date of such delivery failure. All costs incurred by RR EXPRESS arising from such action shall borne by you. RR EXPRESS reserves the right to decline to accept such further instructions from you for any reason whatsoever. 58.5 In the event that you do not provide instructions regarding the appropriate action to be taken within a period of 90 days after RR EXPRESS has notified you of a delivery failure in accordance with Clause 8.d above, the Delivery Item may be released, sold by or otherwise disposed of by RR EXPRESS. Without prejudice to the foregoing, in the event that the contents of the Delivery Item are found by RR EXPRESS to be perishable or otherwise susceptible to changes in quality, RR EXPRESS has the right to immediately dispose of the item without waiting for the expiry of the 90-day period. \n8.e RR EXPRESS shall notify you of the disposal of the Delivery Item in accordance with Clause \n8.f above within a reasonable period after the disposal. You shall pay to RR EXPRESS all charges, including administrative fees and service charges, arising from the disposal of the Delivery Item by RR EXPRESS. RR EXPRESS may apply the proceeds of the sale of a Delivery Item (if any) against any such charges and shall return the balance of the proceeds (if any) to you. \n9. Loss or Damage \n9.a In the event that RR EXPRESS discovers that there has been loss of or damage to the Delivery Item, RR EXPRESS shall notify you of such loss or damage within a reasonable period from such loss or damage and shall seek instructions from you with respect to the appropriate action to be taken. RR EXPRESS reserves the right to decline to accept any further instructions for any reason whatsoever. \n9.b In the event that you do not provide further instructions regarding the appropriate action to be taken within a reasonable period of RR EXPRESS notifying you of the loss or damage, RR EXPRESS shall take such action in relation to the Delivery Item as it deems appropriate, including without limitation, re-delivery of the Delivery Item to you or retention of the Delivery Item, and shall notify you of the same. \n9.c All costs arising from further action taken in relation to the Delivery Item in accordance with Clauses 9.a and 9.b above shall be borne by you, unless the loss or damage to the Delivery Item was caused by RR EXPRESS’s gross negligence. \n10. Liability \n10.a RR EXPRESS shall not be liable for loss or damage arising from or in connection with: \n(1) the delivery of any of the articles set out in Clause 4.a(f) (where RR EXPRESS was not aware that the contents of a Delivery Item comprised or included such articles);\n(2) your failure to specify any special precautions to be taken in respect of a Delivery Item, as required under Clauses 2.a and 2.b(e), on the address label, consignment note, waybill and/or invoice;\n(3) the misalignment, wear and tear, de-arrangement, heat, mould, rot, discolouration, degeneration, explosion, ignition or the hazardous, perishable, corruptible, fragile, or brittle nature of the contents of the Delivery Item;\n(4) delay or confiscation by any government authority due to the discovery of prohibited contents of the Delivery Item; \n(5) RR EXPRESS’s failure to perform any of its obligations hereunder as a consequence of circumstances outside its control, including without limitation any act of God such as weather conditions, flood or earthquake, work stoppages, strikes, industrial disputes, war, any act of government, accidents, traffic obstructions or congestion, mechanical breakdown, or other events of force majeure; or 6\n(6) any acts or omissions of any party other than RR EXPRESS, including without limitation you, the named addressee, any government official or any sub-contractor engaged by RR EXPRESS (whether or not you had notice of any arrangement between RR EXPRESS or such sub-contractor).\n10.b RR EXPRESS shall not be liable for indirect or consequential loss or damage, including without limitation loss of profit, income, interest, future business or anticipated savings, even if the risk of such loss or damage was brought to RR EXPRESS’s attention before or after acceptance of the Delivery Item.\n10.c RR EXPRESS shall not be liable for delay or non-delivery of a Delivery Item arising from or in connection with the detention of the Delivery Item by any government authority.\n10.d For the avoidance of doubt, RR EXPRESS shall not in any way be liable or responsible for a Delivery Item prior to the Delivery Item being accepted by RR EXPRESS for delivery. \n11. Claims\n11.a Any claims for damage to the Delivery Item must be made within 14 days from the date on which RR EXPRESS accepts the Delivery Item for delivery, failing which RR EXPRESS shall have no liability whatsoever. \n11.b Any claims for loss of the Delivery Item must be made within 3 months from the Preferred Delivery Date in respect of that Delivery Item, failing which RR EXPRESS shall have no liability whatsoever. \n11.c All claims must be made in writing, accompanied by the original consignment note, waybill, relevant invoices and receipts and other supporting documents requested by RR EXPRESS and submitted to the following address: \n7 Woodlands Industrial Park E1 Singapore 757730 \nRR EXPRESS  PTE LTD \n11.d Claims are limited to one claim per Delivery Item, settlement of which shall be full and final settlement for all loss or damage in connection therewith. \n11.e Without prejudice to Clause 10 and provided that RR EXPRESS is satisfied that your claim is justified, RR EXPRESS’s liability for any loss of or damage to the Delivery Item shall be limited to the value of the Delivery Item as indicated by you on the consignment note, waybill or invoice provided to you upon acceptance of the Delivery Item by RR EXPRESS or SGD800.00 per Delivery Item, whichever is lower (\"Compensation Limits\"). \n11.f In the case of damage to the Delivery Item, the amount of compensation by RR EXPRESS shall be based on RR EXPRESS’s assessment of the extent of the damage to and the actual cash value of the contents of the Delivery Item provided always that the amount of compensation shall not exceed the Compensation Limits. In the case of loss of or damage to the Delivery Item, RR EXPRESS shall have the option of either replacing the Delivery Item or making monetary compensation within the Compensation Limits. \n11.g Save in cases of a delivery failure as described in Clause 8, RR EXPRESS’s liability for any loss or damage arising from RR EXPRESS’s failure to deliver a Delivery Item by the Preferred Delivery Date shall be limited to the amount of the Fees charged in respect of that Delivery Item. \n11.h For the avoidance of doubt, RR EXPRESS’s liability shall not exceed the Compensation Limits in the event that there is both damage to a Delivery Item as well as a delay in its delivery. \n12. Indemnity\n12.a You shall keep RR EXPRESS indemnified against all demands, claims, action, proceedings, costs, charges or expenses including but not limited to penalties, storage charges, retrieval and administrative costs, duties and taxes incurred, suffered or sustained by RR EXPRESS in connection with the RR EXPRESS  PTE LTD Service provided by RR EXPRESS. \n13. Governing Law  \n13.a The Standard Terms and Conditions set out herein shall be subject to and construed in accordance with the law of Singapore. The parties hereby irrevocably submit to the exclusive jurisdiction of the courts of Singapore and agree that all proceedings in relation to any dispute arising out of or in connection with these Standard Terms and Conditions shall be commenced in the courts of Singapore.\n\n13.b For the avoidance of doubt, these Standard Terms and Conditions shall (notwithstanding anything contained herein) by subject to the Postal Services Act (Chapter 237A) of Singapore (including any statutory modification or re-enactment thereof any rules, regulations and subsidiary legislation made or enacted thereunder) and any directions given by the IDA or pursuant to the conditions of any license granted by the IDA. \n14. Severability\n14.a The invalidity or unenforceability of any provision shall not affect any other part of these Standard Terms and Conditions.",
+        "kind": "policy",
+        "action": ""
+      }
+    ]
+  },
+  "/privacy-policy": {
+    "name": "Privacy Policy",
+    "title": "Privacy Policy | RR Express Singapore",
+    "description": "Read the RR Express Privacy Policy to learn how we collect, use, protect and manage personal information on our website.",
+    "keywords": "rr express privacy policy",
+    "heading": "Privacy Policy",
+    "intro": "Read the RR Express Privacy Policy to learn how we collect, use, protect and manage personal information on our website.",
+    "sections": [
+      {
+        "heading": "Privacy Policy",
+        "body": "RR Express Pte Ltd (\"RR EXPRESS\") values and respects the privacy of our customers and visitors to our Site and is committed to protecting the data it collects in accordance with the principles set out in this Policy. Through this Policy we seek to reassure users of the Site that we will not sell, share or rent user information to any third parties. By accessing this Site, you agree to be bound by this Privacy Policy. In the event you do not agree to be bound by the Policy please discontinue use of this site.\n\n\nCollection of Information\nRR EXPRESS collects information from the users of the Site at various points. For example, we may collect names, email addresses and other details, when:-\n- a user registers on our Site.\n- a user downloads content or requests to access selected areas of our Site.\n- a user submits an email.\n\n\nPassive collection of digital information also occurs in the form of content such as IP address, type of browser you use, operating system you utilise, content accessed, date/time of visit etc. While this information is not readily personally identifiable, it is collected for statistical and system administrative purposes and is designed to improve our web based services and overall user experience. We may use third-party services, such as Google Analytics, to collect aggregate information from visitors to our Site.\n\n\nWe may also use \"cookies\" (a file containing a small amount of information that is sent to your browser and stored on your hard drive), that allows us to identify your device, understand your use of our website and set your preferences for future visits. We may use this information to show/hide selected content and/or adjusts how the website responds to your activity. You can configure your browser to notify you when you receive a cookie. Please note, that some cookies we use are essential to our website’s operation, and that if you disable cookies altogether you will not be able to use, or perhaps access, parts of our website.\n\n\nTransfer of Personal Data Outside of Country Where It is Collected\nThe servers on which our Site(s) are located may not be within the geographic confines of your country. As such, you agree that any personal information supplied and/or the passive digital information collected, may be stored outside of your own country (or for users within the European Union, stored in a country outside of the EU zone).\nLinks to Other Websites\nThis website may contain links or references to other websites as a convenience to the user. Please be aware that RR EXPRESS is not responsible for the privacy practices or the content of other such websites and that, in any case, this Privacy Policy does not apply to those websites. We encourage you to read the privacy policy of every website you visit.\nChanges\nRR EXPRESS can revise this Privacy Policy from time to time. You agree to be bound by any such revisions and should therefore periodically visit this page to determine the current terms to which you are bound.\nContact Details\nShould you have any questions about this privacy notice, or about exercising your legal rights, please contact the Data Protection Officer using the details provided below:\n\nData Protection Officer\nRR Express Pte Ltd\n7 Woodlands Industrial Park E1, Singapore 757730\nhello@rrexpress.com.sg\nTerms of Use\nIn addition to agreeing with the above Privacy Policy, use of the website is governed by our Terms of Use.",
+        "kind": "policy",
+        "action": ""
+      }
+    ]
+  },
+  "/data-protection": {
+    "name": "Personal Data Protection",
+    "title": "Personal Data Protection | RR Express",
+    "description": "Learn how RR Express protects personal data and manages information in accordance with Singapore's Personal Data Protection Act (PDPA) requirements.",
+    "keywords": "personal data protection singapore",
+    "heading": "Personal Data Protection",
+    "intro": "Learn how RR Express protects personal data and manages information in accordance with Singapore's Personal Data Protection Act (PDPA) requirements.",
+    "sections": [
+      {
+        "heading": "Personal Data Protection",
+        "body": "This Data Protection Policy (“Policy”) sets out the basis which RR EXPRESS Pte Ltd (“RR EXPRESS”, “we”, “us”, or “our”) may collect, use, disclose or otherwise process personal data of the individual in accordance with the Singapore Personal Data Protection Act (“PDPA”). This policy applies to personal data in our possession or under our control, including personal data in the possession of organisations which we have engaged to collect, use, disclose or process personal data for our purposes.  \n\n\nPERSONAL DATA  \n* 1. Personal data means data, whether true or not, about an individual who can be identified:\n(a) from that data; or (b) from that data and other information to which we have or are likely to have access.  \n* 2. Depending on the nature of your interaction with us, some examples of personal data which we may collect from you include your full name and contact information such as your address, email address or mobile number, etc.\n* \n3. Other terms used in this policy shall have the meanings given to them in the PDPA (where the context so permits).\n \nCOLLECTION, USE AND DISCLOSURE OF PERSONAL DATA  \n   * 4. We generally collect personal data that (a) you knowingly and voluntarily provide in the course of or in connection with us, or via a third party who has been duly authorised by you to disclose your personal data to us (your “authorised representative”, after (i) you (or your authorised representative) have been notified of the purposes for which the data is collected, and (ii) you (or your authorised representative) have provided written consent to the collection and usage of your personal data for those purposes, or (b) collection and use of personal data without consent is permitted or required by the PDPA or other laws. We shall seek your consent before collecting any additional personal data and before using your personal data for a purpose which has not been notified to you (except where permitted or authorised by law).\n   *    * You have choices regarding the collection, use or disclosure of your personal data. If you choose not to provide us with the personal data described in this notice, we may not be in a position to perform the obligations listed in Clause 5 below. You have the right to object to the processing of your personal data and withdraw your consent in the manner described in clause 8 below.\n\n\n5. We may collect and use your personal data for any or all of the following purposes:\n\n\n- performing obligations in the course of or in connection with our provision of the goods and/or services requested by you; (b) verifying your identity;\n- responding to, handling, and processing queries, requests, applications, complaints, and feedback from you;\n- managing your relationship with us;\n- converting the personal data to anonymised data for the purposes of analytics and marketresearch;   \n- sending you marketing information about our goods or services including notifying you of our marketing events, initiatives, promotions and rewards schemes;\n- complying with any applicable laws, regulations, codes of practice, guidelines, or rules, or to assist in law enforcement and investigations conducted by any governmental and/or regulatory authority;\n- any other purposes for which you have provided the information;\n- transmitting to any unaffiliated third parties including our third party service providers and agents, and relevant governmental and/or regulatory authorities, whether in Singapore or abroad, for the aforementioned purposes; and\n- any other incidental business purposes related to or in connection with the above.\\\n- managing the safety of our premises and services.\n\n\nWe may collect, disclose or use your personal data pursuant to an exception under the PDPA or other written law such as during the following situations: \n   * to respond to an emergency that threatens your life, health and safety or of another individual;  \n   * and necessary in the national interest, for any investigation or proceedings \nIf you provide us with any Personal Data relating to a third party (e.g. addressee information from existing customers), by submitting such information to us, you represent to us that you have obtained the consent from the relevant party to provide us with their Personal Data for the respective purposes.\n\n\n6. We may disclose your personal data:\n- To our affiliated companies or any relevant parties, where such disclosure is required for performing obligations in the course of or in connection or with our provision of the goods or services requested by you; or\n- To third party service providers, agents and other organisations we have engaged to perform any of the functions listed in clause 5 above for us; or\n\n\n7. The purposes listed in the above clauses may continue to apply even in situations where your relationship with us (for example, pursuant to a contract) has been terminated or altered in any way, for a reasonable period thereafter (including, where applicable, a period to enable us to enforce our rights under any contract with you).\n               \nWITHDRAWING YOUR CONSENT  \n8. The consent that you provide for the collection, use and disclosure of your personal data will remain valid until such time it is being withdrawn by you in writing. You may withdraw consent and request us to stop collecting, using and/or disclosing your personal data for any or all of the purposes listed above by submitting your request in writing or via email to our Data Protection Officer at the contact details provided below.\n\n9. Upon receipt of your request to withdraw your consent, we may require reasonable time (depending on the complexity of the request and its impact on our relationship with you) for your request to be processed and for us to notify you of the consequences of us acceding to the same, including any legal consequences which may affect your rights and liabilities to us. In general, we shall seek to process your request within 14 days of receiving it.\n\n\n10. Whilst we respect your decision to withdraw your consent, please note that depending on the nature and scope of your request, we may not be in a position to continue providing our goods or services to you and we shall, in such circumstances, notify you before completing the processing of your request. Should you decide to cancel your withdrawal of consent, please inform your insurer or company.\n\n\n11. Please note that withdrawing consent does not affect our right to continue to collect, use and disclose personal data where such collection, use and disclose without consent is permitted or required under applicable laws. For the avoidance of doubt, such withdrawal of consent shall not require us to delete any personal data that has already been collected by us from our records. Such retention shall be subject to clauses 18 and 19 below.\n  \nACCESS TO AND CORRECTION OF PERSONAL DATA \n\n\n12. If you wish to make (a) an access request for access to a copy of the personal data which we hold about you or information about the ways in which we use or disclose your personal data, or (b) a correction request to correct or update any of your personal data which we hold about you, you may submit your request in writing or via email to our Data Protection Officer at the contact details provided below.\n\n\n13. We will respond to your access request within 30 days after receiving your request. We will generally provide reason (except where we are not required to do so under the PDPA), if we are unable to fulfil the access request.\n\n\n14. We will not provide information under the access requirement for:-\n\n\na. opinion data kept solely for an evaluative purpose;\nb. any examination, examination scripts and, prior to the release of examination results, examination results;\nc. the personal data of the beneficiaries of a private trust kept solely for the purpose of administering the trust;\nd. personal data kept by an arbitral institution or a mediation centre solely for the purposes of arbitration or mediation proceedings administered by the arbitral institution or mediation centre;\ne. documents related to a prosecution if all proceedings related to the prosecution have not been completed;\nf. personal data subject to legal privilege;\ng. personal data which, if disclosed, would reveal confidential commercial information that could, in the opinion of a reasonable person, harm the competitive position of the organisation;\nh. personal data collected, used or disclosed without consent pursuant to the exemptions in the PDPA, for the purposes of an investigation if the investigation and associated proceedings and appeals have not been completed;\ni. the personal data was collected or created by a mediator or arbitrator in the conduct of a mediation or arbitration for which he was appointed to act\n\n- under a collective agreement under the Industrial Relations Act (Cap. 136) or by agreement between the parties to the mediation or arbitration;\n- under any written law; or\n- by a court, arbitral institution or mediation centre.\n\n\nj. any request:-\n- That would unreasonably interfere with the operations of the organisation because of the repetitious or systematic nature of the requests;\n- If the burden or expense of providing access would be unreasonable to the organisation or disproportionate to the individual’s interests;\n- For information that does not exist or cannot be found;\n- For information that is trivial; and\n- That is otherwise frivolous or vexatious.\n\n\nk. personal data or other information shall not be provided to an individual if the provision of that personal data or information could reasonably be expected to:\n- Threaten the safety or physical or mental health of an individual other than the individual who made the request;\n- Cause immediate or grave harm to the safety or to the physical or mental health of the individual who made the request;\n- Reveal personal data about another individual;\n- Reveal the identity of an individual who has provided personal data about another individual and the individual providing the personal data does not consent to the disclosure of his/her identity; or is contrary to national interest.\nl. If personal data has been disclosed to a prescribed law enforcement agency without the consent of the individual or pursuant to the exemptions in the PDPA, we shall not be required to inform the individual of such disclosure.\n \nCORRECTION OF PERSONAL DATA  \n   * 15. If you wish to make a correction request to correct or update any of your personal data which we hold, you may submit your request via email to our Data Protection Officer at the contact details provided below.\n   * \n16. We will respond to your correction request as soon as reasonably possible. Should we not be able to correct the correction request within 14 days after receiving your request, we will inform you in writing via email of the time by which we will be able to fulfil your correction request. If we are unable to make a correction requested by you, we shall generally inform you of the reasons why we are unable to do so (except where we are not required to do so under the PDPA).\n   * \n17. Correction request will not be approved in respect of:\n      * \na. opinion data kept solely for an evaluative purpose;\n      * \nb. any examination conducted by an education institution, examination scripts and, prior to the release of examination results, examination results;\n      * \nc. the personal data of the beneficiaries of a private trust kept solely for the purpose of administering the trust;\n      * \nd. personal data kept by an arbitral institution or a mediation centre solely for the purposes of arbitration or mediation proceedings administered by the arbitral institution or mediation centre; or\n      * \ne. a document related to a prosecution if all proceedings related to the prosecution have not been completed.\nPROTECTION OF PERSONAL DATA  \n         * 18. To safeguard your personal data from unauthorised access, collection, use, disclosure, copying, modification, disposal or similar risks, we have introduced appropriate administrative, physical and technical measures such as up-to-date antivirus and firewall protection to secure all storage and transmission of personal data by us, and disclosing personal data both internally and to our authorised third party service providers and agents only on a need-to-know basis.\n         * \n19. You should be aware, however, that no method of transmission over the Internet or method of electronic storage is completely secure. While security cannot be guaranteed, we strive to protect the security of your information and are constantly reviewing and enhancing our information security measures.\n  \nACCURACY OF PERSONAL DATA  \n            * 20. We generally rely on personal data provided by you (or your authorised representative). In order to ensure that your personal data is current, complete and accurate, please update us through email to our DPO or your authorised representative.\n  \nRETENTION OF PERSONAL DATA  \n            * 21. We may retain your personal data for as long as it is necessary to fulfil the purposes for which they were collected, or as required or permitted by applicable laws.\n            * \n22. We will cease to retain your personal data, or remove the means by which the data can be associated with you, as soon as it is reasonable to assume that such retention no longer serves the purpose for which the personal data was collected, and is no longer necessary for legal or business purposes.\n  \nTRANSFERS OF PERSONAL DATA OUTSIDE OF SINGAPORE  \n               * 23. We do not transfer data out of Singapore. However, if we do so, we will obtain your consent for the transfer to be made and we will take steps to ensure that your personal data continues to receive a standard of protection that is at least comparable to that provided under the PDPA.\n  \nDATA PROTECTION OFFICER  \n               * 24. You may contact our Data Protection Officer if you have any enquiries or feedback on our personal data protection policies and procedures, or if you wish to make any request, through the following: • Email:hello@rrexpress.com.sg   \n  \nEFFECT OF POLICY AND CHANGES TO POLICY  \n               * 25. This policy applies in conjunction with any other policy, contractual clauses and consent clauses that apply in relation to the collection, use and disclosure of your personal data by us.\n               * \n26. We may revise this policy from time to time without any prior notice. Such updated policy will be available on our website at https://rrexpress.com.sg/privacy-policy.aspx.",
+        "kind": "policy",
+        "action": ""
+      }
+    ]
+  }
+}

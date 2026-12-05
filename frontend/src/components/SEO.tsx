@@ -1,7 +1,9 @@
 import { Helmet } from "react-helmet-async";
+import { canonicalOrigin } from "@/lib/sitemap-v3";
 
 interface SEOProps {
   title?: string;
+  exactTitle?: boolean;
   description?: string;
   keywords?: string;
   ogTitle?: string;
@@ -22,10 +24,10 @@ const SITE_NAME = "RR Express";
 const DEFAULT_DESCRIPTION =
   "RR Express - trusted courier & logistics provider in Singapore. Domestic courier, special delivery, international shipping, and cross-border truck services with 24/7 tracking and ePOD.";
 const DEFAULT_IMAGE = "/og-image.png";
-const BASE_URL = "https://rrexpress.com";
 
 const SEO = ({
   title,
+  exactTitle = false,
   description = DEFAULT_DESCRIPTION,
   keywords,
   ogTitle,
@@ -41,12 +43,12 @@ const SEO = ({
   noindex = false,
   structuredData,
 }: SEOProps) => {
-  const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} - Courier & Logistics Services`;
+  const fullTitle = title ? (exactTitle ? title : `${title} | ${SITE_NAME}`) : `${SITE_NAME} - Courier & Logistics Services`;
   const resolvedOgTitle = ogTitle || fullTitle;
   const resolvedOgDescription = ogDescription || description;
   const resolvedTwitterTitle = twitterTitle || resolvedOgTitle;
   const resolvedTwitterDescription = twitterDescription || resolvedOgDescription;
-  const resolvedOgImage = ogImage.startsWith("http") ? ogImage : `${BASE_URL}${ogImage}`;
+  const resolvedOgImage = ogImage.startsWith("http") ? ogImage : `${canonicalOrigin}${ogImage}`;
   const resolvedTwitterImage = twitterImage || resolvedOgImage;
   const resolvedCanonical = canonical || ogUrl;
 
@@ -69,7 +71,7 @@ const SEO = ({
       <meta property="og:image" content={resolvedOgImage} />
       {ogUrl && <meta property="og:url" content={ogUrl} />}
       <meta property="og:site_name" content={SITE_NAME} />
-      <meta property="og:locale" content="en_US" />
+      <meta property="og:locale" content="en_SG" />
 
       {/* Twitter Card */}
       <meta name="twitter:card" content={twitterCard} />

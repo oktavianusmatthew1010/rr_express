@@ -1,8 +1,12 @@
 import { Link } from "react-router-dom";
-import { usePublicContent } from "@/lib/public-content";
+import { useContentQuery, usePublicContent, resolveSection } from "@/lib/public-content";
+import { editorialKeys } from "@/lib/sitemap-v3";
+
+const legalPaths = ["/terms-conditions", "/privacy-policy", "/data-protection"] as const;
 
 const Footer = () => {
   const content = usePublicContent();
+  const { data } = useContentQuery();
   return (
     <footer className="mt-section-gap relative overflow-hidden rounded-t-[3rem] md:rounded-t-[5rem]">
       <div className="absolute inset-0 bg-navy z-0" />
@@ -36,7 +40,7 @@ const Footer = () => {
           <div className="lg:pl-8">
             <h4 className="label-caps text-express-fixed text-xs mb-6">{content.footerServices}</h4>
             <ul className="space-y-4 text-sm font-semibold">
-              {[[content.localLink, "/services#local-services"], [content.worldwideLink, "/services#worldwide-services"]].map(([label, path]) => (
+              {[[content.servicesLabel, "/services"], [content.localLink, "/services/domestic-delivery"], [content.worldwideLink, "/services/international-delivery"], [content.industriesLabel, "/industries"]].map(([label, path]) => (
                 <li key={path}>
                   <Link
                     to={path}
@@ -46,7 +50,7 @@ const Footer = () => {
                   </Link>
                 </li>
               ))}
-              <li><a href={content.trackingPortal} className="text-navy-dim/60 hover:text-white">{content.trackLink}</a></li>
+              <li><Link to="/tracking" className="text-navy-dim/60 hover:text-white">{content.trackLink}</Link></li>
               <li><a href={content.customerPortal} className="text-navy-dim/60 hover:text-white">{content.loginLabel}</a></li>
             </ul>
           </div>
@@ -56,15 +60,16 @@ const Footer = () => {
             <h4 className="label-caps text-express-fixed text-xs mb-6">{content.footerCompany}</h4>
             <ul className="space-y-4 text-sm font-semibold">
               <li>
-                <Link to="/about" className="text-navy-dim/60 hover:text-white transition-colors">
+                <Link to="/about-us" className="text-navy-dim/60 hover:text-white transition-colors">
                   {content.footerAbout}
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="text-navy-dim/60 hover:text-white transition-colors">
+                <Link to="/contact-us" className="text-navy-dim/60 hover:text-white transition-colors">
                   {content.contactLink}
                 </Link>
               </li>
+              <li><Link to="/blog" className="text-navy-dim/60 hover:text-white">{content.blogLabel}</Link></li>
             </ul>
           </div>
 
@@ -98,11 +103,12 @@ const Footer = () => {
             {" "}{content.creditPrefix} <a href={content.creditUrl} className="underline">{content.creditName}</a>.
           </p>
           <div className="flex flex-wrap gap-x-6 gap-y-3 text-xs font-semibold">
-            {Object.entries(content.policies).map(([path, policy]) => (
-              <Link key={path} to={`/${path}.aspx`} className="text-navy-dim/75 hover:text-white transition-colors">
-                {policy.title}
-              </Link>
-            ))}
+            {legalPaths.map((path) => {
+              const key = editorialKeys[path];
+              return <Link key={path} to={path} className="text-navy-dim/75 hover:text-white transition-colors">
+                {resolveSection(key, data?.[key]).name}
+              </Link>;
+            })}
           </div>
         </div>
       </div>

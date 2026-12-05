@@ -2,26 +2,27 @@ import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
-import LoadingSpinner from "@/components/LoadingSpinner";
 import { useBlogArticles } from "@/hooks/use-blog-articles";
+import { useEditorialPage } from "@/lib/public-content";
+import { canonicalOrigin } from "@/lib/sitemap-v3";
 
 const Blog = () => {
   const { articles, loading } = useBlogArticles();
+  const page = useEditorialPage("/blog");
+  const spotlight = page.sections[0];
+  const canonical = `${canonicalOrigin}/blog`;
   const featuredArticle = articles[0];
   const remainingArticles = articles.slice(1);
-
-  if (loading) {
-    return <LoadingSpinner message="Loading blog articles..." />;
-  }
 
   return (
     <div className="min-h-screen text-ink periwinkle-gradient overflow-x-hidden">
       <SEO
-        title="Blog - Logistics & Shipping Insights Singapore"
-        description="Expert insights on courier, freight, cross-border trucking, and supply-chain logistics in Singapore from RR Express's team. Guides, best practices, and industry trends."
-        keywords="logistics blog Singapore, courier blog, freight forwarding articles, cross-border trucking guide, supply chain Singapore, same-day delivery, ePOD, shipping best practices"
-        ogUrl="https://rrexpress.com/blog"
-        canonical="https://rrexpress.com/blog"
+        title={page.title}
+        exactTitle
+        description={page.description}
+        keywords={page.keywords}
+        ogUrl={canonical}
+        canonical={canonical}
         ogType="blog"
         structuredData={{
           "@context": "https://schema.org",
@@ -29,29 +30,29 @@ const Blog = () => {
             {
               "@type": "BreadcrumbList",
               itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://rrexpress.com/" },
-                { "@type": "ListItem", position: 2, name: "Blog", item: "https://rrexpress.com/blog" },
+                { "@type": "ListItem", position: 1, name: "Home", item: `${canonicalOrigin}/` },
+                { "@type": "ListItem", position: 2, name: page.name, item: canonical },
               ],
             },
             {
               "@type": "Blog",
               name: "RR Express Blog",
-              description: "Expert insights on courier, freight, and logistics",
-              url: "https://rrexpress.com/blog",
+              description: page.description,
+              url: canonical,
               publisher: {
                 "@type": "Organization",
                 name: "RR Express",
-                url: "https://rrexpress.com",
+                url: canonicalOrigin,
                 logo: {
                   "@type": "ImageObject",
-                  url: "https://rrexpress.com/og-image.png",
+                  url: `${canonicalOrigin}/og-image.png`,
                 },
               },
               blogPost: articles.map((article) => ({
                 "@type": "BlogPosting",
                 headline: article.title,
                 description: article.excerptText,
-                url: `https://rrexpress.com/blog/${article.slug}`,
+                url: `${canonical}/${article.slug}`,
                 datePublished: article.publishedAt || article.createdAt,
                 author: { "@type": "Organization", name: article.author || "RR Express" },
                 keywords: article.tags.join(", "),
@@ -72,10 +73,10 @@ const Blog = () => {
             Insights
           </p>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-extrabold leading-[1.08] tracking-tight text-navy mb-5 animate-fade-up" style={{ animationDelay: "0.05s" }}>
-            Our <span className="text-express italic">Blog</span>
+            {page.heading}
           </h1>
           <p className="text-lg text-ink-variant max-w-2xl mx-auto leading-relaxed animate-fade-up" style={{ animationDelay: "0.1s" }}>
-            Insights, guides, and industry news on courier, freight, and supply-chain logistics from our team.
+            {page.intro}
           </p>
         </div>
       </section>
@@ -84,11 +85,13 @@ const Blog = () => {
         <ol className="flex items-center gap-2 text-sm text-ink-variant font-medium">
           <li><Link to="/" className="hover:text-express transition-colors">Home</Link></li>
           <li><span className="mx-1 text-ink-variant/50">/</span></li>
-          <li className="text-navy font-bold">Blog</li>
+          <li className="text-navy font-bold">{page.name}</li>
         </ol>
       </nav>
 
-      {!featuredArticle ? (
+      {loading ? (
+        <p role="status" className="px-5 py-12 text-center text-ink-variant">Loading blog articles...</p>
+      ) : !featuredArticle ? (
         <section className="pb-20 pt-12">
           <div className="max-w-3xl mx-auto px-5 text-center">
             <div className="glass-panel rounded-[3rem] p-12">
@@ -104,6 +107,10 @@ const Blog = () => {
         <>
           <section className="pb-12 pt-8">
             <div className="max-w-7xl mx-auto px-5">
+              {spotlight && <div className="mb-6 max-w-2xl space-y-2">
+                <h2 className="font-display text-2xl font-extrabold text-navy">{spotlight.heading}</h2>
+                {spotlight.body && <p className="leading-relaxed text-ink-variant">{spotlight.body}</p>}
+              </div>}
               <Link
                 to={`/blog/${featuredArticle.slug}`}
                 className="group block glass-panel rounded-[3rem] overflow-hidden hover:-translate-y-2 transition-all duration-500"
@@ -125,9 +132,9 @@ const Blog = () => {
                         {featuredArticle.date}
                       </span>
                     </div>
-                    <h2 className="text-2xl md:text-3xl font-display font-extrabold text-navy mb-3 group-hover:text-express transition-colors">
+                    <h3 className="text-2xl md:text-3xl font-display font-extrabold text-navy mb-3 group-hover:text-express transition-colors">
                       {featuredArticle.title}
-                    </h2>
+                    </h3>
                     <p className="text-ink-variant leading-relaxed mb-4">{featuredArticle.excerptText}</p>
                     <div className="flex items-center gap-4">
                       <span className="text-ink-variant text-sm flex items-center gap-1.5">
@@ -135,7 +142,7 @@ const Blog = () => {
                         {featuredArticle.readTime}
                       </span>
                       <span className="text-express text-sm font-bold flex items-center gap-1.5 group-hover:gap-2.5 transition-all">
-                        Read Article
+                        {spotlight?.action || "Read Article"}
                         <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
                       </span>
                     </div>
