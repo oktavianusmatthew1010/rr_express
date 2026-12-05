@@ -35,9 +35,9 @@ export function SectionHeader({ id, label, title, intro, center }: { id?: string
   );
 }
 
-export function PageHero({ name, heading, tagline, intro, image, imageAlt, cardLabel, cardText, actions, facts }: {
-  name: string; heading: string; tagline?: string; intro?: string; image: string; imageAlt: string;
-  cardLabel: string; cardText: string; actions: ReactNode; facts: [string, string][];
+export function PageHero({ name, heading, tagline, intro, image, imageAlt, cardLabel, cardText, actions, facts, breadcrumbs = [] }: {
+  breadcrumbs?: [string, string][]; name: string; heading: string; tagline?: string; intro?: string; image: string; imageAlt: string;
+  cardLabel?: string; cardText?: string; actions: ReactNode; facts?: [string, string][];
 }) {
   return (
     <section className="relative isolate overflow-hidden pb-16 pt-32 periwinkle-gradient sm:pb-20 sm:pt-40">
@@ -46,6 +46,7 @@ export function PageHero({ name, heading, tagline, intro, image, imageAlt, cardL
         <div className="space-y-7 lg:col-span-7">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm font-semibold text-navy/60">
             <Link to="/" className="hover:text-express">Home</Link>
+            {breadcrumbs.map(([to, label]) => <span key={to} className="contents"><ChevronRight aria-hidden size={14} /><Link to={to} className="hover:text-express">{label}</Link></span>)}
             <ChevronRight aria-hidden size={14} />
             <span aria-current="page" className="text-navy">{name}</span>
           </nav>
@@ -60,14 +61,14 @@ export function PageHero({ name, heading, tagline, intro, image, imageAlt, cardL
           <div className="relative overflow-hidden rounded-[2rem] shadow-2xl shadow-navy/20">
             <img src={image} alt={imageAlt} fetchPriority="high" className="aspect-[4/3] w-full object-cover lg:aspect-[4/5]" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy/70 via-navy/10 to-transparent" />
-            <div className="absolute inset-x-5 bottom-5 rounded-2xl bg-white/95 p-5 backdrop-blur">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-express">{cardLabel}</p>
+            {cardText && <div className="absolute inset-x-5 bottom-5 rounded-2xl bg-white/95 p-5 backdrop-blur">
+              {cardLabel && <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-express">{cardLabel}</p>}
               <p className="mt-1 font-display text-lg font-bold leading-snug text-navy">{cardText}</p>
-            </div>
+            </div>}
           </div>
         </div>
       </div>
-      <div className={`${wrap} mt-14`}>
+      {!!facts?.length && <div className={`${wrap} mt-14`}>
         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-navy/10 bg-navy/10 lg:grid-cols-4">
           {facts.map(([value, label]) => (
             <div key={label} className="bg-white/90 px-5 py-6 sm:px-7">
@@ -76,7 +77,7 @@ export function PageHero({ name, heading, tagline, intro, image, imageAlt, cardL
             </div>
           ))}
         </dl>
-      </div>
+      </div>}
     </section>
   );
 }

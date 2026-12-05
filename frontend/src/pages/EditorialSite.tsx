@@ -10,6 +10,7 @@ import { ContactSection, TrackingForm } from "./CourierSite";
 import { ServicesOverview } from "./ServicesOverview";
 import { IndustriesOverview } from "./IndustriesOverview";
 import { DetailPage } from "./DetailPage";
+import { AboutOverview, CertificationsPage, OurStoryPage } from "./AboutPages";
 
 const wrap = "mx-auto w-full max-w-7xl px-5 sm:px-8";
 const card = "glass-panel rounded-[2rem]";
@@ -251,6 +252,9 @@ export function EditorialSite({ path }: { path: EditorialPath }) {
   if (path === "/industries") return <IndustriesOverview path={path} page={page} />;
   if (path.startsWith("/services/")) return <DetailPage path={path} page={page} group="/services" />;
   if (path.startsWith("/industries/")) return <DetailPage path={path} page={page} group="/industries" />;
+  if (path === "/about-us") return <AboutOverview path={path} page={page} />;
+  if (path === "/about-us/our-story") return <OurStoryPage path={path} page={page} />;
+  if (path === "/about-us/certifications-compliance") return <CertificationsPage path={path} page={page} />;
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-periwinkle text-ink periwinkle-gradient">
@@ -280,7 +284,7 @@ export function EditorialSite({ path }: { path: EditorialPath }) {
           </div>
         </section>
         {isContact && <ContactSection title={content.contactFormTitle} />}
-        {!!children.length && <Browse paths={children} heading={path === "/about-us" ? "Get to know RR Express" : page.name} />}
+        {!!children.length && <Browse paths={children} heading={page.name} />}
         {!!page.sections.length && <div className={`${wrap} space-y-5 py-8 sm:space-y-6 sm:py-10`}>
           {page.sections.map((section, index) => (
             <Fragment key={index}>
