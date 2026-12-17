@@ -1,0 +1,1053 @@
+From 37aafe6a241a3955860c45ae56f0d2af723e1daa Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 5 Dec 2026 12:26:53 +0700
+Subject: [PATCH 1/2] Redesign /industries page and share marketing layout
+ components
+
+- New IndustriesOverview for /industries: split hero with quick facts,
+  industry cards, personal vs business panels, numbered reasons, core
+  feature grid, partner logo wall and CTA band
+- Extract shared hero, CTA band, section header and parsing helpers into
+  components/marketing.tsx; ServicesOverview now uses them (no visual change)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015ouyJ5fKpugAtFfBwTnFdv
+---
+ frontend/src/components/marketing.tsx     | 110 ++++++++++
+ frontend/src/pages/EditorialSite.tsx      |   2 +
+ frontend/src/pages/IndustriesOverview.tsx | 252 ++++++++++++++++++++++
+ frontend/src/pages/ServicesOverview.tsx   | 123 ++---------
+ 4 files changed, 378 insertions(+), 109 deletions(-)
+ create mode 100644 frontend/src/components/marketing.tsx
+ create mode 100644 frontend/src/pages/IndustriesOverview.tsx
+
+diff --git a/frontend/src/components/marketing.tsx b/frontend/src/components/marketing.tsx
+new file mode 100644
+index 0000000..6dd493a
+--- /dev/null
++++ b/frontend/src/components/marketing.tsx
+@@ -0,0 +1,110 @@
++import type { ReactNode } from "react";
++import { Link } from "react-router-dom";
++import { ArrowRight, ChevronRight, PhoneCall } from "lucide-react";
++
++export const wrap = "mx-auto w-full max-w-7xl px-5 sm:px-8";
++export const eyebrow = "font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-express";
++export const h2 = "font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-navy sm:text-4xl";
++export const primaryBtn = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-express px-6 py-3 text-sm font-bold text-white shadow-lg shadow-express/20 transition hover:bg-express-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-express";
++export const ghostBtn = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-navy/15 bg-white px-6 py-3 text-sm font-bold text-navy transition hover:border-navy/30 hover:bg-periwinkle-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy";
++
++/** Parses "Title: description" lines (optionally bulleted with * or •). Returns null if any line doesn't fit. */
++export function parseTitledLines(body: string) {
++  const lines = body.split("\n").map((line) => line.trim()).filter(Boolean);
++  if (!lines.length) return null;
++  const items = lines.map((line) => /^(?:[*•]\s+)?([^:]{2,80}):\s+(.+)$/.exec(line));
++  if (items.some((match) => !match)) return null;
++  return items.map((match) => ({ title: match![1].trim(), description: match![2].trim() }));
++}
++
++export function Paragraphs({ body }: { body: string }) {
++  return (
++    <div className="space-y-3 text-base leading-relaxed text-ink-variant">
++      {body.split("\n").map((line) => line.trim()).filter(Boolean).map((line, i) => <p key={i}>{line.replace(/^[*•]\s+/, "")}</p>)}
++    </div>
++  );
++}
++
++export function SectionHeader({ id, label, title, intro, center }: { id?: string; label: string; title: string; intro?: string; center?: boolean }) {
++  return (
++    <div className={`max-w-2xl space-y-4 ${center ? "mx-auto text-center" : ""}`}>
++      <p className={eyebrow}>{label}</p>
++      <h2 id={id} className={h2}>{title}</h2>
++      {intro && <p className="text-lg leading-relaxed text-ink-variant">{intro}</p>}
++    </div>
++  );
++}
++
++export function PageHero({ name, heading, tagline, intro, image, imageAlt, cardLabel, cardText, actions, facts }: {
++  name: string; heading: string; tagline?: string; intro?: string; image: string; imageAlt: string;
++  cardLabel: string; cardText: string; actions: ReactNode; facts: [string, string][];
++}) {
++  return (
++    <section className="relative isolate overflow-hidden pb-16 pt-32 periwinkle-gradient sm:pb-20 sm:pt-40">
++      <div aria-hidden className="absolute -right-40 -top-40 -z-10 h-[32rem] w-[32rem] rounded-full bg-navy-fixed/60 blur-3xl" />
++      <div className={`${wrap} grid items-center gap-12 lg:grid-cols-12`}>
++        <div className="space-y-7 lg:col-span-7">
++          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm font-semibold text-navy/60">
++            <Link to="/" className="hover:text-express">Home</Link>
++            <ChevronRight aria-hidden size={14} />
++            <span aria-current="page" className="text-navy">{name}</span>
++          </nav>
++          {tagline && <p className="inline-flex items-center gap-2 rounded-full border border-express/15 bg-white px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-express">
++            <span className="h-1.5 w-1.5 rounded-full bg-express" /> {tagline}
++          </p>}
++          <h1 className="max-w-2xl font-display text-4xl font-extrabold leading-[1.04] tracking-tight text-navy sm:text-6xl">{heading}</h1>
++          {intro && <p className="max-w-xl text-lg leading-relaxed text-navy/75">{intro}</p>}
++          <div className="flex flex-wrap gap-3">{actions}</div>
++        </div>
++        <div className="relative lg:col-span-5">
++          <div className="relative overflow-hidden rounded-[2rem] shadow-2xl shadow-navy/20">
++            <img src={image} alt={imageAlt} fetchPriority="high" className="aspect-[4/3] w-full object-cover lg:aspect-[4/5]" />
++            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy/70 via-navy/10 to-transparent" />
++            <div className="absolute inset-x-5 bottom-5 rounded-2xl bg-white/95 p-5 backdrop-blur">
++              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-express">{cardLabel}</p>
++              <p className="mt-1 font-display text-lg font-bold leading-snug text-navy">{cardText}</p>
++            </div>
++          </div>
++        </div>
++      </div>
++      <div className={`${wrap} mt-14`}>
++        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-navy/10 bg-navy/10 lg:grid-cols-4">
++          {facts.map(([value, label]) => (
++            <div key={label} className="bg-white/90 px-5 py-6 sm:px-7">
++              <dt className="text-sm text-ink-variant">{label}</dt>
++              <dd className="mt-1 font-display text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">{value}</dd>
++            </div>
++          ))}
++        </dl>
++      </div>
++    </section>
++  );
++}
++
++export function CtaBand({ heading, body, action, to, phone }: { heading: string; body?: string; action: string; to: string; phone: string }) {
++  return (
++    <section className="pb-20 sm:pb-24">
++      <div className={wrap}>
++        <div className="relative isolate overflow-hidden rounded-[2rem] bg-navy px-6 py-12 text-white sm:px-12 sm:py-16">
++          <div aria-hidden className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-express/30 blur-3xl" />
++          <div aria-hidden className="absolute -bottom-32 -left-16 -z-10 h-80 w-80 rounded-full bg-navy-soft/40 blur-3xl" />
++          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
++            <div className="max-w-2xl space-y-3">
++              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-white/60">Talk to our team</p>
++              <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{heading}</h2>
++              {body && <p className="text-lg leading-relaxed text-white/80">{body}</p>}
++            </div>
++            <div className="flex flex-wrap gap-3">
++              <Link to={to} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-express px-6 py-3 text-sm font-bold text-white transition hover:bg-express-container">
++                {action}<ArrowRight aria-hidden size={17} />
++              </Link>
++              <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/10">
++                <PhoneCall aria-hidden size={17} /> Call us
++              </a>
++            </div>
++          </div>
++        </div>
++      </div>
++    </section>
++  );
++}
+diff --git a/frontend/src/pages/EditorialSite.tsx b/frontend/src/pages/EditorialSite.tsx
+index 7c0be32..fee8598 100644
+--- a/frontend/src/pages/EditorialSite.tsx
++++ b/frontend/src/pages/EditorialSite.tsx
+@@ -8,6 +8,7 @@ import { useContentQuery, useEditorialPage, usePublicContent, resolveSection } f
+ import { canonicalOrigin, childPages, editorialKeys, type Certification, type EditorialPage, type EditorialPath } from "@/lib/sitemap-v3";
+ import { ContactSection, TrackingForm } from "./CourierSite";
+ import { ServicesOverview } from "./ServicesOverview";
++import { IndustriesOverview } from "./IndustriesOverview";
+ 
+ const wrap = "mx-auto w-full max-w-7xl px-5 sm:px-8";
+ const card = "glass-panel rounded-[2rem]";
+@@ -246,6 +247,7 @@ export function EditorialSite({ path }: { path: EditorialPath }) {
+   const canonical = `${canonicalOrigin}${path}`;
+ 
+   if (path === "/services") return <ServicesOverview path={path} page={page} />;
++  if (path === "/industries") return <IndustriesOverview path={path} page={page} />;
+ 
+   return (
+     <div className="min-h-screen overflow-x-hidden bg-periwinkle text-ink periwinkle-gradient">
+diff --git a/frontend/src/pages/IndustriesOverview.tsx b/frontend/src/pages/IndustriesOverview.tsx
+new file mode 100644
+index 0000000..be317e5
+--- /dev/null
++++ b/frontend/src/pages/IndustriesOverview.tsx
+@@ -0,0 +1,252 @@
++import { Link } from "react-router-dom";
++import {
++  ArrowRight, ArrowUpRight, Banknote, BadgeCheck, Building2, Camera, Clock, Cpu, Factory, FileLock2, Gift, Globe2,
++  Headphones, Laptop, Layers, Lock, MapPinned, Package, Plug, ShieldCheck, Smartphone, Stethoscope, Timer, User,
++  Watch, Zap, type LucideIcon,
++} from "lucide-react";
++import Navbar from "@/components/Navbar";
++import Footer from "@/components/Footer";
++import SEO from "@/components/SEO";
++import { CtaBand, PageHero, Paragraphs, SectionHeader, ghostBtn, h2, parseTitledLines, primaryBtn, wrap } from "@/components/marketing";
++import { resolveSection, useContentQuery, usePublicContent } from "@/lib/public-content";
++import { canonicalOrigin, childPages, editorialKeys, type EditorialPage, type EditorialPath } from "@/lib/sitemap-v3";
++
++type Section = EditorialPage["sections"][number];
++
++const industryIcons: Record<string, LucideIcon> = {
++  "medical-devices-healthcare": Stethoscope,
++  "luxury-watches-branded-goods": Watch,
++  "corporate-it-laptop-onboarding": Laptop,
++  "electronic-components": Cpu,
++  "industrial-engineering": Factory,
++  electronics: Smartphone,
++};
++
++const itemIcons: [RegExp, LucideIcon][] = [
++  [/gift|special|birthday/i, Gift],
++  [/express|pickup|same.?day|urgent/i, Zap],
++  [/international|global|worldwide/i, Globe2],
++  [/24\/7 service|platform|book/i, Clock],
++  [/corporate|trusted by/i, Building2],
++  [/document/i, FileLock2],
++  [/bulk|volume/i, Layers],
++  [/experience|year/i, BadgeCheck],
++  [/one.?stop/i, Package],
++  [/gps|tracking/i, MapPinned],
++  [/secur/i, Lock],
++  [/support|service/i, Headphones],
++  [/on.?demand|7 days/i, Timer],
++  [/proof|photo|signature/i, Camera],
++  [/insur/i, ShieldCheck],
++  [/cash/i, Banknote],
++  [/api|integration/i, Plug],
++];
++const iconFor = (title: string) => itemIcons.find(([pattern]) => pattern.test(title))?.[1] ?? Package;
++
++function IndustryGrid({ paths }: { paths: EditorialPath[] }) {
++  const { data } = useContentQuery();
++  return (
++    <section id="industries" aria-labelledby="industries-heading" className="scroll-mt-28 bg-white py-20 sm:py-24">
++      <div className={wrap}>
++        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
++          <SectionHeader id="industries-heading" label="Sectors we serve" title="Industries we specialise in"
++            intro="Handling, security and timing requirements differ by sector. Our teams know what each one needs." />
++          <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-navy/50">{String(paths.length).padStart(2, "0")} industries</p>
++        </div>
++        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
++          {paths.map((path) => {
++            const page = resolveSection(editorialKeys[path], data?.[editorialKeys[path]]);
++            const Icon = industryIcons[path.split("/").pop() ?? ""] ?? Package;
++            return (
++              <li key={path}>
++                <Link to={path}
++                  className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-navy/10 bg-white p-7 transition hover:-translate-y-1 hover:border-navy/20 hover:shadow-[0_24px_48px_-24px_rgba(0,22,65,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy sm:p-8">
++                  <Icon aria-hidden strokeWidth={1} className="pointer-events-none absolute -bottom-6 -right-6 h-36 w-36 text-navy/[0.04] transition-colors group-hover:text-express/[0.08]" />
++                  <span className="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-periwinkle text-navy transition-colors group-hover:bg-express group-hover:text-white">
++                    <Icon aria-hidden size={26} strokeWidth={1.75} />
++                  </span>
++                  <h3 className="font-display text-xl font-bold text-navy">{page.name}</h3>
++                  <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-variant">{page.description}</p>
++                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-navy transition-colors group-hover:text-express">
++                    View solutions <span className="sr-only">for {page.name}</span>
++                    <ArrowUpRight aria-hidden size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
++                  </span>
++                </Link>
++              </li>
++            );
++          })}
++        </ul>
++      </div>
++    </section>
++  );
++}
++
++function AudiencePanels({ sections }: { sections: Section[] }) {
++  return (
++    <section aria-labelledby="audience-heading" className="py-20 periwinkle-gradient sm:py-24">
++      <div className={wrap}>
++        <SectionHeader id="audience-heading" center label="Personal & business" title="Delivery solutions for every customer" />
++        <div className="mt-12 grid gap-6 lg:grid-cols-2">
++          {sections.map((section, index) => {
++            const items = parseTitledLines(section.body);
++            const dark = index % 2 === 1;
++            const HeaderIcon = dark ? Building2 : User;
++            return (
++              <article key={index} className={`flex flex-col rounded-[2rem] p-8 sm:p-10 ${dark ? "bg-navy text-white" : "border border-navy/10 bg-white"}`}>
++                <div className="mb-8 flex items-center gap-4">
++                  <span className={`flex h-12 w-12 items-center justify-center rounded-xl ${dark ? "bg-white/10 text-white" : "bg-express/10 text-express"}`}>
++                    <HeaderIcon aria-hidden size={22} strokeWidth={1.75} />
++                  </span>
++                  <h3 className={`font-display text-2xl font-extrabold tracking-tight ${dark ? "text-white" : "text-navy"}`}>{section.heading}</h3>
++                </div>
++                {items ? (
++                  <ul className={`flex-1 divide-y ${dark ? "divide-white/10" : "divide-navy/10"}`}>
++                    {items.map(({ title, description }) => {
++                      const Icon = iconFor(title);
++                      return (
++                        <li key={title} className="flex gap-4 py-5 first:pt-0 last:pb-0">
++                          <Icon aria-hidden size={20} strokeWidth={1.75} className={`mt-0.5 shrink-0 ${dark ? "text-white/70" : "text-express"}`} />
++                          <div>
++                            <p className={`font-bold ${dark ? "text-white" : "text-navy"}`}>{title}</p>
++                            <p className={`mt-1 text-sm leading-relaxed ${dark ? "text-white/70" : "text-ink-variant"}`}>{description}</p>
++                          </div>
++                        </li>
++                      );
++                    })}
++                  </ul>
++                ) : <Paragraphs body={section.body} />}
++                <Link to="/contact-us#contact-form"
++                  className={`mt-8 inline-flex items-center gap-2 self-start text-sm font-bold ${dark ? "text-white hover:text-white/80" : "text-navy hover:text-express"}`}>
++                  {dark ? "Set up a business account" : "Book a delivery"} <ArrowRight aria-hidden size={16} />
++                </Link>
++              </article>
++            );
++          })}
++        </div>
++      </div>
++    </section>
++  );
++}
++
++function Reasons({ section }: { section: Section }) {
++  const items = parseTitledLines(section.body);
++  return (
++    <section aria-labelledby="reasons-heading" className="bg-white py-20 sm:py-24">
++      <div className={`${wrap} grid gap-12 lg:grid-cols-12 lg:gap-16`}>
++        <div className="space-y-6 lg:col-span-5">
++          <SectionHeader id="reasons-heading" label="Why RR Express" title={section.heading} />
++          <div className="relative overflow-hidden rounded-3xl">
++            <img src="/images/rr-source-values.webp" alt="Warehouse aisle with stocked pallet racking" loading="lazy" className="aspect-[4/3] w-full object-cover" />
++            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy/40 to-transparent" />
++          </div>
++        </div>
++        <div className="lg:col-span-7">
++          {items ? (
++            <ol className="grid gap-x-8 sm:grid-cols-2">
++              {items.map(({ title, description }, i) => (
++                <li key={title} className="border-t border-navy/10 py-7">
++                  <p className="font-mono text-xs font-bold text-express">{String(i + 1).padStart(2, "0")}</p>
++                  <h3 className="mt-3 font-display text-lg font-bold text-navy">{title}</h3>
++                  <p className="mt-1.5 text-sm leading-relaxed text-ink-variant">{description}</p>
++                </li>
++              ))}
++            </ol>
++          ) : <Paragraphs body={section.body} />}
++        </div>
++      </div>
++    </section>
++  );
++}
++
++function CoreFeatures({ section }: { section: Section }) {
++  const items = parseTitledLines(section.body);
++  return (
++    <section aria-labelledby="features-heading" className="bg-periwinkle py-20 sm:py-24">
++      <div className={wrap}>
++        <SectionHeader id="features-heading" center label="Included as standard" title={section.heading} />
++        {items ? (
++          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
++            {items.map(({ title, description }) => {
++              const Icon = iconFor(title);
++              return (
++                <li key={title} className="flex items-start gap-4 rounded-2xl border border-navy/10 bg-white p-6">
++                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy text-white">
++                    <Icon aria-hidden size={20} strokeWidth={1.75} />
++                  </span>
++                  <div>
++                    <h3 className="font-display text-base font-bold leading-snug text-navy">{title}</h3>
++                    <p className="mt-1 text-sm leading-relaxed text-ink-variant">{description}</p>
++                  </div>
++                </li>
++              );
++            })}
++          </ul>
++        ) : <div className="mx-auto mt-10 max-w-3xl"><Paragraphs body={section.body} /></div>}
++      </div>
++    </section>
++  );
++}
++
++function Partners({ section, logos }: { section: Section; logos: string[] }) {
++  return (
++    <section aria-labelledby="partners-heading" className="bg-white py-20 sm:py-24">
++      <div className={wrap}>
++        <SectionHeader id="partners-heading" center label="Our clients & partners" title={section.heading} intro={section.body || undefined} />
++        <ul aria-label="RR Express clients and network partners" className="mt-12 grid grid-cols-3 gap-px overflow-hidden rounded-3xl border border-navy/10 bg-navy/10 sm:grid-cols-5 lg:grid-cols-7">
++          {logos.map((src, index) => (
++            <li key={`${src}-${index}`} className="flex h-24 items-center justify-center bg-white p-5">
++              <img src={src} alt="" loading="lazy" className="max-h-10 w-full object-contain opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0" />
++            </li>
++          ))}
++        </ul>
++      </div>
++    </section>
++  );
++}
++
++export function IndustriesOverview({ path, page }: { path: EditorialPath; page: EditorialPage }) {
++  const content = usePublicContent();
++  const children = childPages(path);
++  const canonical = `${canonicalOrigin}${path}`;
++  const partners = page.sections.find((section) => section.kind === "partners");
++  const copy = page.sections.filter((section) => section.kind === "copy");
++  const cta = page.sections.find((section) => section.kind === "cta");
++  const [audience, reasons, features, rest] = [copy.slice(0, 2), copy[2], copy[3], copy.slice(4)];
++
++  return (
++    <div className="min-h-screen overflow-x-hidden bg-white text-ink">
++      <SEO title={page.title} exactTitle description={page.description} keywords={page.keywords}
++        canonical={canonical} ogUrl={canonical} ogImage={content.heroImage} />
++      <Navbar />
++      <main id="main-content">
++        <PageHero name={page.name} heading={page.heading} tagline="Industry solutions" intro={page.intro}
++          image="/images/rr-source-feature-4.webp" imageAlt="Warehouse worker carrying a carton between stocked shelves"
++          cardLabel="Sector expertise" cardText="Secure, compliant handling for healthcare, luxury, IT, electronics and industrial goods."
++          actions={<>
++            <Link to="/contact-us#contact-form" className={primaryBtn}>{content.quoteLabel}<ArrowRight aria-hidden size={17} /></Link>
++            <a href="#industries" className={ghostBtn}>Explore industries</a>
++          </>}
++          facts={[["365,000+", "Clients served"], ["Since 2006", "In logistics"], ["24/7", "GPS tracking"], ["Photo + e-sign", "Proof of delivery"]]} />
++
++        {!!children.length && <IndustryGrid paths={children} />}
++        {!!audience.length && <AudiencePanels sections={audience} />}
++        {reasons && <Reasons section={reasons} />}
++        {features && <CoreFeatures section={features} />}
++        {rest.map((section, index) => (
++          <section key={index} className="bg-white py-16">
++            <div className={`${wrap} max-w-4xl space-y-4`}>
++              {section.heading && <h2 className={h2}>{section.heading}</h2>}
++              <Paragraphs body={section.body} />
++            </div>
++          </section>
++        ))}
++        {partners && <Partners section={partners} logos={content.partners} />}
++
++        <CtaBand heading={cta?.heading || "Need a delivery partner for your industry?"}
++          body={cta?.body || "Tell us what you ship and how often. We’ll recommend the right service and handling."}
++          action={cta?.action || "Talk to our team"} to={cta?.link || "/contact-us#contact-form"} phone={content.phone} />
++      </main>
++      <Footer />
++    </div>
++  );
++}
+diff --git a/frontend/src/pages/ServicesOverview.tsx b/frontend/src/pages/ServicesOverview.tsx
+index 743139d..c4f30d9 100644
+--- a/frontend/src/pages/ServicesOverview.tsx
++++ b/frontend/src/pages/ServicesOverview.tsx
+@@ -1,21 +1,16 @@
+ import { Link } from "react-router-dom";
+ import {
+-  ArrowRight, ArrowUpRight, Boxes, CalendarCheck, ChevronRight, Clock, FileCheck2, FileText, Globe2, Headphones,
+-  MapPin, Navigation, Package, PhoneCall, Route, ShieldCheck, Ship, Stethoscope, Timer, Truck, Zap,
++  ArrowRight, ArrowUpRight, Boxes, CalendarCheck, Clock, FileCheck2, FileText, Globe2, Headphones,
++  MapPin, Navigation, Package, Route, ShieldCheck, Ship, Stethoscope, Timer, Truck, Zap,
+   type LucideIcon,
+ } from "lucide-react";
+ import Navbar from "@/components/Navbar";
+ import Footer from "@/components/Footer";
+ import SEO from "@/components/SEO";
++import { CtaBand, PageHero, Paragraphs, SectionHeader, eyebrow, ghostBtn, h2, primaryBtn, wrap } from "@/components/marketing";
+ import { resolveSection, useContentQuery, usePublicContent } from "@/lib/public-content";
+ import { canonicalOrigin, childPages, editorialKeys, type EditorialPage, type EditorialPath } from "@/lib/sitemap-v3";
+ 
+-const wrap = "mx-auto w-full max-w-7xl px-5 sm:px-8";
+-const eyebrow = "font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-express";
+-const h2 = "font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-navy sm:text-4xl";
+-const primaryBtn = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-express px-6 py-3 text-sm font-bold text-white shadow-lg shadow-express/20 transition hover:bg-express-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-express";
+-const ghostBtn = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-navy/15 bg-white px-6 py-3 text-sm font-bold text-navy transition hover:border-navy/30 hover:bg-periwinkle-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy";
+-
+ const serviceIcons: Record<string, LucideIcon> = {
+   "domestic-delivery": Package,
+   "international-delivery": Globe2,
+@@ -53,24 +48,6 @@ function parseFeatureList(body: string) {
+   return { intro: lines[0], items };
+ }
+ 
+-function Paragraphs({ body }: { body: string }) {
+-  return (
+-    <div className="space-y-3 text-base leading-relaxed text-ink-variant">
+-      {body.split("\n").map((line) => line.trim()).filter(Boolean).map((line, i) => <p key={i}>{line}</p>)}
+-    </div>
+-  );
+-}
+-
+-function SectionHeader({ label, title, intro, center }: { label: string; title: string; intro?: string; center?: boolean }) {
+-  return (
+-    <div className={`max-w-2xl space-y-4 ${center ? "mx-auto text-center" : ""}`}>
+-      <p className={eyebrow}>{label}</p>
+-      <h2 className={h2}>{title}</h2>
+-      {intro && <p className="text-lg leading-relaxed text-ink-variant">{intro}</p>}
+-    </div>
+-  );
+-}
+-
+ function ServiceCatalogue({ paths }: { paths: EditorialPath[] }) {
+   const { data } = useContentQuery();
+   return (
+@@ -188,7 +165,6 @@ export function ServicesOverview({ path, page }: { path: EditorialPath; page: Ed
+     { id: "local-services", label: "Local services · Singapore", image: "/images/rr-source-feature-3.webp", imageAlt: "RR Express courier handing a parcel to a customer" },
+     { id: "worldwide-services", label: "Worldwide services", image: "/images/rr-source-about-3.webp", imageAlt: "Aerial view of a cargo ship berthed at a port" },
+   ];
+-  const phoneHref = `tel:${content.phone.replace(/[^+\d]/g, "")}`;
+ 
+   return (
+     <div className="min-h-screen overflow-x-hidden bg-white text-ink">
+@@ -196,59 +172,14 @@ export function ServicesOverview({ path, page }: { path: EditorialPath; page: Ed
+         canonical={canonical} ogUrl={canonical} ogImage={content.heroImage} />
+       <Navbar />
+       <main id="main-content">
+-        {/* Hero */}
+-        <section className="relative isolate overflow-hidden pb-16 pt-32 sm:pb-20 sm:pt-40 periwinkle-gradient">
+-          <div aria-hidden className="absolute -right-40 -top-40 -z-10 h-[32rem] w-[32rem] rounded-full bg-navy-fixed/60 blur-3xl" />
+-          <div className={`${wrap} grid items-center gap-12 lg:grid-cols-12`}>
+-            <div className="space-y-7 lg:col-span-7">
+-              <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm font-semibold text-navy/60">
+-                <Link to="/" className="hover:text-express">Home</Link>
+-                <ChevronRight aria-hidden size={14} />
+-                <span aria-current="page" className="text-navy">{page.name}</span>
+-              </nav>
+-              <p className="inline-flex items-center gap-2 rounded-full border border-express/15 bg-white px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-express">
+-                <span className="h-1.5 w-1.5 rounded-full bg-express" /> {tagline || "Courier & Logistics"}
+-              </p>
+-              <h1 className="max-w-2xl font-display text-4xl font-extrabold leading-[1.04] tracking-tight text-navy sm:text-6xl">
+-                {page.heading}
+-              </h1>
+-              {!!introRest.length && <p className="max-w-xl text-lg leading-relaxed text-navy/75">{introRest.join(" ")}</p>}
+-              <div className="flex flex-wrap gap-3">
+-                <Link to="/contact-us#contact-form" className={primaryBtn}>{content.quoteLabel}<ArrowRight aria-hidden size={17} /></Link>
+-                <a href="#all-services" className={ghostBtn}>View all services</a>
+-              </div>
+-            </div>
+-            <div className="relative lg:col-span-5">
+-              <div className="relative overflow-hidden rounded-[2rem] shadow-2xl shadow-navy/20">
+-                <img src="/images/rr-source-about-2.webp" alt="Container ship and cranes at a busy cargo port" fetchPriority="high"
+-                  className="aspect-[4/3] w-full object-cover lg:aspect-[4/5]" />
+-                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy/70 via-navy/10 to-transparent" />
+-                <div className="absolute inset-x-5 bottom-5 rounded-2xl bg-white/95 p-5 backdrop-blur">
+-                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-express">Since 2013</p>
+-                  <p className="mt-1 font-display text-lg font-bold leading-snug text-navy">
+-                    Singapore courier, freight &amp; logistics — locally and worldwide.
+-                  </p>
+-                </div>
+-              </div>
+-            </div>
+-          </div>
+-          {/* Quick facts */}
+-          <div className={`${wrap} mt-14`}>
+-            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-navy/10 bg-navy/10 lg:grid-cols-4">
+-              {[
+-                ["365,000+", "Clients served"],
+-                ["15+ years", "Delivery experience"],
+-                ["2 hours", "Fastest urgent service"],
+-                ["SG ⇄ MY", "Cross-border trucking"],
+-              ].map(([value, label]) => (
+-                <div key={label} className="bg-white/90 px-5 py-6 sm:px-7">
+-                  <dt className="text-sm text-ink-variant">{label}</dt>
+-                  <dd className="mt-1 font-display text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">{value}</dd>
+-                </div>
+-              ))}
+-            </dl>
+-          </div>
+-        </section>
++        <PageHero name={page.name} heading={page.heading} tagline={tagline || "Courier & Logistics"} intro={introRest.join(" ")}
++          image="/images/rr-source-about-2.webp" imageAlt="Container ship and cranes at a busy cargo port"
++          cardLabel="Since 2013" cardText="Singapore courier, freight & logistics — locally and worldwide."
++          actions={<>
++            <Link to="/contact-us#contact-form" className={primaryBtn}>{content.quoteLabel}<ArrowRight aria-hidden size={17} /></Link>
++            <a href="#all-services" className={ghostBtn}>View all services</a>
++          </>}
++          facts={[["365,000+", "Clients served"], ["15+ years", "Delivery experience"], ["2 hours", "Fastest urgent service"], ["SG ⇄ MY", "Cross-border trucking"]]} />
+ 
+         {!!children.length && <ServiceCatalogue paths={children} />}
+ 
+@@ -260,7 +191,7 @@ export function ServicesOverview({ path, page }: { path: EditorialPath; page: Ed
+         {/* Assurances */}
+         <section aria-labelledby="why-heading" className="bg-white py-20 sm:py-24">
+           <div className={wrap}>
+-            <div id="why-heading"><SectionHeader center label="Why RR Express" title="Built for businesses that can’t afford a missed delivery" /></div>
++            <SectionHeader id="why-heading" center label="Why RR Express" title="Built for businesses that can’t afford a missed delivery" />
+             <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+               {assurances.map(({ icon: Icon, title, text }) => (
+                 <li key={title} className="space-y-3 border-t-2 border-navy/10 pt-6">
+@@ -273,34 +204,8 @@ export function ServicesOverview({ path, page }: { path: EditorialPath; page: Ed
+           </div>
+         </section>
+ 
+-        {/* CTA */}
+-        {cta && (
+-          <section className="pb-20 sm:pb-24">
+-            <div className={wrap}>
+-              <div className="relative isolate overflow-hidden rounded-[2rem] bg-navy px-6 py-12 text-white sm:px-12 sm:py-16">
+-                <div aria-hidden className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-express/30 blur-3xl" />
+-                <div aria-hidden className="absolute -bottom-32 -left-16 -z-10 h-80 w-80 rounded-full bg-navy-soft/40 blur-3xl" />
+-                <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+-                  <div className="max-w-2xl space-y-3">
+-                    <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-white/60">Talk to our team</p>
+-                    {cta.heading && <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{cta.heading}</h2>}
+-                    {cta.body && <p className="text-lg leading-relaxed text-white/80">{cta.body}</p>}
+-                  </div>
+-                  <div className="flex flex-wrap gap-3">
+-                    <Link to={cta.link || "/contact-us#contact-form"}
+-                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-express px-6 py-3 text-sm font-bold text-white transition hover:bg-express-container">
+-                      {cta.action || content.contactLabel}<ArrowRight aria-hidden size={17} />
+-                    </Link>
+-                    <a href={phoneHref}
+-                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/10">
+-                      <PhoneCall aria-hidden size={17} /> Call us
+-                    </a>
+-                  </div>
+-                </div>
+-              </div>
+-            </div>
+-          </section>
+-        )}
++        {cta && <CtaBand heading={cta.heading || "Ready to ship?"} body={cta.body} action={cta.action || content.contactLabel}
++          to={cta.link || "/contact-us#contact-form"} phone={content.phone} />}
+       </main>
+       <Footer />
+     </div>
+-- 
+2.43.0
+
+
+From c7ae3def8f56c43f308d52287d934c70e6ef87d2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 5 Dec 2026 12:30:38 +0700
+Subject: [PATCH 2/2] Redesign all /services/* detail pages with a shared
+ template
+
+- New ServiceDetailPage used by all nine service pages: hero with
+  breadcrumb, service badge and "at a glance" card; overview with a
+  sticky quote card; icon benefit grid; numbered how-it-works steps;
+  partner logos; FAQ accordion; links to other services; CTA band
+- Sections are detected from the editable content (steps, title/description
+  pairs, FAQ) and fall back to plain text when the copy doesn't fit
+- Move the partner logo wall into components/marketing.tsx
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015ouyJ5fKpugAtFfBwTnFdv
+---
+ frontend/src/components/marketing.tsx     |  17 ++
+ frontend/src/pages/EditorialSite.tsx      |   2 +
+ frontend/src/pages/IndustriesOverview.tsx |  21 +-
+ frontend/src/pages/ServiceDetailPage.tsx  | 332 ++++++++++++++++++++++
+ 4 files changed, 353 insertions(+), 19 deletions(-)
+ create mode 100644 frontend/src/pages/ServiceDetailPage.tsx
+
+diff --git a/frontend/src/components/marketing.tsx b/frontend/src/components/marketing.tsx
+index 6dd493a..7b7a6e7 100644
+--- a/frontend/src/components/marketing.tsx
++++ b/frontend/src/components/marketing.tsx
+@@ -108,3 +108,20 @@ export function CtaBand({ heading, body, action, to, phone }: { heading: string;
+     </section>
+   );
+ }
++
++export function LogoWall({ heading, body, logos, label = "Our clients & partners" }: { heading: string; body?: string; logos: string[]; label?: string }) {
++  return (
++    <section aria-labelledby="partners-heading" className="bg-white py-20 sm:py-24">
++      <div className={wrap}>
++        <SectionHeader id="partners-heading" center label={label} title={heading} intro={body || undefined} />
++        <ul aria-label="RR Express clients and network partners" className="mt-12 grid grid-cols-3 gap-px overflow-hidden rounded-3xl border border-navy/10 bg-navy/10 sm:grid-cols-5 lg:grid-cols-7">
++          {logos.map((src, index) => (
++            <li key={`${src}-${index}`} className="flex h-24 items-center justify-center bg-white p-5">
++              <img src={src} alt="" loading="lazy" className="max-h-10 w-full object-contain opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0" />
++            </li>
++          ))}
++        </ul>
++      </div>
++    </section>
++  );
++}
+diff --git a/frontend/src/pages/EditorialSite.tsx b/frontend/src/pages/EditorialSite.tsx
+index fee8598..62ce1a9 100644
+--- a/frontend/src/pages/EditorialSite.tsx
++++ b/frontend/src/pages/EditorialSite.tsx
+@@ -9,6 +9,7 @@ import { canonicalOrigin, childPages, editorialKeys, type Certification, type Ed
+ import { ContactSection, TrackingForm } from "./CourierSite";
+ import { ServicesOverview } from "./ServicesOverview";
+ import { IndustriesOverview } from "./IndustriesOverview";
++import { ServiceDetailPage } from "./ServiceDetailPage";
+ 
+ const wrap = "mx-auto w-full max-w-7xl px-5 sm:px-8";
+ const card = "glass-panel rounded-[2rem]";
+@@ -248,6 +249,7 @@ export function EditorialSite({ path }: { path: EditorialPath }) {
+ 
+   if (path === "/services") return <ServicesOverview path={path} page={page} />;
+   if (path === "/industries") return <IndustriesOverview path={path} page={page} />;
++  if (path.startsWith("/services/")) return <ServiceDetailPage path={path} page={page} />;
+ 
+   return (
+     <div className="min-h-screen overflow-x-hidden bg-periwinkle text-ink periwinkle-gradient">
+diff --git a/frontend/src/pages/IndustriesOverview.tsx b/frontend/src/pages/IndustriesOverview.tsx
+index be317e5..fcd2085 100644
+--- a/frontend/src/pages/IndustriesOverview.tsx
++++ b/frontend/src/pages/IndustriesOverview.tsx
+@@ -7,7 +7,7 @@ import {
+ import Navbar from "@/components/Navbar";
+ import Footer from "@/components/Footer";
+ import SEO from "@/components/SEO";
+-import { CtaBand, PageHero, Paragraphs, SectionHeader, ghostBtn, h2, parseTitledLines, primaryBtn, wrap } from "@/components/marketing";
++import { CtaBand, LogoWall, PageHero, Paragraphs, SectionHeader, ghostBtn, h2, parseTitledLines, primaryBtn, wrap } from "@/components/marketing";
+ import { resolveSection, useContentQuery, usePublicContent } from "@/lib/public-content";
+ import { canonicalOrigin, childPages, editorialKeys, type EditorialPage, type EditorialPath } from "@/lib/sitemap-v3";
+ 
+@@ -187,23 +187,6 @@ function CoreFeatures({ section }: { section: Section }) {
+   );
+ }
+ 
+-function Partners({ section, logos }: { section: Section; logos: string[] }) {
+-  return (
+-    <section aria-labelledby="partners-heading" className="bg-white py-20 sm:py-24">
+-      <div className={wrap}>
+-        <SectionHeader id="partners-heading" center label="Our clients & partners" title={section.heading} intro={section.body || undefined} />
+-        <ul aria-label="RR Express clients and network partners" className="mt-12 grid grid-cols-3 gap-px overflow-hidden rounded-3xl border border-navy/10 bg-navy/10 sm:grid-cols-5 lg:grid-cols-7">
+-          {logos.map((src, index) => (
+-            <li key={`${src}-${index}`} className="flex h-24 items-center justify-center bg-white p-5">
+-              <img src={src} alt="" loading="lazy" className="max-h-10 w-full object-contain opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0" />
+-            </li>
+-          ))}
+-        </ul>
+-      </div>
+-    </section>
+-  );
+-}
+-
+ export function IndustriesOverview({ path, page }: { path: EditorialPath; page: EditorialPage }) {
+   const content = usePublicContent();
+   const children = childPages(path);
+@@ -240,7 +223,7 @@ export function IndustriesOverview({ path, page }: { path: EditorialPath; page:
+             </div>
+           </section>
+         ))}
+-        {partners && <Partners section={partners} logos={content.partners} />}
++        {partners && <LogoWall heading={partners.heading} body={partners.body} logos={content.partners} />}
+ 
+         <CtaBand heading={cta?.heading || "Need a delivery partner for your industry?"}
+           body={cta?.body || "Tell us what you ship and how often. We’ll recommend the right service and handling."}
+diff --git a/frontend/src/pages/ServiceDetailPage.tsx b/frontend/src/pages/ServiceDetailPage.tsx
+new file mode 100644
+index 0000000..7571282
+--- /dev/null
++++ b/frontend/src/pages/ServiceDetailPage.tsx
+@@ -0,0 +1,332 @@
++import { Link } from "react-router-dom";
++import {
++  ArrowRight, ArrowUpRight, BadgeCheck, Banknote, Boxes, Building2, CalendarCheck, Camera, CheckCircle2, ChevronDown,
++  ChevronRight, Clock, FileCheck2, Gauge, Globe2, Headphones, Layers, Lock, Mail, MapPinned, Moon, Package, PhoneCall,
++  Plane, Route, ShieldCheck, Ship, Stethoscope, Timer, Truck, Wallet, Zap, type LucideIcon,
++} from "lucide-react";
++import Navbar from "@/components/Navbar";
++import Footer from "@/components/Footer";
++import SEO from "@/components/SEO";
++import { CtaBand, LogoWall, Paragraphs, SectionHeader, ghostBtn, h2, primaryBtn, wrap } from "@/components/marketing";
++import { resolveSection, useContentQuery, usePublicContent } from "@/lib/public-content";
++import { canonicalOrigin, childPages, editorialKeys, type EditorialPage, type EditorialPath } from "@/lib/sitemap-v3";
++
++type Section = EditorialPage["sections"][number];
++type Item = { title: string; description: string };
++
++const serviceIcons: Record<string, LucideIcon> = {
++  "domestic-delivery": Package,
++  "international-delivery": Globe2,
++  "freight-forwarding": Ship,
++  "truck-delivery": Truck,
++  "on-demand-delivery": Zap,
++  "next-day-delivery": CalendarCheck,
++  "same-day-delivery": Timer,
++  "medical-specialised-delivery": Stethoscope,
++  "cross-border-delivery": Route,
++};
++
++const serviceImages: Record<string, [string, string]> = {
++  "domestic-delivery": ["/images/rr-source-feature-3.webp", "Courier handing a parcel to a customer"],
++  "international-delivery": ["/images/rr-source-feature-1.webp", "Cargo vessel at sea viewed from above"],
++  "freight-forwarding": ["/images/rr-source-about-2.webp", "Container ship and cranes at a cargo port"],
++  "truck-delivery": ["/images/rr-source-values.webp", "Warehouse aisle with stocked pallet racking"],
++  "on-demand-delivery": ["/images/rr-source-feature-3.webp", "Courier handing a parcel to a customer"],
++  "next-day-delivery": ["/images/rr-source-feature-4.webp", "Warehouse worker carrying a carton"],
++  "same-day-delivery": ["/images/rr-source-feature-3.webp", "Courier handing a parcel to a customer"],
++  "medical-specialised-delivery": ["/images/rr-source-feature-4.webp", "Warehouse worker carrying a carton"],
++  "cross-border-delivery": ["/images/rr-source-about-3.webp", "Aerial view of a cargo ship berthed at a port"],
++};
++
++const itemIcons: [RegExp, LucideIcon][] = [
++  [/expert|experience|year/i, BadgeCheck],
++  [/flexible|speed|option/i, Gauge],
++  [/track|traceab|visib|gps/i, MapPinned],
++  [/secure|safe|reliab/i, ShieldCheck],
++  [/business|corporate/i, Building2],
++  [/proof|photo|signature/i, Camera],
++  [/priority|urgent|time.?critical|fast|rapid|express/i, Zap],
++  [/late|overnight|cut.?off/i, Moon],
++  [/customs|clearance|document|paperwork|compliance/i, FileCheck2],
++  [/global|worldwide|network|international/i, Globe2],
++  [/air/i, Plane],
++  [/sea|ocean/i, Ship],
++  [/route|lane|direct|cross/i, Route],
++  [/pric|cost|budget|rate/i, Wallet],
++  [/cash|payment/i, Banknote],
++  [/support|team|service/i, Headphones],
++  [/bulk|volume|consolidat/i, Layers],
++  [/capacity|cargo|freight/i, Boxes],
++  [/handl|protocol|care/i, Lock],
++  [/window|schedul|eta|on.?time/i, Clock],
++];
++const iconFor = (title: string) => itemIcons.find(([pattern]) => pattern.test(title))?.[1] ?? CheckCircle2;
++
++const lines = (body: string) => body.split("\n").map((line) => line.trim()).filter(Boolean);
++const clean = (line: string) => line.replace(/^[*•]\s+/, "").trim();
++const isStep = (line: string) => /^(?:[*•]\s+)?step\s*\d+\s*[—–:-]/i.test(line);
++
++/** "intro (optional), then title/description pairs". Titles are short; descriptions are sentences. */
++function parsePairs(body: string): { intro?: string; items: Item[] } | null {
++  const all = lines(body);
++  const offset = all.length % 2;
++  if (all.length - offset < 4) return null;
++  const items: Item[] = [];
++  for (let i = offset; i < all.length; i += 2) {
++    const title = clean(all[i]).replace(/^step\s*\d+\s*[—–:-]\s*/i, "");
++    if (title.length > 70 || /[.!?]$/.test(title)) return null;
++    items.push({ title, description: clean(all[i + 1]) });
++  }
++  return { intro: offset ? all[0] : undefined, items };
++}
++
++function Overview({ section, name }: { section: Section; name: string }) {
++  const content = usePublicContent();
++  const list = lines(section.body);
++  const shortList = list.length >= 2 && list.length <= 8 && list.every((line) => line.length < 48 && !/[.!?]$/.test(line));
++  return (
++    <section aria-labelledby="overview-heading" className="bg-white py-20 sm:py-24">
++      <div className={`${wrap} grid gap-12 lg:grid-cols-12 lg:gap-16`}>
++        <div className="space-y-6 lg:col-span-7">
++          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-express">Overview</p>
++          <h2 id="overview-heading" className={h2}>{section.heading}</h2>
++          {shortList ? (
++            <ul className="grid gap-3 sm:grid-cols-2">
++              {list.map((line) => (
++                <li key={line} className="flex items-center gap-3 rounded-2xl border border-navy/10 bg-periwinkle-soft px-5 py-4 font-bold text-navy">
++                  <Route aria-hidden size={20} strokeWidth={1.75} className="shrink-0 text-express" /> {clean(line)}
++                </li>
++              ))}
++            </ul>
++          ) : (
++            <div className="text-lg [&_p]:text-lg"><Paragraphs body={section.body} /></div>
++          )}
++        </div>
++        <aside className="lg:col-span-5">
++          <div className="space-y-5 rounded-3xl border border-navy/10 bg-periwinkle p-7 sm:p-8 lg:sticky lg:top-32">
++            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-navy/60">Get started</p>
++            <h3 className="font-display text-2xl font-extrabold leading-tight text-navy">Get a quote for {name.toLowerCase()}</h3>
++            <p className="text-sm leading-relaxed text-ink-variant">Tell us what you’re sending, where it’s going and when it needs to arrive. We’ll reply with the best option and price.</p>
++            <Link to="/contact-us#contact-form" className={`${primaryBtn} w-full`}>{content.quoteLabel}<ArrowRight aria-hidden size={17} /></Link>
++            <div className="space-y-3 border-t border-navy/10 pt-5 text-sm">
++              <a href={`tel:${content.phone.replace(/[^+\d]/g, "")}`} className="flex items-center gap-3 font-semibold text-navy hover:text-express">
++                <PhoneCall aria-hidden size={17} className="text-express" /> {content.phone}
++              </a>
++              <a href={`mailto:${content.email}`} className="flex items-center gap-3 font-semibold text-navy hover:text-express">
++                <Mail aria-hidden size={17} className="text-express" /> {content.email}
++              </a>
++            </div>
++          </div>
++        </aside>
++      </div>
++    </section>
++  );
++}
++
++function Benefits({ section, parsed }: { section: Section; parsed: NonNullable<ReturnType<typeof parsePairs>> }) {
++  return (
++    <section aria-labelledby="benefits-heading" className="py-20 periwinkle-gradient sm:py-24">
++      <div className={wrap}>
++        <SectionHeader id="benefits-heading" label="Why RR Express" title={section.heading} intro={parsed.intro} />
++        <ul className="mt-12 flex flex-wrap justify-center gap-4">
++          {parsed.items.map(({ title, description }) => {
++            const Icon = iconFor(title);
++            const width = parsed.items.length === 4 ? "lg:w-[calc(25%-0.75rem)]" : "lg:w-[calc(33.333%-0.667rem)]";
++            return (
++              <li key={title} className={`w-full sm:w-[calc(50%-0.5rem)] ${width} flex flex-col gap-4 rounded-2xl border border-navy/10 bg-white p-7 transition hover:border-navy/20 hover:shadow-[0_16px_40px_-16px_rgba(0,22,65,0.22)]`}>
++                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-white">
++                  <Icon aria-hidden size={22} strokeWidth={1.75} />
++                </span>
++                <div className="space-y-1.5">
++                  <h3 className="font-display text-lg font-bold text-navy">{title}</h3>
++                  <p className="text-sm leading-relaxed text-ink-variant">{description}</p>
++                </div>
++              </li>
++            );
++          })}
++        </ul>
++      </div>
++    </section>
++  );
++}
++
++function Steps({ section, items }: { section: Section; items: Item[] }) {
++  return (
++    <section aria-labelledby="steps-heading" className="bg-white py-20 sm:py-24">
++      <div className={wrap}>
++        <SectionHeader id="steps-heading" center label="How it works" title={section.heading} />
++        <ol className={`relative mt-14 grid gap-10 sm:grid-cols-2 ${items.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
++          <span aria-hidden className="absolute left-[12.5%] right-[12.5%] top-6 hidden h-px bg-gradient-to-r from-navy/0 via-navy/20 to-navy/0 lg:block" />
++          {items.map(({ title, description }, i) => (
++            <li key={title} className="relative text-center">
++              <span className="relative mx-auto flex h-12 w-12 items-center justify-center rounded-full border-4 border-white bg-express font-mono text-sm font-bold text-white shadow-lg shadow-express/25">
++                {i + 1}
++              </span>
++              <h3 className="mt-5 font-display text-lg font-bold text-navy">{title}</h3>
++              <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-ink-variant">{description}</p>
++            </li>
++          ))}
++        </ol>
++      </div>
++    </section>
++  );
++}
++
++function FaqSection({ section }: { section: Section }) {
++  const items: { q: string; a: string[] }[] = [];
++  for (const line of lines(section.body)) {
++    if (line.endsWith("?")) items.push({ q: line, a: [] });
++    else items.at(-1)?.a.push(line);
++  }
++  const valid = items.length && items.every(({ a }) => a.length);
++  return (
++    <section aria-labelledby="faq-heading" className="bg-periwinkle py-20 sm:py-24">
++      <div className={`${wrap} grid gap-10 lg:grid-cols-12`}>
++        <div className="lg:col-span-4">
++          <SectionHeader id="faq-heading" label="Questions" title={section.heading === "FAQ" ? "Frequently asked questions" : section.heading} />
++        </div>
++        <div className="lg:col-span-8">
++          {valid ? (
++            <div className="divide-y divide-navy/10 overflow-hidden rounded-2xl border border-navy/10 bg-white">
++              {items.map(({ q, a }) => (
++                <details key={q} className="group">
++                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-bold text-navy hover:bg-periwinkle-soft [&::-webkit-details-marker]:hidden">
++                    {q}
++                    <ChevronDown aria-hidden size={20} className="shrink-0 text-express transition-transform group-open:rotate-180" />
++                  </summary>
++                  <p className="px-6 pb-6 leading-relaxed text-ink-variant">{a.join(" ")}</p>
++                </details>
++              ))}
++            </div>
++          ) : <Paragraphs body={section.body} />}
++        </div>
++      </div>
++    </section>
++  );
++}
++
++function OtherServices({ current }: { current: EditorialPath }) {
++  const { data } = useContentQuery();
++  const siblings = childPages("/services").filter((path) => path !== current);
++  return (
++    <section aria-labelledby="more-heading" className="bg-white py-20 sm:py-24">
++      <div className={wrap}>
++        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
++          <SectionHeader id="more-heading" label="More from RR Express" title="Explore other services" />
++          <Link to="/services" className={ghostBtn}>All services <ArrowRight aria-hidden size={17} /></Link>
++        </div>
++        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
++          {siblings.map((path) => {
++            const page = resolveSection(editorialKeys[path], data?.[editorialKeys[path]]);
++            const Icon = serviceIcons[path.split("/").pop() ?? ""] ?? Package;
++            return (
++              <li key={path}>
++                <Link to={path} className="group flex h-full items-center gap-4 rounded-2xl border border-navy/10 bg-white p-4 transition hover:border-navy/25 hover:bg-periwinkle-soft">
++                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-periwinkle text-navy transition-colors group-hover:bg-express group-hover:text-white">
++                    <Icon aria-hidden size={19} strokeWidth={1.75} />
++                  </span>
++                  <span className="flex-1 font-bold text-navy">{page.name}</span>
++                  <ArrowUpRight aria-hidden size={16} className="text-navy/40 transition group-hover:text-express" />
++                </Link>
++              </li>
++            );
++          })}
++        </ul>
++      </div>
++    </section>
++  );
++}
++
++export function ServiceDetailPage({ path, page }: { path: EditorialPath; page: EditorialPage }) {
++  const content = usePublicContent();
++  const { data } = useContentQuery();
++  const slug = path.split("/").pop() ?? "";
++  const Icon = serviceIcons[slug] ?? Package;
++  const [image, imageAlt] = serviceImages[slug] ?? [content.heroImage, ""];
++  const canonical = `${canonicalOrigin}${path}`;
++  const parentName = resolveSection(editorialKeys["/services"], data?.[editorialKeys["/services"]]).name;
++
++  const copy = page.sections.filter((section) => section.kind === "copy");
++  const overview = copy[0];
++  const stepsSection = copy.slice(1).find((section) => lines(section.body).some(isStep));
++  const steps = stepsSection && parsePairs(stepsSection.body);
++  const benefitsSection = copy.slice(1).find((section) => section !== stepsSection && parsePairs(section.body));
++  const benefits = benefitsSection && parsePairs(benefitsSection.body);
++  const others = copy.slice(1).filter((section) => section !== stepsSection && section !== benefitsSection);
++  const partners = page.sections.find((section) => section.kind === "partners");
++  const faq = page.sections.find((section) => section.kind === "faq");
++  const cta = page.sections.find((section) => section.kind === "cta");
++
++  return (
++    <div className="min-h-screen overflow-x-hidden bg-white text-ink">
++      <SEO title={page.title} exactTitle description={page.description} keywords={page.keywords}
++        canonical={canonical} ogUrl={canonical} ogImage={image} />
++      <Navbar />
++      <main id="main-content">
++        {/* Hero */}
++        <section className="relative isolate overflow-hidden pb-16 pt-32 periwinkle-gradient sm:pb-20 sm:pt-40">
++          <div aria-hidden className="absolute -right-40 -top-40 -z-10 h-[32rem] w-[32rem] rounded-full bg-navy-fixed/60 blur-3xl" />
++          <div className={`${wrap} grid items-center gap-12 lg:grid-cols-12`}>
++            <div className="space-y-7 lg:col-span-7">
++              <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm font-semibold text-navy/60">
++                <Link to="/" className="hover:text-express">Home</Link>
++                <ChevronRight aria-hidden size={14} />
++                <Link to="/services" className="hover:text-express">{parentName}</Link>
++                <ChevronRight aria-hidden size={14} />
++                <span aria-current="page" className="text-navy">{page.name}</span>
++              </nav>
++              <p className="inline-flex items-center gap-2.5 rounded-full border border-express/15 bg-white py-1.5 pl-1.5 pr-4 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-express">
++                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-express text-white"><Icon aria-hidden size={13} /></span>
++                {page.name}
++              </p>
++              <h1 className="max-w-2xl font-display text-4xl font-extrabold leading-[1.04] tracking-tight text-navy sm:text-6xl">{page.heading}</h1>
++              {page.intro && <p className="max-w-xl text-lg leading-relaxed text-navy/75">{page.intro}</p>}
++              <div className="flex flex-wrap gap-3">
++                <Link to="/contact-us#contact-form" className={primaryBtn}>{content.quoteLabel}<ArrowRight aria-hidden size={17} /></Link>
++                <a href={content.trackingPortal} target="_blank" rel="noreferrer" className={ghostBtn}>Track a parcel <ArrowUpRight aria-hidden size={16} /></a>
++              </div>
++            </div>
++            <div className="relative lg:col-span-5">
++              <div className="relative overflow-hidden rounded-[2rem] shadow-2xl shadow-navy/20">
++                <img src={image} alt={imageAlt} fetchPriority="high" className="aspect-[4/3] w-full object-cover" />
++                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent" />
++              </div>
++              {!!benefits?.items.length && (
++                <div className="relative -mt-16 mx-5 rounded-2xl border border-navy/10 bg-white p-5 shadow-xl shadow-navy/10 sm:mx-8">
++                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-express">At a glance</p>
++                  <ul className="mt-3 space-y-2">
++                    {benefits.items.slice(0, 3).map(({ title }) => (
++                      <li key={title} className="flex items-center gap-2.5 text-sm font-semibold text-navy">
++                        <CheckCircle2 aria-hidden size={17} className="shrink-0 text-express" /> {title}
++                      </li>
++                    ))}
++                  </ul>
++                </div>
++              )}
++            </div>
++          </div>
++        </section>
++
++        {overview && <Overview section={overview} name={page.name} />}
++        {benefitsSection && benefits && <Benefits section={benefitsSection} parsed={benefits} />}
++        {stepsSection && (steps
++          ? <Steps section={stepsSection} items={steps.items} />
++          : <section className="bg-white py-16"><div className={`${wrap} max-w-4xl space-y-4`}><h2 className={h2}>{stepsSection.heading}</h2><Paragraphs body={stepsSection.body} /></div></section>)}
++        {others.map((section, index) => (
++          <section key={index} className="bg-white py-16">
++            <div className={`${wrap} max-w-4xl space-y-4`}>
++              {section.heading && <h2 className={h2}>{section.heading}</h2>}
++              <Paragraphs body={section.body} />
++            </div>
++          </section>
++        ))}
++        {partners && <LogoWall heading={partners.heading} body={partners.body} logos={content.partners} />}
++        {faq && <FaqSection section={faq} />}
++        <OtherServices current={path} />
++        <CtaBand heading={cta?.heading || "Ready to ship?"} body={cta?.body} action={cta?.action || content.contactLabel}
++          to={cta?.link || "/contact-us#contact-form"} phone={content.phone} />
++      </main>
++      <Footer />
++    </div>
++  );
++}
+-- 
+2.43.0
+

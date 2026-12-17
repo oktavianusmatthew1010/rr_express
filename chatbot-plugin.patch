@@ -1,0 +1,90 @@
+From a4ef5727cd749f41f8d351991f5a330fc2165e55 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 5 Dec 2026 13:34:56 +0700
+Subject: [PATCH] Add Optimark support chatbot to every page
+
+- Load the Optimark chatbot plugin (rr_express_support) from index.html
+  so the "Chat with us" button appears site-wide
+- Stop rendering the old canned-reply FloatingChat on blog, portfolio and
+  legacy service pages so two chat bubbles don't overlap (component file
+  kept in case it's needed again)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015ouyJ5fKpugAtFfBwTnFdv
+---
+ frontend/index.html  |  5 +++++
+ frontend/src/App.tsx | 26 +-------------------------
+ 2 files changed, 6 insertions(+), 25 deletions(-)
+
+diff --git a/frontend/index.html b/frontend/index.html
+index 78cb6f2..1ef523f 100644
+--- a/frontend/index.html
++++ b/frontend/index.html
+@@ -49,5 +49,10 @@
+   <body>
+     <div id="root"></div>
+     <script type="module" src="/src/main.tsx"></script>
++    <!-- Optimark customer-support chatbot -->
++    <script src="https://cs-chat.optimark.ai/chatbot-plugin.js"
++      data-market="PH"
++      data-company="rr_express_support"
++      data-lock-company="true" defer></script>
+   </body>
+ </html>
+diff --git a/frontend/src/App.tsx b/frontend/src/App.tsx
+index d96da11..2fc0db5 100644
+--- a/frontend/src/App.tsx
++++ b/frontend/src/App.tsx
+@@ -1,4 +1,4 @@
+-import { Suspense, lazy, useEffect, useState } from 'react';
++import { Suspense, lazy, useEffect } from 'react';
+ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+ import { Toaster } from '@/components/ui/sonner';
+@@ -35,35 +35,12 @@ const HeroSlidesManager = lazy(() => import('./pages/admin/HeroSlidesManager'));
+ const AboutUsManager = lazy(() => import('./pages/admin/AboutUsManager'));
+ const MediaLibrary = lazy(() => import('./pages/admin/MediaLibrary'));
+ const LeadsManager = lazy(() => import('./pages/admin/LeadsManager'));
+-const FloatingChat = lazy(() => import('@/components/FloatingChat'));
+ const AnalyticsTracker = lazy(() => import('@/components/AnalyticsTracker'));
+ 
+ const queryClient = new QueryClient();
+ 
+-const DeferredFloatingChat = () => {
+-  const [showChat, setShowChat] = useState(false);
+-
+-  useEffect(() => {
+-    const timer = window.setTimeout(() => setShowChat(true), 2000);
+-    return () => window.clearTimeout(timer);
+-  }, []);
+-
+-  if (!showChat) {
+-    return null;
+-  }
+-
+-  return (
+-    <Suspense fallback={null}>
+-      <FloatingChat />
+-    </Suspense>
+-  );
+-};
+-
+ const Layout = () => {
+   const location = useLocation();
+-  const showChat = /^\/(?:blog|portfolio)(?:\/|$)/.test(location.pathname) ||
+-    (/^\/services\/[^/]+/.test(location.pathname) &&
+-      !editorialPaths.some((path) => path === location.pathname.replace(/\/$/, '')));
+ 
+   useEffect(() => {
+     if (location.hash) {
+@@ -114,7 +91,6 @@ const Layout = () => {
+           <Route path="*" element={<NotFound />} />
+         </Routes>
+       </Suspense>
+-      {showChat && <DeferredFloatingChat />}
+     </>
+   );
+ };
+-- 
+2.43.0
+

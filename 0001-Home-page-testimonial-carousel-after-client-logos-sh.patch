@@ -1,0 +1,237 @@
+From 58c402bca7e8c80f7303432cd8cf155309c793d8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 17 Dec 2026 04:24:51 +0000
+Subject: [PATCH] Home page: testimonial carousel after client logos, shorter
+ page, back-to-top button
+
+- Move the customer testimonials directly after the loyal customers logo strip
+- Show testimonials as a swipeable card carousel (arrows, dots, drag/swipe)
+  instead of a long masonry list
+- Drop the full contact form from the home page; the CTA band links to it
+- Add a site-wide back-to-top button (bottom-left, clear of the chat bubble)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TEtP8H2LFwhNbCRqsySvxX
+---
+ frontend/src/App.tsx                    |  2 +
+ frontend/src/components/ScrollToTop.tsx | 44 +++++++++++
+ frontend/src/pages/HomePage.tsx         | 97 ++++++++++++++++++-------
+ 3 files changed, 118 insertions(+), 25 deletions(-)
+ create mode 100644 frontend/src/components/ScrollToTop.tsx
+
+diff --git a/frontend/src/App.tsx b/frontend/src/App.tsx
+index 2fc0db5..dd6548a 100644
+--- a/frontend/src/App.tsx
++++ b/frontend/src/App.tsx
+@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect } from 'react';
+ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+ import { Toaster } from '@/components/ui/sonner';
++import ScrollToTop from '@/components/ScrollToTop';
+ import { TooltipProvider } from '@/components/ui/tooltip';
+ import { EditorialSite, LegacyRedirect } from './pages/EditorialSite';
+ import { editorialPaths, legacyPaths } from '@/lib/sitemap-v3';
+@@ -91,6 +92,7 @@ const Layout = () => {
+           <Route path="*" element={<NotFound />} />
+         </Routes>
+       </Suspense>
++      <ScrollToTop />
+     </>
+   );
+ };
+diff --git a/frontend/src/components/ScrollToTop.tsx b/frontend/src/components/ScrollToTop.tsx
+new file mode 100644
+index 0000000..490e7a0
+--- /dev/null
++++ b/frontend/src/components/ScrollToTop.tsx
+@@ -0,0 +1,44 @@
++import { useEffect, useState } from "react";
++import { useLocation } from "react-router-dom";
++import { ArrowUp } from "lucide-react";
++
++/**
++ * "Back to top" button shown after the visitor scrolls down a screen.
++ * Sits bottom-left so it never covers the support chat bubble (bottom-right).
++ */
++const ScrollToTop = () => {
++  const { pathname } = useLocation();
++  const [visible, setVisible] = useState(false);
++
++  useEffect(() => {
++    const onScroll = () => setVisible(window.scrollY > window.innerHeight * 0.8);
++    onScroll();
++    window.addEventListener("scroll", onScroll, { passive: true });
++    return () => window.removeEventListener("scroll", onScroll);
++  }, [pathname]);
++
++  if (pathname.startsWith("/admin")) return null;
++
++  const toTop = () => {
++    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
++    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
++  };
++
++  return (
++    <button
++      type="button"
++      onClick={toTop}
++      aria-label="Back to top"
++      title="Back to top"
++      tabIndex={visible ? 0 : -1}
++      aria-hidden={!visible}
++      className={`fixed bottom-6 left-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-navy text-white shadow-xl shadow-navy/25 transition-all duration-300 hover:bg-express focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy ${
++        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
++      }`}
++    >
++      <ArrowUp aria-hidden size={20} />
++    </button>
++  );
++};
++
++export default ScrollToTop;
+diff --git a/frontend/src/pages/HomePage.tsx b/frontend/src/pages/HomePage.tsx
+index 0d8937f..bb8b968 100644
+--- a/frontend/src/pages/HomePage.tsx
++++ b/frontend/src/pages/HomePage.tsx
+@@ -1,16 +1,18 @@
++import { useEffect, useState } from "react";
+ import { Link } from "react-router-dom";
+ import {
+-  ArrowRight, ArrowUpRight, BadgeCheck, Building2, CalendarCheck, Clock, Cpu, Factory, Globe2, Headphones, Laptop,
++  ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Building2, CalendarCheck, Clock, Cpu, Factory, Globe2, Headphones, Laptop,
+   MapPinned, Package, PackageSearch, Quote, Route, ShieldCheck, Ship, Smartphone, Stethoscope, Timer, Truck, Watch,
+   Zap, type LucideIcon,
+ } from "lucide-react";
+ import Navbar from "@/components/Navbar";
+ import Footer from "@/components/Footer";
+ import SEO from "@/components/SEO";
+-import { CtaBand, Paragraphs, SectionHeader, eyebrow, ghostBtn, h2, parseTitledLines, primaryBtn, wrap } from "@/components/marketing";
++import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
++import { CtaBand, Paragraphs, SectionHeader, ghostBtn, h2, parseTitledLines, primaryBtn, wrap } from "@/components/marketing";
+ import { resolveSection, useContentQuery, usePublicContent } from "@/lib/public-content";
+ import { canonicalOrigin, childPages, editorialKeys, type EditorialPage, type EditorialPath } from "@/lib/sitemap-v3";
+-import { ContactSection, submitTracking } from "./CourierSite";
++import { submitTracking } from "./CourierSite";
+ 
+ type Section = EditorialPage["sections"][number];
+ 
+@@ -245,24 +247,76 @@ function Industries() {
+ 
+ function Testimonials({ section }: { section: Section }) {
+   const items = parseTestimonials(section.body);
++  const [api, setApi] = useState<CarouselApi>();
++  const [selected, setSelected] = useState(0);
++  const [snaps, setSnaps] = useState<number[]>([]);
++
++  useEffect(() => {
++    if (!api) return;
++    const update = () => {
++      setSnaps(api.scrollSnapList());
++      setSelected(api.selectedScrollSnap());
++    };
++    update();
++    api.on("select", update).on("reInit", update);
++    return () => {
++      api.off("select", update).off("reInit", update);
++    };
++  }, [api]);
++
++  const arrow = "flex h-11 w-11 items-center justify-center rounded-full border border-navy/15 bg-white text-navy transition hover:border-express hover:text-express disabled:pointer-events-none disabled:opacity-40";
++
+   return (
+     <section aria-labelledby="reviews-heading" className="bg-periwinkle py-20 sm:py-24">
+       <div className={wrap}>
+-        <SectionHeader id="reviews-heading" center label="Customer stories" title={section.heading} />
+         {items ? (
+-          <ul className="mt-12 columns-1 gap-5 sm:columns-2 lg:columns-4 [&>li]:mb-5">
+-            {items.map(({ name, quote }, i) => (
+-              <li key={`${name}-${i}`} className="break-inside-avoid rounded-3xl border border-navy/10 bg-white p-6">
+-                <Quote aria-hidden size={22} className="text-express" />
+-                <blockquote className="mt-4 text-sm leading-relaxed text-ink">{quote}</blockquote>
+-                <p className="mt-5 flex items-center gap-3 border-t border-navy/10 pt-4">
+-                  <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full bg-navy font-display text-sm font-bold text-white">{name[0]}</span>
+-                  <span className="font-bold text-navy">{name}</span>
+-                </p>
+-              </li>
+-            ))}
+-          </ul>
+-        ) : <div className="mx-auto mt-10 max-w-3xl"><Paragraphs body={section.body} /></div>}
++          <Carousel setApi={setApi} opts={{ align: "start", loop: true }} aria-labelledby="reviews-heading">
++            <div className="flex flex-wrap items-end justify-between gap-6">
++              <SectionHeader id="reviews-heading" label="Customer stories" title={section.heading} />
++              <div className="flex gap-3">
++                <button type="button" className={arrow} onClick={() => api?.scrollPrev()} aria-label="Previous testimonial">
++                  <ArrowLeft aria-hidden size={18} />
++                </button>
++                <button type="button" className={arrow} onClick={() => api?.scrollNext()} aria-label="Next testimonial">
++                  <ArrowRight aria-hidden size={18} />
++                </button>
++              </div>
++            </div>
++            <CarouselContent className="mt-10 cursor-grab active:cursor-grabbing">
++              {items.map(({ name, quote }, i) => (
++                <CarouselItem key={`${name}-${i}`} className="basis-[88%] sm:basis-1/2 lg:basis-1/3">
++                  <figure className="flex h-full select-none flex-col rounded-3xl border border-navy/10 bg-white p-7">
++                    <Quote aria-hidden size={24} className="text-express" />
++                    <blockquote className="mt-4 line-clamp-[8] flex-1 text-[15px] leading-relaxed text-ink">{quote}</blockquote>
++                    <figcaption className="mt-6 flex items-center gap-3 border-t border-navy/10 pt-5">
++                      <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-navy font-display text-sm font-bold text-white">{name[0]}</span>
++                      <span className="font-bold text-navy">{name}</span>
++                    </figcaption>
++                  </figure>
++                </CarouselItem>
++              ))}
++            </CarouselContent>
++            {snaps.length > 1 && (
++              <div className="mt-8 flex justify-center gap-2">
++                {snaps.map((_, i) => (
++                  <button
++                    key={i}
++                    type="button"
++                    onClick={() => api?.scrollTo(i)}
++                    aria-label={`Go to testimonial ${i + 1}`}
++                    aria-current={i === selected ? "true" : undefined}
++                    className={`h-2.5 rounded-full transition-all ${i === selected ? "w-8 bg-express" : "w-2.5 bg-navy/20 hover:bg-navy/40"}`}
++                  />
++                ))}
++              </div>
++            )}
++          </Carousel>
++        ) : (
++          <>
++            <SectionHeader id="reviews-heading" center label="Customer stories" title={section.heading} />
++            <div className="mx-auto mt-10 max-w-3xl"><Paragraphs body={section.body} /></div>
++          </>
++        )}
+       </div>
+     </section>
+   );
+@@ -287,10 +341,10 @@ export function HomePage({ path, page }: { path: EditorialPath; page: EditorialP
+       <main id="main-content">
+         <Hero page={page} />
+         {partners && <LogoStrip heading={partners.heading} logos={content.partners} />}
++        {reviews && <Testimonials section={reviews} />}
+         {offerings && <Offerings section={offerings} />}
+         {reasons && <Reasons section={reasons} />}
+         <Industries />
+-        {reviews && <Testimonials section={reviews} />}
+         {others.map((section, i) => (
+           <section key={i} className="bg-white py-16">
+             <div className={`${wrap} max-w-4xl space-y-4`}>{section.heading && <h2 className={h2}>{section.heading}</h2>}<Paragraphs body={section.body} /></div>
+@@ -300,13 +354,6 @@ export function HomePage({ path, page }: { path: EditorialPath; page: EditorialP
+           <CtaBand heading={cta?.heading || "Ready to ship?"} body={cta?.body || "Book a pickup in minutes and track every delivery in real time."}
+             action={cta?.action || content.quoteLabel} to={cta?.action ? content.customerPortal : "/contact-us#contact-form"} phone={content.phone} />
+         </div>
+-        <section aria-labelledby="contact-heading" className="bg-white pb-20 sm:pb-24">
+-          <div className={`${wrap} mb-10`}>
+-            <p className={eyebrow}>Get in touch</p>
+-            <h2 id="contact-heading" className={`${h2} mt-4`}>{content.contactHeading}</h2>
+-          </div>
+-          <ContactSection title={content.contactFormTitle} />
+-        </section>
+       </main>
+       <Footer />
+     </div>
+-- 
+2.43.0
+

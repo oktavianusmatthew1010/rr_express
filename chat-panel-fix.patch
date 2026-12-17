@@ -1,0 +1,54 @@
+From 4a24ba2834c8c2446c6cee0ac044ea689d3b0186 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 5 Dec 2026 13:40:37 +0700
+Subject: [PATCH] Fix Optimark chat panel opening as a tiny box under the
+ footer
+
+The plugin's gift-box mini-game styles `.ai-cs-box` with position:
+relative and a 58x54 size, which also matches the chat panel and is
+injected after the panel styles. Restore the panel as a fixed 380x620
+window on the right (and keep the fullscreen variant) with a more
+specific selector.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015ouyJ5fKpugAtFfBwTnFdv
+---
+ frontend/src/index.css | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+diff --git a/frontend/src/index.css b/frontend/src/index.css
+index db32ee5..4b636e9 100644
+--- a/frontend/src/index.css
++++ b/frontend/src/index.css
+@@ -216,3 +216,28 @@
+ ::-webkit-scrollbar-thumb:hover {
+   background: hsl(var(--primary) / 0.55);
+ }
++
++/*
++ * Optimark chatbot: the plugin's gift-box mini-game styles `.ai-cs-box` with
++ * `position: relative; width: 58px; height: 54px`, which also matches the chat
++ * panel and squashes it under the footer. Restore the panel's intended layout
++ * with a more specific selector. Safe to remove once the plugin renames the class.
++ */
++section.ai-cs-box.ai-cs-themed {
++  position: fixed;
++  top: auto;
++  left: auto;
++  right: 20px;
++  bottom: 78px;
++  width: min(380px, calc(100vw - 32px));
++  height: min(620px, calc(100vh - 104px));
++  cursor: auto;
++  transform: none;
++  transition: none;
++}
++
++section.ai-cs-box.ai-cs-themed.ai-cs-fullscreen {
++  inset: 0;
++  width: 100%;
++  height: 100%;
++}
+-- 
+2.43.0
+
