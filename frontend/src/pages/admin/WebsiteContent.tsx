@@ -27,7 +27,7 @@ const labels: Record<string, string> = {
   images: "Image URLs", image: "Image URL", partners: "Partner logo URLs", valuesImage: "About page image URL",
   body: "Body (HTML supported)", "terms-condition": "Terms and conditions",
   footerServices: "Services column heading", footerCompany: "Company column heading",
-  footerContact: "Contact column heading", contactHeading: "Home contact form title",
+  footerContact: "Contact column heading", footerHours: "Office hours heading", officeHours: "Office hours (one line each)", contactHeading: "Home contact form title",
   trackingPortal: "Tracking link in header and footer",
   certs: "Certifications", standard: "Standard", certNo: "Certificate number",
   valid: "Validity", issuer: "Issuing body", scope: "Scope", detail: "Description",

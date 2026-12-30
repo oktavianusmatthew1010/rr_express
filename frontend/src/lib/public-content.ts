@@ -45,6 +45,8 @@ const sharedSections = {
   footer: {
     footerDescription: seed.footerDescription, social: seed.social,
     footerServices: "Services", footerCompany: "Company", footerContact: "Contact",
+    footerHours: "Office hours",
+    officeHours: ["Mon – Fri: 9am – 6pm", "Sat: 9am – 1pm", "Sun & Public Holidays: Closed"],
     localLink: "Local Services", worldwideLink: "Worldwide Services", trackLink: "Track a Parcel",
     footerAbout: "About Us", contactLink: "Contact", copyright: "RR Express. All rights reserved.",
     creditPrefix: "Powered by", creditName: "Usaha Kreatif", creditUrl: "https://usahakreatif.co.id",
@@ -59,7 +61,7 @@ export type Section = keyof typeof sections;
 export const contentKey = ["public-content"] as const;
 
 export function isLinkField(key: string) {
-  return /(?:url|portal|image)$/i.test(key) || /^(images|partners|mapEmbed|logo|Facebook|LinkedIn|X)$/.test(key);
+  return /(?:url|portal|image)$/i.test(key) || /^(images|partners|mapEmbed|logo|Facebook|Instagram|LinkedIn|X)$/.test(key);
 }
 
 function safeLink(value: string, key: string) {
