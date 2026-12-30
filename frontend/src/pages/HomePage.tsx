@@ -1,16 +1,18 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowRight, ArrowUpRight, BadgeCheck, Building2, CalendarCheck, Clock, Cpu, Factory, Globe2, Headphones, Laptop,
+  ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Building2, CalendarCheck, Clock, Cpu, Factory, Globe2, Headphones, Laptop,
   MapPinned, Package, PackageSearch, Quote, Route, ShieldCheck, Ship, Smartphone, Stethoscope, Timer, Truck, Watch,
   Zap, type LucideIcon,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
-import { CtaBand, Paragraphs, SectionHeader, eyebrow, ghostBtn, h2, parseTitledLines, primaryBtn, wrap } from "@/components/marketing";
+import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
+import { CtaBand, Paragraphs, SectionHeader, ghostBtn, h2, parseTitledLines, primaryBtn, wrap } from "@/components/marketing";
 import { resolveSection, useContentQuery, usePublicContent } from "@/lib/public-content";
 import { canonicalOrigin, childPages, editorialKeys, type EditorialPage, type EditorialPath } from "@/lib/sitemap-v3";
-import { ContactSection, submitTracking } from "./CourierSite";
+import { submitTracking } from "./CourierSite";
 
 type Section = EditorialPage["sections"][number];
 
@@ -245,24 +247,76 @@ function Industries() {
 
 function Testimonials({ section }: { section: Section }) {
   const items = parseTestimonials(section.body);
+  const [api, setApi] = useState<CarouselApi>();
+  const [selected, setSelected] = useState(0);
+  const [snaps, setSnaps] = useState<number[]>([]);
+
+  useEffect(() => {
+    if (!api) return;
+    const update = () => {
+      setSnaps(api.scrollSnapList());
+      setSelected(api.selectedScrollSnap());
+    };
+    update();
+    api.on("select", update).on("reInit", update);
+    return () => {
+      api.off("select", update).off("reInit", update);
+    };
+  }, [api]);
+
+  const arrow = "flex h-11 w-11 items-center justify-center rounded-full border border-navy/15 bg-white text-navy transition hover:border-express hover:text-express disabled:pointer-events-none disabled:opacity-40";
+
   return (
     <section aria-labelledby="reviews-heading" className="bg-periwinkle py-20 sm:py-24">
       <div className={wrap}>
-        <SectionHeader id="reviews-heading" center label="Customer stories" title={section.heading} />
         {items ? (
-          <ul className="mt-12 columns-1 gap-5 sm:columns-2 lg:columns-4 [&>li]:mb-5">
-            {items.map(({ name, quote }, i) => (
-              <li key={`${name}-${i}`} className="break-inside-avoid rounded-3xl border border-navy/10 bg-white p-6">
-                <Quote aria-hidden size={22} className="text-express" />
-                <blockquote className="mt-4 text-sm leading-relaxed text-ink">{quote}</blockquote>
-                <p className="mt-5 flex items-center gap-3 border-t border-navy/10 pt-4">
-                  <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full bg-navy font-display text-sm font-bold text-white">{name[0]}</span>
-                  <span className="font-bold text-navy">{name}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        ) : <div className="mx-auto mt-10 max-w-3xl"><Paragraphs body={section.body} /></div>}
+          <Carousel setApi={setApi} opts={{ align: "start", loop: true }} aria-labelledby="reviews-heading">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <SectionHeader id="reviews-heading" label="Customer stories" title={section.heading} />
+              <div className="flex gap-3">
+                <button type="button" className={arrow} onClick={() => api?.scrollPrev()} aria-label="Previous testimonial">
+                  <ArrowLeft aria-hidden size={18} />
+                </button>
+                <button type="button" className={arrow} onClick={() => api?.scrollNext()} aria-label="Next testimonial">
+                  <ArrowRight aria-hidden size={18} />
+                </button>
+              </div>
+            </div>
+            <CarouselContent className="mt-10 cursor-grab active:cursor-grabbing">
+              {items.map(({ name, quote }, i) => (
+                <CarouselItem key={`${name}-${i}`} className="basis-[88%] sm:basis-1/2 lg:basis-1/3">
+                  <figure className="flex h-full select-none flex-col rounded-3xl border border-navy/10 bg-white p-7">
+                    <Quote aria-hidden size={24} className="text-express" />
+                    <blockquote className="mt-4 line-clamp-[8] flex-1 text-[15px] leading-relaxed text-ink">{quote}</blockquote>
+                    <figcaption className="mt-6 flex items-center gap-3 border-t border-navy/10 pt-5">
+                      <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-navy font-display text-sm font-bold text-white">{name[0]}</span>
+                      <span className="font-bold text-navy">{name}</span>
+                    </figcaption>
+                  </figure>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            {snaps.length > 1 && (
+              <div className="mt-8 flex justify-center gap-2">
+                {snaps.map((_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => api?.scrollTo(i)}
+                    aria-label={`Go to testimonial ${i + 1}`}
+                    aria-current={i === selected ? "true" : undefined}
+                    className={`h-2.5 rounded-full transition-all ${i === selected ? "w-8 bg-express" : "w-2.5 bg-navy/20 hover:bg-navy/40"}`}
+                  />
+                ))}
+              </div>
+            )}
+          </Carousel>
+        ) : (
+          <>
+            <SectionHeader id="reviews-heading" center label="Customer stories" title={section.heading} />
+            <div className="mx-auto mt-10 max-w-3xl"><Paragraphs body={section.body} /></div>
+          </>
+        )}
       </div>
     </section>
   );
@@ -287,10 +341,10 @@ export function HomePage({ path, page }: { path: EditorialPath; page: EditorialP
       <main id="main-content">
         <Hero page={page} />
         {partners && <LogoStrip heading={partners.heading} logos={content.partners} />}
+        {reviews && <Testimonials section={reviews} />}
         {offerings && <Offerings section={offerings} />}
         {reasons && <Reasons section={reasons} />}
         <Industries />
-        {reviews && <Testimonials section={reviews} />}
         {others.map((section, i) => (
           <section key={i} className="bg-white py-16">
             <div className={`${wrap} max-w-4xl space-y-4`}>{section.heading && <h2 className={h2}>{section.heading}</h2>}<Paragraphs body={section.body} /></div>
@@ -300,13 +354,6 @@ export function HomePage({ path, page }: { path: EditorialPath; page: EditorialP
           <CtaBand heading={cta?.heading || "Ready to ship?"} body={cta?.body || "Book a pickup in minutes and track every delivery in real time."}
             action={cta?.action || content.quoteLabel} to={cta?.action ? content.customerPortal : "/contact-us#contact-form"} phone={content.phone} />
         </div>
-        <section aria-labelledby="contact-heading" className="bg-white pb-20 sm:pb-24">
-          <div className={`${wrap} mb-10`}>
-            <p className={eyebrow}>Get in touch</p>
-            <h2 id="contact-heading" className={`${h2} mt-4`}>{content.contactHeading}</h2>
-          </div>
-          <ContactSection title={content.contactFormTitle} />
-        </section>
       </main>
       <Footer />
     </div>
