@@ -1,3 +1,4 @@
+import { Suspense, lazy } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight, ArrowUpRight, BadgeCheck, Banknote, Boxes, Building2, CalendarCheck, Camera, CheckCircle2, ChevronDown,
@@ -11,6 +12,9 @@ import SEO from "@/components/SEO";
 import { CtaBand, LogoWall, Paragraphs, SectionHeader, ghostBtn, h2, parseTitledLines, primaryBtn, wrap } from "@/components/marketing";
 import { resolveSection, useContentQuery, usePublicContent } from "@/lib/public-content";
 import { canonicalOrigin, childPages, editorialKeys, type EditorialPage, type EditorialPath } from "@/lib/sitemap-v3";
+
+/** Loaded on its own because it carries the world map outlines. */
+const DestinationsMap = lazy(() => import("@/components/DestinationsMap"));
 
 type Section = EditorialPage["sections"][number];
 type Item = { title: string; description: string };
@@ -337,6 +341,7 @@ export function DetailPage({ path, page, group }: { path: EditorialPath; page: E
         </section>
 
         {overview && <Overview section={overview} name={page.name} />}
+        {path === "/services/international-delivery" && <Suspense fallback={<div className="min-h-[40rem] bg-white" />}><DestinationsMap /></Suspense>}
         {benefitsSection && benefits && <Benefits section={benefitsSection} parsed={benefits} />}
         {stepsSection && (steps
           ? <Steps section={stepsSection} items={steps.items} />
